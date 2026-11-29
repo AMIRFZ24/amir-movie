@@ -224,6 +224,7 @@ html[data-theme="light"] #afSub,html[data-theme="light"] .pmeta,html[data-theme=
 html[data-theme="light"] .chip,html[data-theme="light"] .yr,html[data-theme="light"] .seg,html[data-theme="light"] .set-card,html[data-theme="light"] #afTrailer,html[data-theme="light"] .mchip,html[data-theme="light"] #afFav,html[data-theme="light"] #afSearch{background:#fff;border-color:rgba(0,0,0,.09);color:#14141a}
 html[data-theme="light"] #afSearch::placeholder{color:#8a8a98}
 html[data-theme="light"] .chip,html[data-theme="light"] .yr,html[data-theme="light"] .seg button{color:#55555f}
+html[data-theme="light"] .chip.on{background:var(--af-accent);border-color:var(--af-accent);color:#fff}
 html[data-theme="light"] .pimg,html[data-theme="light"] .skelRow i{background:#e4e5ea;box-shadow:0 10px 26px rgba(0,0,0,.12)}
 html[data-theme="light"] #afHeroWrap{box-shadow:0 16px 40px rgba(0,0,0,.18)}
 html[data-theme="light"] #afDock{background:rgba(255,255,255,.94);border-color:rgba(0,0,0,.09);box-shadow:0 16px 40px rgba(0,0,0,.18)}
@@ -336,6 +337,11 @@ html[data-theme="light"] .dlRow{background:#fff;border-color:rgba(0,0,0,.09)}
 html[data-theme="light"] .dlRow .q b{color:#14141a}
 html[data-theme="light"] .dlRow .q span{color:#6d6d7d}
 html[data-theme="light"] .dlRow .sz{color:#55555f}
+.dlRowWrap{display:flex;gap:8px;margin-top:8px;align-items:stretch}
+.dlRowWrap .dlRow{flex:1;min-width:0;margin-top:0}
+.dlExt{flex:none;width:48px;min-height:64px;border-radius:16px;background:#1e1e26;border:1px solid rgba(255,255,255,.08);color:#c9c9d4;display:flex;align-items:center;justify-content:center}
+.dlExt svg{width:22px;height:22px}
+html[data-theme="light"] .dlExt{background:#fff;border-color:rgba(0,0,0,.09);color:#55555f}
 .dlProg{height:8px;border-radius:999px;background:#2a2a34;overflow:hidden;margin-top:14px}
 .dlProg i{display:block;height:100%;background:var(--af-accent);border-radius:999px;transform-origin:right;transition:transform .3s}
 .dlPct{text-align:center;font-size:22px;font-weight:800;margin-top:10px}
@@ -354,6 +360,8 @@ html[data-theme="light"] .dlRow .sz{color:#55555f}
 .dlItem .acts button.danger{background:transparent;border:1px solid rgba(255,69,58,.4);color:#ff8a80}
 html[data-theme="light"] .dlItem{background:#fff;border-color:rgba(0,0,0,.09)}
 html[data-theme="light"] .dlItem .s{color:#6d6d7d}
+html[data-theme="light"] .dlItem .bar{background:#e8e8ec}
+html[data-theme="light"] .dlItem .bar i{background:var(--af-accent)}
 html[data-theme="light"] .dlItem .acts button.ghost{background:#f0f0f3;color:#14141a}
 .set-go{font-size:26px;color:var(--af-accent);min-width:44px;min-height:44px;flex:none}
 
@@ -401,8 +409,8 @@ html[data-theme="light"] .schChip .x{background:rgba(0,0,0,.07);color:#55555f}
 .abRow span{color:#9a9aad;flex:none}
 .abRow b{font-weight:700;direction:ltr;text-align:left}
 .dlRow:active{background:rgba(var(--af-accent-rgb),.12)}
-.dlVpn{font-size:12px;color:#9a9aad;text-align:center;line-height:1.9;margin-top:16px}
-html[data-theme="light"] .dlVpn{color:#6d6d7d}
+.dlVpn{display:flex;align-items:center;gap:8px;background:rgba(255,214,64,.13);border:1px solid rgba(255,214,64,.35);color:#e8c85a;border-radius:12px;padding:10px 12px;font-size:12px;text-align:right;line-height:1.7;margin-top:16px}
+html[data-theme="light"] .dlVpn{background:rgba(255,193,7,.16);border-color:rgba(255,193,7,.45);color:#7a5b00}
 #afDl,#afDlPage{display:flex;align-items:center;justify-content:center;gap:8px}
 #afDl svg,#afDlPage svg{width:20px;height:20px;flex:none}
 #afFilterDoneQ{width:100%;min-height:52px;margin-top:18px;border-radius:16px;background:linear-gradient(135deg,var(--af-accent),var(--af-accent-2));color:#fff;font-size:15px;font-weight:800}
@@ -1042,7 +1050,7 @@ function afUpdDotSync(){var d=$('#setUpdDot');if(!d)return;d.hidden=!updState.pe
 var AF_VER={code:11,name:'1.0.10'};
 var AF_MANIFEST='https://raw.githubusercontent.com/AMIRFZ24/amir-movie/main/app-version.json';
 /* v1.0.9: OTA web updates — versioned web bundle zip, background download, next-open activation, previous-bundle fallback */
-var AF_WEB_VER=13;
+var AF_WEB_VER=14;
 var afWebDlDone={};
 window.__afWebBundleResult=function(st,vc){try{if(st!=='ok')delete afWebDlDone[vc];else console.log('[af-web] bundle '+vc+' ready — applies on next open')}catch(e){}};
 function afWebCheck(m){try{var w=m&&m.web;if(!w)return;var wv=parseInt(w.versionCode,10)||0;if(wv<=AF_WEB_VER||afWebDlDone[wv])return;if(!w.url||!w.sha256)return;if(!window.AMIRNative||typeof AMIRNative.downloadWebBundle!=='function')return;afWebDlDone[wv]=1;try{AMIRNative.downloadWebBundle(w.url,w.sha256,wv)}catch(e){delete afWebDlDone[wv]}}catch(e){}}
@@ -1161,7 +1169,7 @@ function dlRes(row){var m=(row.enc||'').match(/(\d{3,4}p)/)||(row.q||'').match(/
 function dlSimpleLabel(row){var s=((row.enc||'')+' '+(row.q||'')).replace(/:/g,'');if(/x265|10bit/i.test(s))return 'حجم کمتر';if(/HDTS|پرده/i.test(s))return 'کیفیت پایین (پرده سینما)';var m=s.match(/HDRip|BRRip|WEB-?DL|BluRay|HDCAM|HCAM|CAM|DVDRip|HDTV/i);if(m)return m[0].toUpperCase()==='WEB-DL'?'WEB-DL':m[0];return ''}
 function dlIsAudio(row){return /صوت/.test(row.q||'')||/صوت/.test(row.enc||'')}
 function dlSizeText(sz){if(!sz)return '';var m=String(sz).match(/([\d.,]+)\s*(GB|MB|گیگابایت|مگابایت|G|M)?/i);if(!m)return faNum(sz);var n=parseFloat(m[1].replace(',','.'));var u=(m[2]||'').toLowerCase();if(u==='gb'||u==='g'||u==='گیگابایت')return faNum(n.toFixed(1))+' گیگابایت';if(u==='mb'||u==='m'||u==='مگابایت')return faNum(Math.round(n))+' مگابایت';return faNum(sz)}
-function dlRowsHTML(pairs){var seen={},out='';pairs.forEach(function(p){if(!p.url)return;var q=dlRes(p.row);if(seen[q]){if(!seen[q].row.size&&p.row.size)seen[q]=p;return}seen[q]=p});Object.keys(seen).forEach(function(k){out+=dlRowHTML(seen[k].row,seen[k].url)});return out}
+function dlRowsHTML(pairs){var seen={},out='';pairs.forEach(function(p){if(!p.url)return;var q=dlRes(p.row);if(seen[q]){if(!seen[q].row.size&&p.row.size)seen[q]=p;return}seen[q]=p});var keys=Object.keys(seen);keys.sort(function(a,b){return (parseInt(b,10)||0)-(parseInt(a,10)||0)});keys.forEach(function(k){out+=dlRowHTML(seen[k].row,seen[k].url)});return out}
 function dlRowHTML(row,url){
   var big=dlRes(row).replace(/:/g,'');
   var audio=dlIsAudio(row);
@@ -1169,8 +1177,10 @@ function dlRowHTML(row,url){
   var label=audio?'فقط فایل صدا، برای استفاده کنار نسخه زیرنویس':dlSimpleLabel(row);
   var size=dlSizeText(row.size||'');
   var defq=(afDefQ()&&dlRes(row)===afDefQ())?'<span class="defq">پیش‌فرض</span>':'';
-  return '<button type="button" class="dlRow" data-url="'+esc(url)+'"><span class="q"><b dir="ltr">'+esc(big)+'</b>'+(label?'<span'+(audio?' class="anote"':'')+'>'+esc(label)+'</span>':'')+defq+'</span>'+(size?'<span class="sz">'+esc(size)+'</span>':'')+'</button>';
+  var sz=size?'<span class="sz">'+esc(size)+'</span>':'<span class="sz" data-head="'+esc(url)+'"></span>';
+  return '<div class="dlRowWrap"><button type="button" class="dlRow" data-url="'+esc(url)+'"><span class="q"><b dir="ltr">'+esc(big)+'</b>'+(label?'<span'+(audio?' class="anote"':'')+'>'+esc(label)+'</span>':'')+defq+'</span>'+sz+'</button></div>';
 }
+function dlHeadSize(url,el){try{fetch(url,{method:'HEAD',mode:'cors',redirect:'follow'}).then(function(r){var cl=r.headers.get('Content-Length');if(cl){var n=parseInt(cl,10);if(n>0){el.textContent=dlSize(n);el.removeAttribute('data-head')}}}).catch(function(){})}catch(e){}}
 function dlFindRow(url){
   var found=null;
   function scan(rows){rows.forEach(function(r){if(r.url===url)found={row:r,ep:null};(r.episodes||[]).forEach(function(e){if(e.url===url)found={row:r,ep:e.n}})})}
@@ -1201,6 +1211,7 @@ function renderDlSheet(){
   h+='<div class="dlVpn">⚠️ دانلود بدون فیلترشکن — با VPN خطای ۵۰۳ می‌دهد.</div>';
   b.innerHTML=h;
   b.querySelectorAll('.dlRow').forEach(function(el){el.addEventListener('click',function(){dlStart(el.getAttribute('data-url'))})});
+  b.querySelectorAll('.sz[data-head]').forEach(function(el){dlHeadSize(el.getAttribute('data-head'),el)});
   b.querySelectorAll('[data-s]').forEach(function(el){el.addEventListener('click',function(){dlSel.season=+el.getAttribute('data-s');dlSel.episode=0;renderDlSheet()})});
   b.querySelectorAll('[data-e]').forEach(function(el){el.addEventListener('click',function(){dlSel.episode=+el.getAttribute('data-e');renderDlSheet()})});
 }
@@ -1235,6 +1246,9 @@ function dlStart(url){
   dlLastUrl=url;var f=dlFindRow(url);dlLastQ=f?dlRes(f.row):'';
   $('#afDlBody').innerHTML='<div class="dlSpin"></div><p class="dlMsg">در حال شروع دانلود…</p>';
   try{
+    var season='',episode=0;
+    if(dlData&&dlData.kind==='series'&&dlData.seasons&&dlData.seasons[dlSel.season]){season=dlData.seasons[dlSel.season].name||'';episode=dlSel.episode||0}
+    if(window.AMIRNative&&AMIRNative.startFilmDownloadEx){AMIRNative.startFilmDownloadEx(url,dlCur.title,dlLastQ,String(dlCur.id),dlCur.type,dlCur.poster||'',dlCur.link,season,episode);return}
     if(window.AMIRNative&&AMIRNative.startFilmDownload){AMIRNative.startFilmDownload(url,dlCur.title,dlLastQ,String(dlCur.id),dlCur.type,dlCur.poster||'',dlCur.link);return}
     dlStartErr('native');
   }catch(e){dlStartErr('native')}
@@ -1256,6 +1270,10 @@ window.__afDlStarted=function(id,total){
   dlPollStart();
 };
 window.__afDlStartError=function(reason){dlStartErr(reason||'err')};
+function dlSpeedText(bps){if(bps>=1048576)return faNum((bps/1048576).toFixed(1))+' مگابایت/ثانیه';if(bps>=1024)return faNum(Math.round(bps/1024))+' کیلوبایت/ثانیه';return faNum(bps)+' بایت/ثانیه'}
+function dlLine1(p,rec){var dl=p.downloaded||0,tot=p.total||0;if(p.status===8)return (tot?dlSize(tot)+' • ':'')+'کامل شد';if(p.status===16)return 'ناموفق';var s=tot?dlSize(dl)+' از '+dlSize(tot):dlSize(dl);if(p.status===4)return s+' • متوقف';if(p.speed>0&&tot>dl){var sec=Math.ceil((tot-dl)/p.speed);var eta=sec>=60?faNum(Math.round(sec/60))+' دقیقه مونده':faNum(sec)+' ثانیه مونده';return s+' • '+dlSpeedText(p.speed)+' • '+eta}return s+(p.status===1?' • در صف':'')}
+function dlLine2(rec){var parts=[];if(rec.season)parts.push(rec.season);if(rec.episode)parts.push('قسمت '+faNum(rec.episode));if(rec.quality)parts.push(rec.quality);return parts.join(' • ')}
+function dlCleanDlTitle(t){t=String(t||'');var m=t.match(/\b(19|20)\d{2}\b/g);if(m&&m.length){var y=m[0],seen=false;t=t.replace(/\b(19|20)\d{2}\b/g,function(x){if(x===y){if(seen)return '';seen=true}return x})}return t.replace(/\s{2,}/g,' ').replace(/\(\s*\)/g,'').trim()}
 function dlSize(n){if(!n)return '—';if(n>=1073741824)return faNum((n/1073741824).toFixed(1))+' گیگابایت';if(n>=1048576)return faNum(Math.round(n/1048576))+' مگابایت';return faNum(Math.round(n/1024))+' کیلوبایت'}
 function dlStateText(p,pct){if(p.status===8)return 'کامل شد';if(p.status===16)return 'ناموفق';if(p.status===4)return 'متوقف — '+faNum(pct)+'٪';if(p.status===1)return 'در صف — '+faNum(pct)+'٪';return 'در حال دانلود — '+faNum(pct)+'٪'}
 function dlPollStart(){if(dlPollT)return;dlPollT=setInterval(dlPollTick,1000)}
@@ -1271,9 +1289,9 @@ function dlPollTick(){
     var bar=$('#dlBar'),pc=$('#dlPct'),mt=$('#dlMeta');
     if(bar)bar.style.transform='scaleX('+(pct/100)+')';
     if(pc)pc.textContent=faNum(pct)+'٪';
-    if(mt)mt.textContent=dlSize(p.downloaded)+(p.total>0?' از '+dlSize(p.total):'');
+    if(mt)mt.textContent=dlLine1(p,{});
     var row=document.querySelector('.dlItem[data-id="'+id+'"]');
-    if(row){var bi=row.querySelector('.bar i');if(bi)bi.style.transform='scaleX('+(pct/100)+')';var st=row.querySelector('.s');if(st)st.textContent=dlStateText(p,pct)}
+    if(row){var bi=row.querySelector('.bar i');if(bi)bi.style.transform='scaleX('+(pct/100)+')';var st=row.querySelector('.s');if(st)st.textContent=dlLine1(p,{})}
     if(p.status===8){
       var t=dlActive[id]?dlActive[id].title:'';delete dlActive[id];
       if($('#dlBar')){var bb=$('#afDlBody');bb.innerHTML='<p class="dlMsg">دانلود کامل شد.<br>«'+esc(t)+'»</p><div class="dlBtns"><button type="button" id="dlPlay">▶ پخش</button><button type="button" id="dlGoList2" class="ghost">مشاهدهٔ دانلودها</button></div>';var pl=$('#dlPlay');if(pl)pl.addEventListener('click',function(){dlPlay(+id)});var g2=$('#dlGoList2');if(g2)g2.addEventListener('click',function(){closeSheet(false);openDownloads()})}
@@ -1303,12 +1321,18 @@ function renderDlList(){
     try{if(window.AMIRNative&&AMIRNative.getFilmDlProgress)p=JSON.parse(AMIRNative.getFilmDlProgress(it.id)||'null')}catch(e){}
     var st=p?p.status:(it.status||0);
     var pct=(p&&p.total>0)?Math.round(p.downloaded*100/p.total):(it.pct||0);
-    var done=st===8,failed=st===16;
-    var state=done?'کامل شد':(failed?'ناموفق':dlStateText(p||{status:st},pct));
-    var size=(p&&p.total>0)?dlSize(p.total):(it.total?dlSize(it.total):'');
-    return '<div class="dlItem" data-id="'+it.id+'">'+(it.poster?'<img src="'+esc(it.poster)+'" alt="">':'')+'<div class="b"><div class="t">'+esc(it.title)+'</div><div class="s">'+esc(it.quality||'')+(size?' • '+size:'')+' — '+state+'</div>'+(done?'':'<div class="bar"><i style="transform:scaleX('+(pct/100)+')"></i></div>')+'<div class="acts">'+(done?'<button type="button" data-play="'+it.id+'">▶ پخش</button>':'')+(failed?'<button type="button" data-retry="'+it.id+'">تلاش دوباره</button>':'')+(!done?'<button type="button" class="ghost" data-cancel="'+it.id+'">لغو</button>':'')+'<button type="button" class="danger" data-rm="'+it.id+'">حذف</button></div></div></div>';
+    var done=st===8,failed=st===16,paused=st===4;
+    var prog=p||{status:st,downloaded:it.downloaded||0,total:it.total||0,speed:0};
+    var line2=dlLine2(it);
+    var acts='';
+    if(done)acts='<button type="button" data-play="'+it.id+'">▶ پخش</button><button type="button" class="danger" data-rm="'+it.id+'">حذف</button>';
+    else if(failed)acts='<button type="button" data-retry="'+it.id+'">تلاش دوباره</button><button type="button" class="ghost" data-cancel="'+it.id+'">لغو</button>';
+    else acts='<button type="button" class="ghost" data-'+(paused?'resume':'pause')+'="'+it.id+'">'+(paused?'ادامه':'توقف')+'</button><button type="button" class="ghost" data-cancel="'+it.id+'">لغو</button>';
+    return '<div class="dlItem" data-id="'+it.id+'">'+(it.poster?'<img src="'+esc(it.poster)+'" alt="">':'')+'<div class="b"><div class="t">'+esc(dlCleanDlTitle(it.title))+'</div><div class="s">'+esc(dlLine1(prog,it))+'</div>'+(line2?'<div class="s">'+esc(line2)+'</div>':'')+(done?'':'<div class="bar"><i style="transform:scaleX('+(pct/100)+')"></i></div>')+'<div class="acts">'+acts+'</div></div></div>';
   }).join('');
   box.querySelectorAll('[data-play]').forEach(function(el){el.addEventListener('click',function(){dlPlay(+el.getAttribute('data-play'))})});
+  box.querySelectorAll('[data-pause]').forEach(function(el){el.addEventListener('click',function(){try{if(window.AMIRNative&&AMIRNative.pauseFilmDownload)AMIRNative.pauseFilmDownload(+el.getAttribute('data-pause'))}catch(e){}renderDlList();dlSyncSettings()})});
+  box.querySelectorAll('[data-resume]').forEach(function(el){el.addEventListener('click',function(){try{if(window.AMIRNative&&AMIRNative.resumeFilmDownload)AMIRNative.resumeFilmDownload(+el.getAttribute('data-resume'))}catch(e){}setTimeout(function(){renderDlList();dlSyncSettings()},400)})});
   box.querySelectorAll('[data-cancel]').forEach(function(el){el.addEventListener('click',function(){try{if(window.AMIRNative&&AMIRNative.cancelFilmDownload)AMIRNative.cancelFilmDownload(+el.getAttribute('data-cancel'))}catch(e){}delete dlActive[el.getAttribute('data-cancel')];renderDlList();dlSyncSettings()})});
   box.querySelectorAll('[data-rm]').forEach(function(el){el.addEventListener('click',function(){try{if(window.AMIRNative&&AMIRNative.cancelFilmDownload)AMIRNative.cancelFilmDownload(+el.getAttribute('data-rm'))}catch(e){}delete dlActive[el.getAttribute('data-rm')];renderDlList();dlSyncSettings()})});
   box.querySelectorAll('[data-retry]').forEach(function(el){el.addEventListener('click',function(){var id=+el.getAttribute('data-retry');var rec=dlListData().filter(function(x){return x.id===id})[0];if(!rec)return;curDetail={type:rec.type||'فیلم',id:rec.filmId||rec.id,title:rec.title,link:rec.link||'',poster:rec.poster||''};closeDownloads();openDlSheet()})});
