@@ -1,8 +1,8 @@
 {
-  "versionCode": 24,
-  "versionName": "1.0.23",
-  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.23/AMIR-Movie-1.0.23.apk",
-  "changelog": "🔔 آپدیت مثل دستیار — با آپدیت فایل نسخه در گیت‌هاب اعلان می‌آید\n🔴 نقطهٔ قرمز روی داک تا وقتی آپدیت نصب نشده می‌ماند",
+  "versionCode": 25,
+  "versionName": "1.0.24",
+  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.24/AMIR-Movie-1.0.24.apk",
+  "changelog": "🎨 آیکون‌های ناوبری پایین رنگی شدند — هر تب رنگ خودش را دارد\n✨ آیکون فعال هالهٔ هم‌رنگ دارد و آیکون‌های دیگر محو‌ترند",
   "sizeMB": "8.4",
   "web": {
     "versionCode": 20,
