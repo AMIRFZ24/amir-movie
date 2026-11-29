@@ -1,8 +1,8 @@
 {
-  "versionCode": 28,
-  "versionName": "1.0.27",
-  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.27/AMIR-Movie-1.0.27.apk",
-  "changelog": "🎨 ناوبری پایین در حالت روشن هم رنگی شد\n🔔 با زدن «بررسی آپدیت» پنجرهٔ «در حال بررسی» همان لحظه باز می‌شود",
+  "versionCode": 29,
+  "versionName": "1.0.28",
+  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.28/AMIR-Movie-1.0.28.apk",
+  "changelog": "✨ اسم برنامه تو کپسول گرادیانی و نورانی شد\n🏆 بج رتبه روی پیشنهاد ویژه آمد\n⚡ پوسترها از کش باز می‌شوند — بدون لود دوباره",
   "sizeMB": "8.4",
   "web": {
     "versionCode": 20,
