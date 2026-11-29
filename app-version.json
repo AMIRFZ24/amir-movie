@@ -1,8 +1,8 @@
 {
-  "versionCode": 26,
-  "versionName": "1.0.25",
-  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.25/AMIR-Movie-1.0.25.apk",
-  "changelog": "🔔 تست اعلان آپدیت — این نسخه برای بررسی کارکرد اعلان آپدیت منتشر شده است",
+  "versionCode": 27,
+  "versionName": "1.0.26",
+  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.26/AMIR-Movie-1.0.26.apk",
+  "changelog": "🎬 انیمیشن باز شدن پوستر درست شد — دیگر پوستر تنها و شناور نمی‌ماند",
   "sizeMB": "8.4",
   "web": {
     "versionCode": 20,
