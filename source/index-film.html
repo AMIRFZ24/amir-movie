@@ -169,7 +169,6 @@ html.af-lite #afHeroDots button{transition:none!important}
 .yr-row{display:flex;gap:8px;overflow-x:auto;padding:6px 2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .yr{flex:none;min-height:38px;padding:0 16px;border-radius:999px;background:#191920;border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:600;color:#c9c9d4}
 .yr.on{background:var(--af-accent);border-color:var(--af-accent);color:#fff}
-.more{width:100%;min-height:48px;margin:10px 0 4px;border-radius:999px;background:#1e1e26;border:1px solid rgba(255,255,255,.1);font-size:14px;font-weight:700;color:#f5f5f7}
 /* settings */
 .set-card{background:#191920;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:6px 16px;margin:12px 0}
 .set-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0}
@@ -222,7 +221,7 @@ html[data-theme="light"] body{background:#f3f4f7;color:#14141a}
 html[data-theme="light"] #afHead{background:linear-gradient(#f3f4f7f2,#f3f4f7cc 70%,transparent)}
 html[data-theme="light"] #afTitle,html[data-theme="light"] .ptitle,html[data-theme="light"] #afDTitleFa,html[data-theme="light"] .secH h2{color:#14141a}
 html[data-theme="light"] #afSub,html[data-theme="light"] .pmeta,html[data-theme="light"] .fbar .lbl,html[data-theme="light"] .pen{color:#6d6d7d}
-html[data-theme="light"] .chip,html[data-theme="light"] .yr,html[data-theme="light"] .seg,html[data-theme="light"] .set-card,html[data-theme="light"] .more,html[data-theme="light"] #afTrailer,html[data-theme="light"] .mchip,html[data-theme="light"] #afFav,html[data-theme="light"] #afSearch{background:#fff;border-color:rgba(0,0,0,.09);color:#14141a}
+html[data-theme="light"] .chip,html[data-theme="light"] .yr,html[data-theme="light"] .seg,html[data-theme="light"] .set-card,html[data-theme="light"] #afTrailer,html[data-theme="light"] .mchip,html[data-theme="light"] #afFav,html[data-theme="light"] #afSearch{background:#fff;border-color:rgba(0,0,0,.09);color:#14141a}
 html[data-theme="light"] #afSearch::placeholder{color:#8a8a98}
 html[data-theme="light"] .chip,html[data-theme="light"] .yr,html[data-theme="light"] .seg button{color:#55555f}
 html[data-theme="light"] .pimg,html[data-theme="light"] .skelRow i{background:#e4e5ea;box-shadow:0 10px 26px rgba(0,0,0,.12)}
@@ -566,6 +565,11 @@ button.abRow{width:100%;text-align:right;background:none;border:0;cursor:pointer
 ::view-transition-group(*){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.9,.25,1)}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*){animation:none}}
 html[data-theme="light"] .seg button.on,html[data-theme="dark"] .seg button.on,html[data-theme="light"] .chip.on,html[data-theme="dark"] .chip.on,html[data-theme="light"] .yr.on,html[data-theme="dark"] .yr.on,#afTabs button.on{color:#fff;font-weight:800}
+/* v1.0.7 — auto-load pager */
+.afSentinel{height:1px}
+.afEnd{text-align:center;color:#9a9aad;font-size:13px;padding:16px 0 24px}
+html[data-theme="light"] .afEnd{color:#6d6d7d}
+.grid>.skelRow{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -589,7 +593,9 @@ html[data-theme="light"] .seg button.on,html[data-theme="dark"] .seg button.on,h
       <div class="frow"><div class="seg" id="mAv"><button type="button" data-v="" class="on">همه</button><button type="button" data-v="dub">دوبله فارسی</button><button type="button" data-v="sub">زیرنویس</button></div><button id="mFilterBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span>فیلتر</span></button></div>
     </div>
     <div class="grid" id="mGrid"></div>
-    <button class="more" id="mMore" type="button" hidden>بارگذاری بیشتر</button>
+    <div class="afSentinel" id="mSent" aria-hidden="true"></div>
+    <div class="afEnd" id="mEnd" hidden>همه عنوان‌ها نمایش داده شد</div>
+    <div id="mLoadErr" hidden></div>
     <div id="mErr"></div>
   </section>
   <section id="view-series" hidden>
@@ -600,7 +606,9 @@ html[data-theme="light"] .seg button.on,html[data-theme="dark"] .seg button.on,h
       <div class="frow"><div class="seg" id="sAv"><button type="button" data-v="" class="on">همه</button><button type="button" data-v="dub">دوبله فارسی</button><button type="button" data-v="sub">زیرنویس</button></div><button id="sFilterBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span>فیلتر</span></button></div>
     </div>
     <div class="grid" id="sGrid"></div>
-    <button class="more" id="sMore" type="button" hidden>بارگذاری بیشتر</button>
+    <div class="afSentinel" id="sSent" aria-hidden="true"></div>
+    <div class="afEnd" id="sEnd" hidden>همه عنوان‌ها نمایش داده شد</div>
+    <div id="sLoadErr" hidden></div>
     <div id="sErr"></div>
   </section>
   <section id="view-search" hidden>
@@ -622,6 +630,9 @@ html[data-theme="light"] .seg button.on,html[data-theme="dark"] .seg button.on,h
     </div>
     <div id="searchEmpty" class="empty" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M8.5 11h5"/></svg><br>چیزی پیدا نشد، املای دیگه‌ای امتحان کن</div>
     <div id="afResults"></div>
+    <div class="afSentinel" id="qSent" aria-hidden="true"></div>
+    <div class="afEnd" id="qEnd" hidden>همه عنوان‌ها نمایش داده شد</div>
+    <div id="qLoadErr" hidden></div>
     <div id="searchErr"></div>
   </section>
   <section id="view-favs" hidden>
@@ -793,6 +804,17 @@ return '<button type="button" class="pcard" data-type="'+ty+'" data-id="'+it.id+
    retry once; last good list cached as fallback (a list never goes empty) */
 var lastLoadAt=0,cacheToastShown=false;
 function apiRetry(path){return api(path).catch(function(){return api(path)})}
+/* v1.0.7: auto-load pager — response-aware fetch (HTTP status + Link rel="next") */
+function fetchTOResp(url,ms){var c=new AbortController();var t=setTimeout(function(){c.abort()},ms||10000);return fetch(url,{signal:c.signal}).then(function(r){clearTimeout(t);return r}).catch(function(e){clearTimeout(t);throw e})}
+function afParseLinkNext(h){if(!h)return null;var ps=String(h).split(',');for(var i=0;i<ps.length;i++){var m=ps[i].match(/<([^>]+)>\s*;\s*rel="next"/);if(m)return m[1]}return null}
+function apiFull(path){var order=apiBase?[apiBase].concat(MIRRORS.filter(function(b){return b!==apiBase})):MIRRORS.slice();var p=Promise.reject(new Error('n/a'));order.forEach(function(b){p=p.catch(function(){return fetchTOResp(b+path).then(function(r){if(!r.ok){var e=new Error('http '+r.status);e.status=r.status;e.url=b+path;throw e}apiBase=b;return r.json().then(function(j){var lk=null;try{lk=r.headers.get('Link')}catch(e2){}return{j:j,status:r.status,url:b+path,next:afParseLinkNext(lk)}})})})});return p}
+function apiFullRetry(path){return apiFull(path).catch(function(){return apiFull(path)})}
+function fetchPageAbs(url){return fetchTOResp(url).then(function(r){if(!r.ok){var e=new Error('http '+r.status);e.status=r.status;e.url=url;throw e}return r.json().then(function(j){var lk=null;try{lk=r.headers.get('Link')}catch(e2){}return{j:j,status:r.status,url:url,next:afParseLinkNext(lk)}})})}
+function afLogList(sec,url,status,n){try{console.log('[af-list] '+sec+' '+url+' -> '+status+' ('+n+' titles)')}catch(e){}}
+function afDedupe(items,seen,seenT){var out=[];items.forEach(function(it){var t=cleanTitle(it.title&&it.title.rendered);if(seen[it.id]||seenT[t])return;seen[it.id]=1;seenT[t]=1;out.push(it)});return out}
+function afPagerShow(sel){var el=$(sel);if(el)el.hidden=false}
+function afPagerHide(sel){var el=$(sel);if(el)el.hidden=true}
+function afPagerInit(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;if(!$('#view-detail').hidden)return;var id=en.target.id;if(id==='mSent'){if(curView==='movies'&&!M.loading&&!M.ended&&M.loaded)loadMovies(false)}else if(id==='sSent'){if(curView==='series'&&!S.loading&&!S.ended&&S.loaded)loadSeries(false)}else if(id==='qSent'){if(curView==='search'&&Q.active&&!Q.loading&&!Q.ended)searchFetchPage()}})},{rootMargin:'600px 0px'});['mSent','sSent','qSent'].forEach(function(i){var el=document.getElementById(i);if(el)io.observe(el)})}
 function cacheSet(k,v){try{localStorage.setItem('amf-cache-'+k,JSON.stringify({at:Date.now(),items:v}))}catch(e){}}
 function cacheGet(k){try{var c=JSON.parse(localStorage.getItem('amf-cache-'+k)||'null');return c&&c.items?c.items:null}catch(e){return null}}
 /* newest-seen marker for the v1.1 background check (diff target — no bg work in v1) */
@@ -807,17 +829,17 @@ function bindYr(id,fn){$(id).addEventListener('click',function(e){var b=e.target
 function bindChips(box,fn){box.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;$$('#'+box.id+' .chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');fn(b.getAttribute('data-cat'))})}
 function loadGenreChips(boxId,parent,opts){opts=opts||{};api('/wp-json/wp/v2/categories?parent='+parent+'&per_page=100&_fields=id,name,count').then(function(cats){var box=$(boxId);var html='<button type="button" class="chip on" data-cat="">'+(opts.allLabel||'همه')+'</button>';cats.filter(function(c){return c.count>10&&(!opts.skipTop||(c.id!==10&&!/برترین/.test(c.name)&&!/^(top|تاپ)/i.test(c.name)))}).slice(0,14).forEach(function(c){html+='<button type="button" class="chip" data-cat="'+c.id+'">'+esc(dec(c.name.replace(/^دانلود (فیلم |سریال )?/,'')))+'</button>'});box.innerHTML=html}).catch(function(){})}
 /* movies + series lists (separate — never mixed) */
-var M={genre:'',year:'',av:'',sort:'newest',page:1,loading:false,loaded:false};
-var S={genre:'',year:'',av:'',page:1,loading:false,loaded:false};
+var M={genre:'',year:'',av:'',sort:'newest',page:1,loading:false,loaded:false,seen:{},seenT:{},next:null,ended:false};
+var S={genre:'',year:'',av:'',page:1,loading:false,loaded:false,seen:{},seenT:{},next:null,ended:false};
 function moviesPath(p){var o={per_page:21,page:p,orderby:'date',order:'desc',_embed:1};if(M.sort==='top')o.categories=10;else o.categories=M.genre||1;if(M.year){o.after=M.year+'-01-01T00:00:00';o.before=M.year+'-12-31T23:59:59'}return '/wp-json/wp/v2/posts?'+qstr(o)}
 function seriesPath(p){var o={per_page:21,page:p,orderby:'date',order:'desc',_embed:1};if(S.genre)o.categories=S.genre;if(S.year){o.after=S.year+'-01-01T00:00:00';o.before=S.year+'-12-31T23:59:59'}return '/wp-json/wp/v2/series?'+qstr(o)}
-function loadMovies(reset){if(M.loading)return;var pg=reset?1:M.page;if(reset){M.page=1;$('#mGrid').innerHTML='';$('#mErr').innerHTML='';$('#mMore').hidden=true}M.loading=true;if(reset){var _c=cacheGet('movies');if(_c&&_c.length){$('#mGrid').innerHTML=avFilter(_c,M.av).map(cardHTML).join('');M.loaded=true;$('#mCount').textContent=faNum($('#mGrid').querySelectorAll('.pcard').length)+' عنوان'}else{$('#mGrid').innerHTML='<div class="skelRow"><i></i><i></i><i></i></div>'}}
-apiRetry(moviesPath(pg)).then(function(j){M.loading=false;M.loaded=true;lastLoadAt=Date.now();var items=avFilter(j,M.av);var g=$('#mGrid');if(pg===1){cacheSet('movies',j);noteSeen('movies',j);if(!items.length){g.innerHTML='<div class="empty">چیزی پیدا نشد.</div>';$('#mMore').hidden=true;return}g.innerHTML=''}g.innerHTML+=items.map(cardHTML).join('');M.page=pg+1;$('#mMore').hidden=j.length<21;$('#mCount').textContent=faNum(g.querySelectorAll('.pcard').length)+' عنوان'}).catch(function(){M.loading=false;if(pg===1){var c=cacheGet('movies');if(c&&c.length){if(!cacheToastShown){cacheToastShown=true;toast('به‌روزرسانی نشد؛ آخرین لیست نمایش داده شد')}$('#mGrid').innerHTML=avFilter(c,M.av).map(cardHTML).join('');M.loaded=true}else{$('#mGrid').innerHTML='';$('#mErr').innerHTML='<div class="err"><p>اتصال به فیلم‌مدیا برقرار نشد.</p><button type="button" id="mRetry">تلاش دوباره</button></div>';var b=$('#mRetry');if(b)b.addEventListener('click',function(){loadMovies(true)})}}else{toast('بارگذاری بیشتر ناموفق بود')}})}
-function loadSeries(reset){if(S.loading)return;var pg=reset?1:S.page;if(reset){S.page=1;$('#sGrid').innerHTML='';$('#sErr').innerHTML='';$('#sMore').hidden=true}S.loading=true;if(reset){var _c2=cacheGet('series');if(_c2&&_c2.length){$('#sGrid').innerHTML=avFilter(_c2,S.av).map(cardHTML).join('');S.loaded=true;$('#sCount').textContent=faNum($('#sGrid').querySelectorAll('.pcard').length)+' عنوان'}else{$('#sGrid').innerHTML='<div class="skelRow"><i></i><i></i><i></i></div>'}}
-apiRetry(seriesPath(pg)).then(function(j){S.loading=false;S.loaded=true;lastLoadAt=Date.now();var items=avFilter(j,S.av);var g=$('#sGrid');if(pg===1){cacheSet('series',j);noteSeen('series',j);if(!items.length){g.innerHTML='<div class="empty">چیزی پیدا نشد.</div>';$('#sMore').hidden=true;return}g.innerHTML=''}g.innerHTML+=items.map(cardHTML).join('');S.page=pg+1;$('#sMore').hidden=j.length<21;$('#sCount').textContent=faNum(g.querySelectorAll('.pcard').length)+' عنوان'}).catch(function(){S.loading=false;if(pg===1){var c=cacheGet('series');if(c&&c.length){if(!cacheToastShown){cacheToastShown=true;toast('به‌روزرسانی نشد؛ آخرین لیست نمایش داده شد')}$('#sGrid').innerHTML=avFilter(c,S.av).map(cardHTML).join('');S.loaded=true}else{$('#sGrid').innerHTML='';$('#sErr').innerHTML='<div class="err"><p>اتصال به فیلم‌مدیا برقرار نشد.</p><button type="button" id="sRetry">تلاش دوباره</button></div>';var b=$('#sRetry');if(b)b.addEventListener('click',function(){loadSeries(true)})}}else{toast('بارگذاری بیشتر ناموفق بود')}})}
+function loadMovies(reset){if(M.loading)return;var pg=reset?1:M.page;if(reset){M.page=1;M.seen={};M.seenT={};M.next=null;M.ended=false;$('#mGrid').innerHTML='';$('#mErr').innerHTML='';afPagerHide('#mEnd');afPagerHide('#mLoadErr')}M.loading=true;if(reset){var _c=cacheGet('movies');if(_c&&_c.length){$('#mGrid').innerHTML=avFilter(_c,M.av).map(cardHTML).join('');M.loaded=true;$('#mCount').textContent=faNum($('#mGrid').querySelectorAll('.pcard').length)+' عنوان'}else{$('#mGrid').innerHTML='<div class="skelRow"><i></i><i></i><i></i></div>'}}else{$('#mGrid').insertAdjacentHTML('beforeend','<div class="skelRow"><i></i><i></i><i></i></div>')}
+var _f=M.next?fetchPageAbs(M.next).catch(function(){return apiFullRetry(moviesPath(pg))}):apiFullRetry(moviesPath(pg));
+_f.then(function(res){M.loading=false;var sk=document.querySelector('#mGrid .skelRow');if(sk)sk.remove();M.loaded=true;lastLoadAt=Date.now();var j=res.j;afLogList('movies',res.url,res.status,j.length);if(pg===1){M.seen={};M.seenT={};cacheSet('movies',j);noteSeen('movies',j)}var items=afDedupe(avFilter(j,M.av),M.seen,M.seenT);var g=$('#mGrid');if(pg===1){if(!items.length){g.innerHTML='<div class="empty">چیزی پیدا نشد.</div>';M.ended=true;return}g.innerHTML=''}g.innerHTML+=items.map(cardHTML).join('');M.page=pg+1;M.next=res.next||null;if(!res.next&&j.length<21){M.ended=true;afPagerShow('#mEnd')}$('#mCount').textContent=faNum(g.querySelectorAll('.pcard').length)+' عنوان'}).catch(function(e){M.loading=false;var sk2=document.querySelector('#mGrid .skelRow');if(sk2)sk2.remove();afLogList('movies',(e&&e.url)||moviesPath(pg),(e&&e.status)||0,0);if(pg===1){var c=cacheGet('movies');if(c&&c.length){if(!cacheToastShown){cacheToastShown=true;toast('به‌روزرسانی نشد؛ آخرین لیست نمایش داده شد')}$('#mGrid').innerHTML=avFilter(c,M.av).map(cardHTML).join('');M.loaded=true}else{$('#mGrid').innerHTML='';$('#mErr').innerHTML='<div class="err"><p>اتصال به فیلم‌مدیا برقرار نشد.</p><button type="button" id="mRetry">تلاش دوباره</button></div>';var b=$('#mRetry');if(b)b.addEventListener('click',function(){loadMovies(true)})}}else{var le=$('#mLoadErr');if(le){le.innerHTML='<div class="err"><p>بارگذاری ناموفق بود.</p><button type="button">تلاش دوباره</button></div>';le.hidden=false;var rb=le.querySelector('button');if(rb)rb.addEventListener('click',function(){le.hidden=true;loadMovies(false)})}}})}
+function loadSeries(reset){if(S.loading)return;var pg=reset?1:S.page;if(reset){S.page=1;S.seen={};S.seenT={};S.next=null;S.ended=false;$('#sGrid').innerHTML='';$('#sErr').innerHTML='';afPagerHide('#sEnd');afPagerHide('#sLoadErr')}S.loading=true;if(reset){var _c2=cacheGet('series');if(_c2&&_c2.length){$('#sGrid').innerHTML=avFilter(_c2,S.av).map(cardHTML).join('');S.loaded=true;$('#sCount').textContent=faNum($('#sGrid').querySelectorAll('.pcard').length)+' عنوان'}else{$('#sGrid').innerHTML='<div class="skelRow"><i></i><i></i><i></i></div>'}}else{$('#sGrid').insertAdjacentHTML('beforeend','<div class="skelRow"><i></i><i></i><i></i></div>')}
+var _f2=S.next?fetchPageAbs(S.next).catch(function(){return apiFullRetry(seriesPath(pg))}):apiFullRetry(seriesPath(pg));
+_f2.then(function(res){S.loading=false;var sk=document.querySelector('#sGrid .skelRow');if(sk)sk.remove();S.loaded=true;lastLoadAt=Date.now();var j=res.j;afLogList('series',res.url,res.status,j.length);if(pg===1){S.seen={};S.seenT={};cacheSet('series',j);noteSeen('series',j)}var items=afDedupe(avFilter(j,S.av),S.seen,S.seenT);var g=$('#sGrid');if(pg===1){if(!items.length){g.innerHTML='<div class="empty">چیزی پیدا نشد.</div>';S.ended=true;return}g.innerHTML=''}g.innerHTML+=items.map(cardHTML).join('');S.page=pg+1;S.next=res.next||null;if(!res.next&&j.length<21){S.ended=true;afPagerShow('#sEnd')}$('#sCount').textContent=faNum(g.querySelectorAll('.pcard').length)+' عنوان'}).catch(function(e){S.loading=false;var sk2=document.querySelector('#sGrid .skelRow');if(sk2)sk2.remove();afLogList('series',(e&&e.url)||seriesPath(pg),(e&&e.status)||0,0);if(pg===1){var c=cacheGet('series');if(c&&c.length){if(!cacheToastShown){cacheToastShown=true;toast('به‌روزرسانی نشد؛ آخرین لیست نمایش داده شد')}$('#sGrid').innerHTML=avFilter(c,S.av).map(cardHTML).join('');S.loaded=true}else{$('#sGrid').innerHTML='';$('#sErr').innerHTML='<div class="err"><p>اتصال به فیلم‌مدیا برقرار نشد.</p><button type="button" id="sRetry">تلاش دوباره</button></div>';var b=$('#sRetry');if(b)b.addEventListener('click',function(){loadSeries(true)})}}else{var le=$('#sLoadErr');if(le){le.innerHTML='<div class="err"><p>بارگذاری ناموفق بود.</p><button type="button">تلاش دوباره</button></div>';le.hidden=false;var rb=le.querySelector('button');if(rb)rb.addEventListener('click',function(){le.hidden=true;loadSeries(false)})}}})}
 function ensureSeries(){if(!S.loaded)loadSeries(true)}
-$('#mMore').addEventListener('click',function(){loadMovies(false)});
-$('#sMore').addEventListener('click',function(){loadSeries(false)});
 bindSeg('#mSort',function(v){M.sort=v;if(v==='top'){M.genre='';$$('#mGenres .chip').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-cat')==='')})}loadMovies(true)});
 bindSeg('#mAv',function(v){M.av=v;loadMovies(true)});
 bindYr('#mYear',function(v){M.year=v;loadMovies(true)});
@@ -847,19 +869,26 @@ function bindPtr(el,view,fn){var hy=null,dy=0,ptr=$('#afPtr');el.addEventListene
 bindPtr($('#view-movies'),'movies',function(){loadMovies(true)});
 bindPtr($('#view-series'),'series',function(){loadSeries(true)});
 /* advanced search — text + genre + year + dub/sub + quality + sort, combined */
-var Q={q:'',genre:'',year:'',av:'',quality:'',sort:'newest'};
+var Q={q:'',genre:'',year:'',av:'',quality:'',sort:'newest',pageM:1,pageS:1,loading:false,started:false,active:false,ended:false,endM:false,endS:false,nextM:null,nextS:null,seen:{},seenT:{}};
 var searchT=null;
 function qActiveCount(){return (Q.genre?1:0)+(Q.year?1:0)+(Q.av?1:0)+(Q.quality?1:0)+(Q.sort==='top'?1:0)}
 function qSyncBadge(){var n=qActiveCount();var b=$('#qFilterCnt');if(!b)return;b.textContent=n?faNum(n):'';b.classList.toggle('show',n>0)}
-function runSearch(){var box=$('#afResults');$('#searchErr').innerHTML='';var hasQ=Q.q.length>=2,hasF=!!(Q.genre||Q.year||Q.av||Q.quality||Q.sort==='top');qSyncBadge();if(!hasQ&&!hasF){box.innerHTML='';$('#searchEmpty').hidden=true;$('#searchHome').hidden=false;renderRecent();return}
+function searchPathM(p){var mBase;if(Q.sort==='top'&&!Q.q)mBase='/wp-json/wp/v2/posts?categories=10';else if(Q.genre)mBase='/wp-json/wp/v2/posts?categories='+Q.genre;else mBase='/wp-json/wp/v2/posts?categories=1';return mBase+(Q.q?'&search='+encodeURIComponent(Q.q):'')+'&per_page=21&orderby=date&order=desc'+(Q.year?('&after='+Q.year+'-01-01T00:00:00&before='+Q.year+'-12-31T23:59:59'):'')+'&_embed'+(p>1?'&page='+p:'')}
+function searchPathS(p){return '/wp-json/wp/v2/series?'+(Q.q?'search='+encodeURIComponent(Q.q)+'&':'')+'per_page=21&orderby=date&order=desc'+(Q.year?('&after='+Q.year+'-01-01T00:00:00&before='+Q.year+'-12-31T23:59:59'):'')+'&_embed'+(p>1?'&page='+p:'')}
+function runSearch(){var box=$('#afResults');$('#searchErr').innerHTML='';var hasQ=Q.q.length>=2,hasF=!!(Q.genre||Q.year||Q.av||Q.quality||Q.sort==='top');qSyncBadge();if(!hasQ&&!hasF){box.innerHTML='';$('#searchEmpty').hidden=true;$('#searchHome').hidden=false;Q.active=false;renderRecent();return}
 if(Q.q.length>=2)afRecentSave(Q.q);
-$('#searchHome').hidden=true;$('#searchEmpty').hidden=true;box.innerHTML='<div class="skelRow"><i></i><i></i><i></i></div>';
-var mBase;if(Q.sort==='top'&&!Q.q)mBase='/wp-json/wp/v2/posts?categories=10';else if(Q.genre)mBase='/wp-json/wp/v2/posts?categories='+Q.genre;else mBase='/wp-json/wp/v2/posts?categories=1';
-var mq=mBase+(Q.q?'&search='+encodeURIComponent(Q.q):'')+'&per_page=21&orderby=date&order=desc'+(Q.year?('&after='+Q.year+'-01-01T00:00:00&before='+Q.year+'-12-31T23:59:59'):'')+'&_embed';
-var sq='/wp-json/wp/v2/series?'+(Q.q?'search='+encodeURIComponent(Q.q)+'&':'')+'per_page=21&orderby=date&order=desc'+(Q.year?('&after='+Q.year+'-01-01T00:00:00&before='+Q.year+'-12-31T23:59:59'):'')+'&_embed';
-var needSeries=!Q.genre;
-Promise.all([apiRetry(mq).catch(function(){return []}),needSeries?apiRetry(sq).catch(function(){return []}):Promise.resolve([])]).then(function(rs){var all=rs[0].concat(rs[1]);all=avFilter(all,Q.av);all=qFilter(all,Q.quality);all=yearFilter(all,Q.year);if(!all.length){box.innerHTML='';$('#searchEmpty').hidden=false;return}box.innerHTML=all.map(sresHTML).join('')}).catch(function(){$('#searchErr').innerHTML='<div class="err"><p>اتصال برقرار نشد.</p><button type="button" id="afRetry">تلاش دوباره</button></div>';var b=$('#afRetry');if(b)b.addEventListener('click',function(){runSearch()})});
-}
+$('#searchHome').hidden=true;$('#searchEmpty').hidden=true;Q.pageM=1;Q.pageS=1;Q.started=false;Q.seen={};Q.seenT={};Q.nextM=null;Q.nextS=null;Q.endM=false;Q.endS=false;Q.ended=false;Q.active=true;afPagerHide('#qEnd');afPagerHide('#qLoadErr');box.innerHTML='<div class="skelRow"><i></i><i></i><i></i></div>';searchFetchPage()}
+function searchFetchPage(){if(Q.loading)return;Q.loading=true;var needSeries=!Q.genre;var sec=Q.genre?'genre':'search';var first=!Q.started;if(first)Q.started=true;else{var bx=$('#afResults');bx.insertAdjacentHTML('beforeend','<div class="skelRow"><i></i><i></i><i></i></div>')}
+var fM=(Q.endM&&!first)?Promise.resolve(null):(Q.nextM&&!first?fetchPageAbs(Q.nextM).catch(function(){return apiFullRetry(searchPathM(Q.pageM))}):apiFullRetry(searchPathM(Q.pageM)));
+var fS=!needSeries?Promise.resolve(null):((Q.endS&&!first)?Promise.resolve(null):(Q.nextS&&!first?fetchPageAbs(Q.nextS).catch(function(){return apiFullRetry(searchPathS(Q.pageS))}):apiFullRetry(searchPathS(Q.pageS))));
+Promise.all([fM.catch(function(e){return{err:e}}),fS.catch(function(e){return{err:e}})]).then(function(rs){Q.loading=false;var box=$('#afResults');var sk=box.querySelector('.skelRow');if(sk)sk.remove();var all=[];var anyErr=false;
+rs.forEach(function(r,ix){if(!r)return;if(r.err){anyErr=true;afLogList(sec,(r.err&&r.err.url)||'',(r.err&&r.err.status)||0,0);return}var j=r.j;afLogList(sec,r.url,r.status,j.length);if(ix===0){Q.nextM=r.next||null;if(!r.next&&j.length<21)Q.endM=true;Q.pageM++}else{Q.nextS=r.next||null;if(!r.next&&j.length<21)Q.endS=true;Q.pageS++}all=all.concat(j)});
+if(first&&anyErr&&!all.length){$('#searchErr').innerHTML='<div class="err"><p>اتصال برقرار نشد.</p><button type="button" id="afRetry">تلاش دوباره</button></div>';var b=$('#afRetry');if(b)b.addEventListener('click',function(){runSearch()});return}
+if(!first&&anyErr){var le=$('#qLoadErr');if(le){le.innerHTML='<div class="err"><p>بارگذاری ناموفق بود.</p><button type="button">تلاش دوباره</button></div>';le.hidden=false;var rb=le.querySelector('button');if(rb)rb.addEventListener('click',function(){le.hidden=true;searchFetchPage()})}}
+all=avFilter(all,Q.av);all=qFilter(all,Q.quality);all=yearFilter(all,Q.year);all=afDedupe(all,Q.seen,Q.seenT);
+if(first){if(!all.length){box.innerHTML='';$('#searchEmpty').hidden=false;Q.ended=true;return}box.innerHTML=''}
+if(all.length)box.innerHTML+=all.map(sresHTML).join('');
+if(Q.endM&&(!needSeries||Q.endS)){Q.ended=true;afPagerShow('#qEnd')}})}
 $('#afSearch').addEventListener('input',function(){Q.q=this.value.trim();$('#afSearchX').classList.toggle('show',!!this.value);clearTimeout(searchT);searchT=setTimeout(runSearch,300)});
 $('#afSearch').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();clearTimeout(searchT);runSearch()}});
 $('#afSearchX').addEventListener('click',function(){var i=$('#afSearch');i.value='';Q.q='';this.classList.remove('show');i.focus();runSearch()});
@@ -955,7 +984,7 @@ function afCacheSync(){var el=$('#setCacheSub');if(el)el.textContent='حجم ک�
 $('#setCacheClear').addEventListener('click',function(){var n=afCacheSize();var sz=n?dlSize(n):'۰ بایت';afConfirm('پاک کردن کش','حجم کش '+sz+' است. پاک شود؟','پاک کردن',function(){try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf('amf-cache-')===0||k.indexOf('amf-dl-')===0||k.indexOf('amf-info-')===0))ks.push(k)}ks.forEach(function(k){localStorage.removeItem(k)})}catch(e){}afCacheSync();toast(sz+' پاک شد')})});
 function afUpdDotSync(){var d=$('#setUpdDot');if(!d)return;d.hidden=!updState.pending;var sub=$('#setUpdSub');if(sub)sub.textContent=updState.pending?('نسخهٔ جدید '+faVer(updState.pending.versionName||'')+' موجود است'):('نسخه '+faVer(AF_VER.name)+' نصب شده');$$('.afVer').forEach(function(e){e.textContent=faVer(AF_VER.name)})}
 /* v1.0.4: Dastyar-style in-app update — auto-pop, 24h vc-scoped snooze, 1-min cadence, progress ring */
-var AF_VER={code:7,name:'1.0.6'};
+var AF_VER={code:8,name:'1.0.7'};
 var AF_MANIFEST='https://raw.githubusercontent.com/AMIRFZ24/amir-movie/main/app-version.json';
 var UPD_LATER_KEY='amf-upd-later-v1';
 var UPD_INTERVAL=60*1000;
@@ -998,7 +1027,7 @@ window.addEventListener('focus',function(){updCheck(false)});
 window.addEventListener('online',function(){updCheck(false)});
 window.addEventListener('pageshow',function(e){if(e.persisted)updCheck(false)});
 (function(){try{if(window.AMIRNative&&AMIRNative.getStatusBarHeight){var h=AMIRNative.getStatusBarHeight();if(h>0)document.documentElement.style.setProperty('--sat',h+'px')}}catch(e){}afSyncStatusBar();afNotifSync();var mv=[['#mSort','#fltMSort'],['#mYear','#fltMYear'],['#mGenres','#fltMGenres'],['#sYear','#fltSYear'],['#sGenres','#fltSGenres']];mv.forEach(function(p){var el=$(p[0]),slot=$(p[1]);if(el&&slot){el.hidden=false;slot.appendChild(el)}})})();
-loadMovies(true);loadTop();requestAnimationFrame(afDockPill);
+loadMovies(true);loadTop();requestAnimationFrame(afDockPill);afPagerInit();
 
 /* v1.0.1: status bar matches the page background; transparent while detail is open */
 function afPageBg(){return document.documentElement.getAttribute('data-theme')==='light'?'#f3f4f7':'#0b0b0e'}
