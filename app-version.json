@@ -1,8 +1,8 @@
 {
-  "versionCode": 21,
-  "versionName": "1.0.20",
-  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.20/AMIR-Movie-1.0.20.apk",
-  "changelog": "🐛 کادرهای اطلاعاتی صفحه جزئیات دیگر زیر دکمه دانلود پنهان نمی‌شوند\n📜 اسکرول صفحه جزئیات بالای نوار دانلود می‌ماند",
+  "versionCode": 22,
+  "versionName": "1.0.21",
+  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.21/AMIR-Movie-1.0.21.apk",
+  "changelog": "🔔 بررسی آپدیت با اینترنت گوشی — اعلان نسخهٔ جدید می‌آید\n⏱ بررسی خودکار هر ۱ دقیقه + هنگام باز شدن برنامه",
   "sizeMB": "8.4",
   "web": {
     "versionCode": 20,
