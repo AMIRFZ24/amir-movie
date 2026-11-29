@@ -1,14 +1,1 @@
-{
-  "versionCode": 13,
-  "versionName": "1.0.12",
-  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.12/AMIR-Movie-1.0.12.apk",
-  "changelog": "📶 دانلود آپدیت بدون نیاز به VPN\n🔁 انتخاب خودکار سریع‌ترین آدرس دانلود\n🐛 رفع تکرار اعلان آپدیت نسخهٔ نصب‌شده\n⚠️ پیام واضح و دکمهٔ تلاش دوباره هنگام خطای دانلود",
-  "sizeMB": "6.8",
-  "web": {
-    "versionCode": 18,
-    "versionName": "1.0.11",
-    "url": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.11/AMIR-Movie-web-1.0.11.zip",
-    "size": 1983648,
-    "sha256": "792828f74228faeb3850ef98575e2d7bcb69d58a6f8157d51b9ebc5ba71fafe3"
-  }
-}
+{"versionCode": 13, "versionName": "1.0.12", "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.12/AMIR-Movie-1.0.12.apk", "changelog": "📶 دانلود آپدیت بدون نیاز به VPN\n🔁 انتخاب خودکار سریع‌ترین آدرس دانلود\n🐛 رفع تکرار اعلان آپدیت نسخهٔ نصب‌شده\n⚠️ پیام واضح و دکمهٔ تلاش دوباره هنگام خطای دانلود", "sizeMB": "6.8", "web": {"versionCode": 19, "versionName": "1.0.12", "url": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.12/AMIR-Movie-web-1.0.12.zip", "size": 1983648, "sha256": "893cbe54c03fdc5fd2ba956871a5d1f4a2055b544fcaa33d242a33ad757f3041"}}
