@@ -1,8 +1,8 @@
 {
-  "versionCode": 34,
-  "versionName": "1.0.33",
-  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.33/AMIR-Movie-1.0.33.apk",
-  "changelog": "✨ حرکت نرم و سینمایی — پنجره‌ها، منوها و کارت‌ها روان‌تر شدند\n🌟 باز شدن برنامه با افکت نئون — حلقه‌های نور و نوار درخشان",
+  "versionCode": 35,
+  "versionName": "1.0.34",
+  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.34/AMIR-Movie-1.0.34.apk",
+  "changelog": "✨ انیمیشن‌ها خیلی واضح‌تر شدند — حرکت سینمایی بزرگ‌تر و نئون پررنگ‌تر\n🌟 باز شدن برنامه با نئون درخشان‌تر — حلقه‌های بزرگ و نوار ضخیم",
   "sizeMB": "8.4",
   "web": {
     "versionCode": 20,
