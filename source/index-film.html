@@ -665,6 +665,11 @@ html[data-theme="light"] .dlRow.sel,html[data-theme="light"] .dlRow:active{borde
 .dlVpn{background:var(--gl-bg);border:1px solid rgba(255,214,64,.35);color:#ffe9a8;border-radius:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 html[data-theme="light"] .dlRow{background:var(--gl-bg);border-color:var(--gl-border)}
 html[data-theme="light"] .dlVpn{background:var(--gl-bg);border-color:rgba(255,193,7,.4);color:#7a5b00}
+/* v1.0.31 — hero rank badge refined (was 64px, too dominant) + detail tabs underline is now a short centered pill (was full-width border); both themes */
+.afSlideRank{font-size:44px;bottom:14px}
+#afTabs button{position:relative;border-bottom-color:transparent}
+#afTabs button.on{border-bottom-color:transparent}
+#afTabs button.on::after{content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:28px;height:3px;border-radius:99px;background:var(--af-accent)}
 </style>
 </head>
 <body>
