@@ -1,8 +1,8 @@
 {
-  "versionCode": 18,
-  "versionName": "1.0.17",
-  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.17/AMIR-Movie-1.0.17.apk",
-  "changelog": "🍎 ظاهر یکدست iOS — کارت‌های شیشه‌ای و تب‌های خط‌دار\n⚡ روانی بیشتر — بلور سبک‌تر و توقف افکت‌های سنگین هنگام اسکرول",
+  "versionCode": 19,
+  "versionName": "1.0.18",
+  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.18/AMIR-Movie-1.0.18.apk",
+  "changelog": "🔀 بررسی آپدیت با پروکسی — دیگر خطای CORS نمی‌دهد\n🔗 در صورت خطا، لینک مستقیم دانلود از گیت‌هاب",
   "sizeMB": "8.4",
   "web": {
     "versionCode": 20,
