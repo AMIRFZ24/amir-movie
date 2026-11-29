@@ -8,7 +8,7 @@
 <script>try{var _t=localStorage.getItem('amf-theme');if(_t==='light'||(_t!=='dark'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--af-accent:#3B82F6;--af-accent-2:#2563EB;--af-accent-rgb:59,130,246}
+:root{--af-accent:#ffb020;--af-accent-2:#ff7a3c;--af-accent-rgb:255,176,32;--af-cine:cubic-bezier(.22,1,.36,1);--af-sheet:cubic-bezier(.32,.72,.24,1)}
 html{background:#0b0b0e}
 body{background:#0b0b0e;color:#f5f5f7;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;min-height:100dvh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -213,7 +213,7 @@ html.af-lite #afHeroDots button{transition:none!important}
 #afUpdBrowser{display:block;margin:4px auto 0;font-size:13px;color:var(--af-accent);font-weight:700;min-height:44px}
 /* light theme */
 html[data-theme="light"]{background:#f3f4f7}
-html[data-theme="light"]{--af-accent:#2563EB;--af-accent-2:#1D4ED8;--af-accent-rgb:37,99,235}
+html[data-theme="light"]{--af-accent:#d97706;--af-accent-2:#b45309;--af-accent-rgb:217,119,6}
 html[data-theme="light"] body{background:#f3f4f7;color:#14141a}
 html[data-theme="light"] #afHead{background:linear-gradient(#f3f4f7f2,#f3f4f7cc 70%,transparent)}
 html[data-theme="light"] #afTitle,html[data-theme="light"] .ptitle,html[data-theme="light"] #afDTitleFa,html[data-theme="light"] .secH h2{color:#14141a}
@@ -584,7 +584,7 @@ html[data-theme="light"] .prate .yr{color:#6d6d7d}
 html[data-theme="light"] .afEnd{color:#6d6d7d}
 .grid>.skelRow{grid-column:1/-1}
 /* v1.0.17 — iOS unification + performance (override layer; JS logic untouched) */
-:root{--tx:#f5f5f7;--tx2:#c9c9d4;--mut:#9a9aad;--card:#191920;--card2:#1e1e26;--stroke:rgba(255,255,255,.08);--bg:#0b0b0e;--gl-blur:12px}
+:root{--tx:#f5f2ea;--tx2:#c9c9d4;--mut:#a09dab;--card:#12121b;--card2:#171724;--stroke:rgba(255,255,255,.08);--bg:#06060a;--gl-blur:12px}
 html[data-theme="light"]{--tx:#14141a;--tx2:#55555f;--mut:#6d6d7d;--card:#ffffff;--card2:#f0f0f3;--stroke:rgba(0,0,0,.09);--bg:#f3f4f7}
 body{background:var(--bg);color:var(--tx)}
 /* 1 — iOS framing: lists in 20px glass cards; titles outside, small gray, right */
@@ -646,7 +646,7 @@ html[data-theme="light"] #afDock{--nv-movies:#7c3aed;--nv-series:#ea8600;--nv-se
 html[data-theme="light"] #afDock button{color:var(--nvc);opacity:.6}
 html[data-theme="light"] #afDock button.on{color:var(--nvc);opacity:1}
 /* v1.0.28 — capsule gradient+glow (user pick 1) + hero rank badge (user pick 2) + poster reuse, no reload on open */
-.afTitleAmir{background:linear-gradient(90deg,#3b82f6,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px rgba(59,130,246,.55))}
+.afTitleAmir{background:linear-gradient(90deg,#ffb020,#ff7a3c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px rgba(255,176,32,.55))}
 #afTitle b{color:#fff}
 html[data-theme="light"] #afTitle b{color:#14141a}
 #afLogo{box-shadow:0 0 0 2px rgba(var(--af-accent-rgb),.45),0 0 20px rgba(var(--af-accent-rgb),.75),0 8px 20px rgba(var(--af-accent-rgb),.35)}
@@ -670,36 +670,77 @@ html[data-theme="light"] .dlVpn{background:var(--gl-bg);border-color:rgba(255,19
 #afTabs button{position:relative;border-bottom-color:transparent}
 #afTabs button.on{border-bottom-color:transparent}
 #afTabs button.on::after{content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:28px;height:3px;border-radius:99px;background:var(--af-accent)}
-/* v1.0.34 — animations MUCH more visible (user on 1.0.33 saw no difference) — cinematic motion, bigger + neon launch, brighter */
-#afSheetCard,#afUpdCard{animation-duration:.6s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
-#afSheetBack,#afUpd{animation-duration:.45s}
-#afSheet.closing #afSheetCard,#afUpd.closing #afUpdCard{animation-duration:.3s}
+/* v1.0.35 — FULL UI/UX REBUILD (user approved preview, 0-100) — amber accent, neon launch, cinematic motion */
+/* views: preview viewIn .6s */
+#view-movies,#view-series,#view-search,#view-favs,#view-settings,#view-downloads{animation:afViewInCine .6s var(--af-cine) both}
+@keyframes afViewInCine{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+/* cards: preview cardIn .65s + stagger 55ms */
+.pcard{animation:afCardIn .65s var(--af-cine) both}
+.pcard:nth-child(2){animation-delay:.055s}.pcard:nth-child(3){animation-delay:.11s}.pcard:nth-child(4){animation-delay:.165s}.pcard:nth-child(5){animation-delay:.22s}.pcard:nth-child(6){animation-delay:.275s}.pcard:nth-child(7){animation-delay:.33s}.pcard:nth-child(8){animation-delay:.385s}.pcard:nth-child(9){animation-delay:.44s}
+@keyframes afCardIn{from{opacity:0;transform:translateY(28px) scale(.95)}to{opacity:1;transform:none}}
+/* cards: preview naked look (poster radius 16 + shadow, no glass box) */
+.pcard{background:none!important;border:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+.pcard .pimg{border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.45);transition:transform .3s var(--af-cine),box-shadow .3s var(--af-cine)}
+.pcard:active .pimg{transform:scale(.95)}
+.prate .st{color:var(--af-accent)}
+/* sheets/dialogs: preview .6s sheet easing */
+#afSheetCard,#afUpdCard{animation-duration:.6s;animation-timing-function:var(--af-sheet)}
+#afSheetBack,#afUpd{animation-duration:.5s}
 @keyframes afSheetIn{from{opacity:0;transform:translateY(48px) scale(.97)}to{opacity:1;transform:none}}
-#view-movies,#view-series,#view-search,#view-favs,#view-settings,#view-downloads{animation:afViewInCine .6s cubic-bezier(.22,1,.36,1) both}
-@keyframes afViewInCine{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.pcard{animation:afCardIn .6s cubic-bezier(.22,1,.36,1) both}
-.pcard:nth-child(2){animation-delay:.06s}.pcard:nth-child(3){animation-delay:.12s}.pcard:nth-child(4){animation-delay:.18s}.pcard:nth-child(5){animation-delay:.24s}.pcard:nth-child(6){animation-delay:.3s}
-@keyframes afCardIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
-#afDl,#afUpdGo,#afUpdGuideGo{transition:transform .18s cubic-bezier(.22,1,.36,1)}
-#afDl:active,#afUpdGo:active,#afUpdGuideGo:active{transform:scale(.94)}
-@media (prefers-reduced-motion:reduce){.pcard,#view-movies,#view-series,#view-search,#view-favs,#view-settings,#view-downloads{animation:none!important}#afNeon{display:none}}
+/* hero: preview Ken Burns + bar dots */
+.afSlideBg{transition:transform 9s ease-in-out}
+.afSlide.on .afSlideBg{transform:scale(1.13) translateY(-2.5%)}
+#afHeroDots button{width:22px;height:4px;border-radius:99px;background:rgba(255,255,255,.3);transform:none;overflow:hidden;position:relative}
+#afHeroDots button.on{transform:none;background:rgba(255,255,255,.3)}
+#afHeroDots button.on::after{content:"";position:absolute;inset:0;background:var(--af-accent);border-radius:99px;box-shadow:0 0 8px rgba(255,176,32,.8);animation:afDotFill 5.6s linear forwards}
+@keyframes afDotFill{from{transform:translateX(100%)}to{transform:none}}
+[dir="rtl"] #afHeroDots button.on::after{animation-name:afDotFillR}
+@keyframes afDotFillR{from{transform:translateX(-100%)}to{transform:none}}
+/* genre tiles: preview gradients */
+.gCard{background:linear-gradient(135deg,#3b1155,#170a2a)!important;border:0!important}
+.gCard:nth-child(6n+2){background:linear-gradient(135deg,#5a2a05,#1d0f02)!important}
+.gCard:nth-child(6n+3){background:linear-gradient(135deg,#06384a,#041a26)!important}
+.gCard:nth-child(6n+4){background:linear-gradient(135deg,#4a0d24,#1c0410)!important}
+.gCard:nth-child(6n+5){background:linear-gradient(135deg,#0d3a24,#04170d)!important}
+.gCard:nth-child(6n+6){background:linear-gradient(135deg,#3d3410,#171204)!important}
+/* dock: preview top indicator, hide sliding pill */
+#afDockPill{display:none}
+#afDock button{position:relative}
+#afDock button.on::before{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:26px;height:3px;border-radius:99px;background:var(--nvc);box-shadow:0 0 10px var(--nvc)}
+#afDock button.on svg{filter:drop-shadow(0 0 9px var(--nvc));transform:translateY(-1px)}
+/* search: preview amber focus glow */
+#afSearch:focus{border-color:rgba(255,176,32,.6);box-shadow:0 0 0 3px rgba(255,176,32,.12),0 0 22px rgba(255,150,40,.12);outline:none}
+/* detail hero: preview gradient */
+#afDHero::after{background:linear-gradient(to top,var(--bg) 4%,transparent 55%)}
+/* press feedback (preview) */
+#afDl:active,#afUpdGo:active,#afUpdGuideGo:active{transform:scale(.95)}
+.chip:active,.yr:active{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){.pcard,#view-movies,#view-series,#view-search,#view-favs,#view-settings,#view-downloads{animation:none!important}#afNeonSplash{display:none}}
 html.af-lite .pcard,html.af-lite #view-movies,html.af-lite #view-series,html.af-lite #view-search,html.af-lite #view-favs,html.af-lite #view-settings,html.af-lite #view-downloads{animation:none!important}
-html.af-lite #afNeon{display:none}
-#afNeon{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
-#afNeon .afNeonGlow{position:absolute;left:50%;top:50%;width:150vw;height:150vw;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,170,0,.45),rgba(255,120,0,.18) 42%,transparent 66%);animation:afNeonGlow 2.2s ease-in-out infinite}
-@keyframes afNeonGlow{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.18)}}
-#afNeon .afNeonRing{position:absolute;left:50%;top:50%;width:320px;height:320px;margin:-160px 0 0 -160px;border:3px solid rgba(255,180,0,.75);border-radius:50%;animation:afNeonRing 2s cubic-bezier(.22,1,.36,1) infinite}
-#afNeon .afNeonRing:nth-child(3){animation-delay:.7s}
-@keyframes afNeonRing{from{opacity:.9;transform:scale(.5)}to{opacity:0;transform:scale(2.3)}}
-#afNeon .afNeonSweep{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,200,80,.35) 50%,transparent 58%);animation:afNeonSweep 2.6s cubic-bezier(.22,1,.36,1) infinite}
-@keyframes afNeonSweep{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
-#afNeon .afNeonBar{position:absolute;left:50%;bottom:12%;width:min(70vw,260px);height:6px;transform:translateX(-50%);border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
-#afNeon .afNeonBar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#ffb300,#ff7a00);box-shadow:0 0 16px rgba(255,170,0,.95);animation:afNeonBar 2.2s cubic-bezier(.22,1,.36,1) infinite}
-@keyframes afNeonBar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+html.af-lite #afNeonSplash{display:none}
+/* neon splash (preview) — CSS neon launch replaces the video */
+#afNeonSplash{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#040406;pointer-events:none;overflow:hidden}
+#afNeonSplash .afNsSweep{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 42%,rgba(255,190,80,.13) 50%,transparent 58%);transform:translateX(-70%);animation:afNsSweep 2.6s var(--af-cine) .3s infinite}
+@keyframes afNsSweep{0%{transform:translateX(-70%)}55%,100%{transform:translateX(70%)}}
+.afNsWrap{position:relative;width:132px;height:132px;display:grid;place-items:center}
+.afNsRing{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,176,32,.55);animation:afNsRingOut 2.2s var(--af-cine) infinite}
+.afNsRing.r2{animation-delay:1.1s}
+@keyframes afNsRingOut{0%{transform:scale(.62);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+.afNsCore{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 35% 30%,#2a1c05,#120b02 70%);border:2px solid var(--af-accent);box-shadow:0 0 24px rgba(255,176,32,.85),0 0 70px rgba(255,150,40,.5),inset 0 0 22px rgba(255,176,32,.45);animation:afNsPulse 1.6s ease-in-out infinite;overflow:hidden}
+.afNsCore img{width:100%;height:100%;object-fit:cover}
+@keyframes afNsPulse{0%,100%{box-shadow:0 0 18px rgba(255,176,32,.7),0 0 52px rgba(255,150,40,.38),inset 0 0 16px rgba(255,176,32,.35)}50%{box-shadow:0 0 34px rgba(255,176,32,1),0 0 96px rgba(255,150,40,.65),inset 0 0 28px rgba(255,176,32,.6)}}
+.afNsName{margin-top:1.7rem;font-size:1.65rem;font-weight:800;letter-spacing:.14em;direction:ltr;color:#fff3d6;text-shadow:0 0 14px rgba(255,176,32,.9),0 0 44px rgba(255,150,40,.55);animation:afNsFlicker 3.2s linear infinite}
+@keyframes afNsFlicker{0%,6.5%,8%,100%{opacity:1}7%{opacity:.35}42%,44.5%{opacity:1}43.5%{opacity:.55}}
+.afNsFa{margin-top:.35rem;color:#a09dab;font-size:.9rem}
+.afNsBar{margin-top:2.6rem;width:180px;height:5px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.09);box-shadow:inset 0 0 6px rgba(0,0,0,.6)}
+.afNsBar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff7a3c,#ffb020);box-shadow:0 0 14px rgba(255,176,32,.95),0 0 30px rgba(255,150,40,.5);animation:afNsLoad 2.3s var(--af-cine) .15s forwards}
+@keyframes afNsLoad{0%{width:0}55%{width:64%}100%{width:100%}}
+.afNsHint{margin-top:.9rem;color:#6f6c7d;font-size:.75rem}
+#afSplash.done{opacity:0;transform:scale(1.07);visibility:hidden;pointer-events:none;transition:opacity .8s var(--af-cine),transform .8s var(--af-cine),visibility .8s}
 </style>
 </head>
 <body>
-<div id="afSplash"><video id="afSplVid" muted playsinline preload="auto" poster="splash-poster.jpg" src="splash.mp4"></video><img id="afSplEnd" src="splash-end.jpg" alt=""><div id="afNeon"><i class="afNeonGlow"></i><i class="afNeonRing"></i><i class="afNeonRing"></i><i class="afNeonSweep"></i><div class="afNeonBar"><i></i></div></div></div>
+<div id="afSplash"><video id="afSplVid" muted playsinline preload="auto" poster="splash-poster.jpg" src="splash.mp4"></video><img id="afSplEnd" src="splash-end.jpg" alt=""><div id="afNeonSplash"><span class="afNsSweep"></span><div class="afNsWrap"><span class="afNsRing"></span><span class="afNsRing r2"></span><div class="afNsCore"><img src="amf-logo.png" alt=""></div></div><div class="afNsName">AMIR MOVIE</div><div class="afNsFa">دنیای فیلم و سریال، بدون سانسور</div><div class="afNsBar"><i></i></div><div class="afNsHint">در حال بارگذاری…</div></div></div>
 <div id="afOffline" hidden>اتصال اینترنت برقرار نیست</div>
 <header id="afHead" class="gl-blur">
   <div id="afLogo"><img src="amf-logo.png" alt=""></div>
@@ -1128,6 +1169,18 @@ if(from>0){var seek=function(){try{v.currentTime=from}catch(err){}go()};if(v.rea
 v.addEventListener('timeupdate',function(){try{if(v.currentTime>=dur-0.6)settle(600)}catch(err){}});
 v.addEventListener('ended',function(){settle(600)});
 setTimeout(function(){if(!settled)settle(600)},(from>0?2.5:5)*1000+2000)}
+/* v1.0.35: neon launch (preview) — CSS neon splash replaces the video; tap skips */
+var afNeonEl=document.getElementById('afNeonSplash');
+if(afNeonEl&&!reduced){
+try{if(v)v.style.display='none'}catch(err){}
+try{if(e)e.style.display='none'}catch(err){}
+document.body.classList.add('af-splashing');afSyncStatusBar();
+var afNeonDone=false;
+function afNeonEnd(fast){if(afNeonDone)return;afNeonDone=true;s.classList.add('done');setTimeout(endSplash,fast?260:850)}
+s.addEventListener('click',function(){afNeonEnd(true)});
+setTimeout(function(){afNeonEnd(false)},2450);
+return;
+}
 var full=true,seen=null;try{seen=localStorage.getItem('splashSeenVersion')}catch(err){}
 var code=avc();if(seen===String(code))full=false;
 try{localStorage.setItem('splashSeenVersion',String(code))}catch(err){}
