@@ -403,7 +403,7 @@ html[data-theme="light"] .schChip{background:#fff;border-color:rgba(0,0,0,.09);c
 html[data-theme="light"] .schChip .x{background:rgba(0,0,0,.07);color:#55555f}
 .empty svg{width:44px;height:44px;opacity:.4;margin:0 auto 10px}
 .setGrp{font-size:12px;font-weight:700;color:#9a9aad;margin:18px 2px 0}
-.set-dot{width:9px;height:9px;border-radius:50%;background:#ff453a;flex:none}
+.set-dot{width:9px;height:9px;border-radius:50%;background:#ff453a;flex:none}.dock-dot{position:absolute;top:5px;right:calc(50% - 19px);width:9px;height:9px;border-radius:50%;background:#ff453a}
 .abRow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 2px;font-size:14px}
 .abRow+.abRow{border-top:1px solid rgba(255,255,255,.07)}
 .abRow span{color:#9a9aad;flex:none}
@@ -808,7 +808,7 @@ html[data-theme="light"] .set-row+.set-row,html[data-theme="light"] .abRow+.abRo
   <button type="button" data-nav="series"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>سریال</button>
   <button type="button" data-nav="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>جستجو</button>
   <button type="button" data-nav="favs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3 13.3 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.5 0 4.7 1.9 4.7 4.8 0 4-4 7.2-9 11.2z"/></svg>علاقه‌مندی</button>
-  <button type="button" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>تنظیمات</button>
+  <button type="button" data-nav="settings"><span class="dock-dot" id="afDockUpdDot" hidden></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>تنظیمات</button>
 </nav>
 <div id="afToast"></div>
 <script>
@@ -1084,7 +1084,7 @@ function openAbout(){$('#afSheetTitle').textContent='درباره برنامه';
 function initDefQ(){var v='';try{v=localStorage.getItem('amf-defq')||''}catch(e){}$$('#setDefQ button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)})}
 $('#setDefQ').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('#setDefQ button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');try{localStorage.setItem('amf-defq',b.getAttribute('data-v'))}catch(err){}toast('کیفیت پیش‌فرض ذخیره شد')});
 function afDefQ(){try{return localStorage.getItem('amf-defq')||''}catch(e){return''}}
-function afUpdDotSync(){var d=$('#setUpdDot');if(!d)return;d.hidden=!updState.pending;var sub=$('#setUpdSub');if(sub)sub.textContent=updState.pending?('نسخهٔ جدید '+faVer(updState.pending.versionName||'')+' موجود است'):('نسخه '+faVer(AF_VER.name)+' نصب شده');$$('.afVer').forEach(function(e){e.textContent=faVer(AF_VER.name)})}
+function afUpdDotSync(){var d=$('#setUpdDot');if(d)d.hidden=!updState.pending;var dd=$('#afDockUpdDot');if(dd)dd.hidden=!updState.pending;var sub=$('#setUpdSub');if(sub)sub.textContent=updState.pending?('نسخهٔ جدید '+faVer(updState.pending.versionName||'')+' موجود است'):('نسخه '+faVer(AF_VER.name)+' نصب شده');$$('.afVer').forEach(function(e){e.textContent=faVer(AF_VER.name)})}
 /* v1.0.4: Dastyar-style in-app update — auto-pop, 24h vc-scoped snooze, 1-min cadence, progress ring */
 var AF_VER={code:13,name:'1.0.12'};
 var AF_MANIFEST='https://raw.githubusercontent.com/AMIRFZ24/amir-movie/main/app-version.json';
