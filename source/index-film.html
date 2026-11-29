@@ -1042,7 +1042,7 @@ function afUpdDotSync(){var d=$('#setUpdDot');if(!d)return;d.hidden=!updState.pe
 var AF_VER={code:10,name:'1.0.9'};
 var AF_MANIFEST='https://raw.githubusercontent.com/AMIRFZ24/amir-movie/main/app-version.json';
 /* v1.0.9: OTA web updates — versioned web bundle zip, background download, next-open activation, previous-bundle fallback */
-var AF_WEB_VER=11;
+var AF_WEB_VER=12;
 var afWebDlDone={};
 window.__afWebBundleResult=function(st,vc){try{if(st!=='ok')delete afWebDlDone[vc];else console.log('[af-web] bundle '+vc+' ready — applies on next open')}catch(e){}};
 function afWebCheck(m){try{var w=m&&m.web;if(!w)return;var wv=parseInt(w.versionCode,10)||0;if(wv<=AF_WEB_VER||afWebDlDone[wv])return;if(!w.url||!w.sha256)return;if(!window.AMIRNative||typeof AMIRNative.downloadWebBundle!=='function')return;afWebDlDone[wv]=1;try{AMIRNative.downloadWebBundle(w.url,w.sha256,wv)}catch(e){delete afWebDlDone[wv]}}catch(e){}}
