@@ -1,8 +1,8 @@
 {
-  "versionCode": 19,
-  "versionName": "1.0.18",
-  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.18/AMIR-Movie-1.0.18.apk",
-  "changelog": "🔀 بررسی آپدیت با پروکسی — دیگر خطای CORS نمی‌دهد\n🔗 در صورت خطا، لینک مستقیم دانلود از گیت‌هاب",
+  "versionCode": 20,
+  "versionName": "1.0.19",
+  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.19/AMIR-Movie-1.0.19.apk",
+  "changelog": "🎬 نوار دانلود در صفحه جزئیات به پایین صفحه چسبید\n🃏 کادر سفید زیر کارت‌ها حذف شد — نام و امتیاز مستقیم روی پس‌زمینه",
   "sizeMB": "8.4",
   "web": {
     "versionCode": 20,
