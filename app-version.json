@@ -1,8 +1,8 @@
 {
-  "versionCode": 36,
-  "versionName": "1.0.35",
-  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.35/AMIR-Movie-1.0.35.apk",
-  "changelog": "🎨 بازطراحی کامل UI/UX — مثل پیش‌نمایش تأییدشده\n✨ حرکت نرم و سینمایی در کل برنامه\n🌟 باز شدن برنامه با لانچ نئون نوری",
+  "versionCode": 37,
+  "versionName": "1.0.36",
+  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.36/AMIR-Movie-1.0.36.apk",
+  "changelog": "🎨 بیس برنامه مثل پیش‌نمایش شد — تیره به‌صورت پیش‌فرض، آبی به‌جای نارنجی\n💙 تم آبی — لانچ نئون آبی و تم روشن هم مثل پیش‌نمایش",
   "sizeMB": "8.4",
   "web": {
     "versionCode": 20,
