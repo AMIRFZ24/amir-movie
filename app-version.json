@@ -1,8 +1,8 @@
 {
-  "versionCode": 20,
-  "versionName": "1.0.19",
-  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.19/AMIR-Movie-1.0.19.apk",
-  "changelog": "🎬 نوار دانلود در صفحه جزئیات به پایین صفحه چسبید\n🃏 کادر سفید زیر کارت‌ها حذف شد — نام و امتیاز مستقیم روی پس‌زمینه",
+  "versionCode": 21,
+  "versionName": "1.0.20",
+  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.20/AMIR-Movie-1.0.20.apk",
+  "changelog": "🐛 کادرهای اطلاعاتی صفحه جزئیات دیگر زیر دکمه دانلود پنهان نمی‌شوند\n📜 اسکرول صفحه جزئیات بالای نوار دانلود می‌ماند",
   "sizeMB": "8.4",
   "web": {
     "versionCode": 20,
