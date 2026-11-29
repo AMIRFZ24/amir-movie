@@ -132,9 +132,6 @@ html.af-lite #afHeroDots button{transition:none!important}
 .dbox span{display:block;font-size:11px;color:#9a9aad;margin-bottom:3px}
 .dbox b{font-size:14px}
 #afDlHint{font-size:13px;line-height:2;color:#c9c9d4;margin-top:14px}
-#afDlPage{width:100%;min-height:52px;margin-top:12px;border-radius:16px;background:linear-gradient(135deg,var(--af-accent),var(--af-accent-2));color:#fff;font-size:15px;font-weight:800;box-shadow:0 10px 24px rgba(var(--af-accent-rgb),.35)}
-#afDlPage{transition:transform .2s cubic-bezier(.2,.9,.3,1.4)}
-#afDlPage:active{transform:scale(.98)}
 #afDLoad{min-height:300px;display:flex;align-items:center;justify-content:center;color:#9a9aad}
 /* dock */
 #afDock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:35;display:flex;gap:4px;background:rgba(26,26,32,.92);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.55);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
@@ -411,8 +408,8 @@ html[data-theme="light"] .schChip .x{background:rgba(0,0,0,.07);color:#55555f}
 .dlRow:active{background:rgba(var(--af-accent-rgb),.12)}
 .dlVpn{display:flex;align-items:center;gap:8px;background:rgba(255,214,64,.13);border:1px solid rgba(255,214,64,.35);color:#e8c85a;border-radius:12px;padding:10px 12px;font-size:12px;text-align:right;line-height:1.7;margin-top:16px}
 html[data-theme="light"] .dlVpn{background:rgba(255,193,7,.16);border-color:rgba(255,193,7,.45);color:#7a5b00}
-#afDl,#afDlPage{display:flex;align-items:center;justify-content:center;gap:8px}
-#afDl svg,#afDlPage svg{width:20px;height:20px;flex:none}
+#afDl{display:flex;align-items:center;justify-content:center;gap:8px}
+#afDl svg{width:20px;height:20px;flex:none}
 #afFilterDoneQ{width:100%;min-height:52px;margin-top:18px;border-radius:16px;background:linear-gradient(135deg,var(--af-accent),var(--af-accent-2));color:#fff;font-size:15px;font-weight:800}
 /* v1.0.6 — AMIR Movie glass system (film/glass-system.css — the same code ships in index-film.html) */
 :root{
@@ -657,6 +654,17 @@ html[data-theme="light"] #afTitle b{color:#14141a}
 .afSlide.on .afSlideRank{opacity:1;transform:translateY(0);transition-delay:.2s}
 @media (prefers-reduced-motion:reduce){.afSlideRank{transition:none}}
 html.af-lite .afSlideRank{transition:none!important}
+/* v1.0.30 — download quality sheet UI only (user spec): centered header + small X, glass quality buttons, selected state, glass warning; both themes */
+#afSheet:has(#afDlBody:not([hidden])) .shH{position:relative;justify-content:center;min-height:36px}
+#afSheet:has(#afDlBody:not([hidden])) #afSheetX{position:absolute;top:0;left:0;width:32px;height:32px;font-size:18px}
+.dlRow{background:var(--gl-bg);border:1px solid var(--gl-border);border-radius:20px;padding:14px 16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dlRow .q b{font-size:20px}
+.dlRow .sz{display:block;font-size:12px;font-weight:600;color:#9a9aad;direction:rtl;text-align:right;margin-top:2px}
+.dlRow.sel,.dlRow:active{border-color:var(--af-accent);background:rgba(var(--af-accent-rgb),.14)}
+html[data-theme="light"] .dlRow.sel,html[data-theme="light"] .dlRow:active{border-color:var(--af-accent);background:rgba(var(--af-accent-rgb),.14)}
+.dlVpn{background:var(--gl-bg);border:1px solid rgba(255,214,64,.35);color:#ffe9a8;border-radius:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html[data-theme="light"] .dlRow{background:var(--gl-bg);border-color:var(--gl-border)}
+html[data-theme="light"] .dlVpn{background:var(--gl-bg);border-color:rgba(255,193,7,.4);color:#7a5b00}
 </style>
 </head>
 <body>
@@ -766,7 +774,6 @@ html.af-lite .afSlideRank{transition:none!important}
       <div id="afDGenres"></div>
     </div>
     <div id="afTabDl" class="afTab" hidden>
-      <button id="afDlPage" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg> انتخاب کیفیت و دانلود</button>
       <button id="afTrailer" type="button">▶ تریلر در یوتیوب</button>
     </div>
     <div id="afTabSim" class="afTab" hidden><div class="grid" id="afSimGrid"></div></div>
@@ -1051,7 +1058,6 @@ if(window.AMIRNative&&typeof window.AMIRNative.openShop==='function'){try{window
 toast('صفحه دانلود باز شد — دکمه «دانلود مستقیم» را بزن');
 try{if(window.AMIRNative&&typeof window.AMIRNative.haptic==='function')window.AMIRNative.haptic()}catch(e){}}
 $('#afDl').addEventListener('click',openDlSheet);
-$('#afDlPage').addEventListener('click',openDlSheet);
 $('#afFav').addEventListener('click',function(){if(!curDetail)return;var i=favs.findIndex(function(f){return f.id===curDetail.id&&f.type===curDetail.type});if(i>=0){favs.splice(i,1);toast('از علاقه‌مندی‌ها حذف شد')}else{favs.push({id:curDetail.id,type:curDetail.type,title:curDetail.title,rt:curRaw?(curRaw.title&&curRaw.title.rendered||''):'',poster:curDetail.poster,year:curDetail.year,link:curDetail.link});toast('به علاقه‌مندی‌ها اضافه شد')}saveFavs();$('#afFav').classList.toggle('on',i<0)});
 /* favorites view */
 function renderFavs(){var box=$('#afFavs');$('#favsEmpty').hidden=favs.length>0;box.innerHTML=favs.map(function(f){var src=afCachedItem(f.type,f.id);var rt=src?(src.title&&src.title.rendered):(f.rt||f.title);var sp=splitTitle(cleanTitle(rt));var gn=src?genreOf(src):[];var info=afInfoGet(f.id);return '<button type="button" class="pcard" data-type="'+f.type+'" data-id="'+f.id+'"><span class="pimg"><span class="prm" data-rm="'+f.id+'|'+f.type+'">×</span>'+(f.poster?'<img loading="lazy" decoding="async" src="'+esc(f.poster)+'" alt="" onload="this.classList.add(\'ld\')">':'<span class="sk"></span>')+afAvHTML({title:{rendered:rt}})+(gn.length?'<span class="pgen">'+gn.map(function(g){return '<i>'+esc(g)+'</i>'}).join('')+'</span>':'')+'</span><span class="ptitle" dir="auto">'+esc(sp.fa?faNum(sp.fa):sp.en)+'</span>'+afRateRow(info,f.year,f.type)+'</button>'}).join('');afEnrichCards(favs.map(function(f){return{id:f.id,link:f.link}}))}
@@ -1261,7 +1267,7 @@ function dlRowHTML(row,url){
   var size=dlSizeText(row.size||'');
   var defq=(afDefQ()&&dlRes(row)===afDefQ())?'<span class="defq">پیش‌فرض</span>':'';
   var sz=size?'<span class="sz">'+esc(size)+'</span>':'<span class="sz" data-head="'+esc(url)+'"></span>';
-  return '<div class="dlRowWrap"><button type="button" class="dlRow" data-url="'+esc(url)+'"><span class="q"><b dir="ltr">'+esc(big)+'</b>'+(label?'<span'+(audio?' class="anote"':'')+'>'+esc(label)+'</span>':'')+defq+'</span>'+sz+'</button></div>';
+  return '<div class="dlRowWrap"><button type="button" class="dlRow" data-url="'+esc(url)+'"><span class="q"><b dir="ltr">'+esc(big)+'</b>'+sz+(label?'<span'+(audio?' class="anote"':'')+'>'+esc(label)+'</span>':'')+defq+'</span></button></div>';
 }
 function dlHeadSize(url,el){try{fetch(url,{method:'HEAD',mode:'cors',redirect:'follow'}).then(function(r){var cl=r.headers.get('Content-Length');if(cl){var n=parseInt(cl,10);if(n>0){el.textContent=dlSize(n);el.removeAttribute('data-head')}}}).catch(function(){})}catch(e){}}
 function dlFindRow(url){
@@ -1293,7 +1299,7 @@ function renderDlSheet(){
   if(!h){dlErr('empty');return}
   h+='<div class="dlVpn">⚠️ دانلود بدون فیلترشکن — با VPN خطای ۵۰۳ می‌دهد.</div>';
   b.innerHTML=h;
-  b.querySelectorAll('.dlRow').forEach(function(el){el.addEventListener('click',function(){dlStart(el.getAttribute('data-url'))})});
+  b.querySelectorAll('.dlRow').forEach(function(el){el.addEventListener('click',function(){el.classList.add('sel');dlStart(el.getAttribute('data-url'))})});
   b.querySelectorAll('.sz[data-head]').forEach(function(el){dlHeadSize(el.getAttribute('data-head'),el)});
   b.querySelectorAll('[data-s]').forEach(function(el){el.addEventListener('click',function(){dlSel.season=+el.getAttribute('data-s');dlSel.episode=0;renderDlSheet()})});
   b.querySelectorAll('[data-e]').forEach(function(el){el.addEventListener('click',function(){dlSel.episode=+el.getAttribute('data-e');renderDlSheet()})});
