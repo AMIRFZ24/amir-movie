@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0e">
+<title>AMIR Movie</title>
+<script>try{var _t=localStorage.getItem('amf-theme');if(_t==='light'||(_t!=='dark'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--af-accent:#3B82F6;--af-accent-2:#2563EB;--af-accent-rgb:59,130,246}
+html{background:#0b0b0e}
+body{background:#0b0b0e;color:#f5f5f7;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;min-height:100dvh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+::-webkit-scrollbar{display:none}
+/* header */
+#afHead{position:sticky;top:0;z-index:30;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:linear-gradient(#0b0b0ef2,#0b0b0ecc 70%,transparent);display:flex;align-items:center;gap:10px}
+#afLogo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--af-accent),var(--af-accent-2));display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 8px 20px rgba(var(--af-accent-rgb),.35)}
+#afLogo svg{width:22px;height:22px}
+#afTitle{font-size:20px;font-weight:800;letter-spacing:.2px}
+#afTitle b{color:var(--af-accent)}
+#afSub{font-size:11px;color:#9a9aad;margin-top:1px}
+#afHead .sp{flex:1}
+main{padding:2px 0 calc(110px + env(safe-area-inset-bottom,0px))}
+section{padding:0 16px}
+/* hero */
+#afHeroWrap{position:relative;border-radius:24px;overflow:hidden;margin-bottom:22px;box-shadow:0 16px 40px rgba(0,0,0,.5);background:#191920}
+#afHeroTrack{display:flex;transition:transform .5s cubic-bezier(.2,.9,.25,1)}
+.afSlide{position:relative;flex:0 0 100%;min-height:230px;display:flex;align-items:flex-end;overflow:hidden}
+.afSlideBg{position:absolute;inset:0;background-size:cover;background-position:center 20%}
+.afSlideBg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,11,14,.96) 8%,rgba(11,11,14,.55) 45%,rgba(11,11,14,.15))}
+.afSlideIn{position:relative;padding:18px;width:100%}
+.afSlideK{font-size:11px;font-weight:700;color:var(--af-accent);letter-spacing:1px;margin-bottom:6px}
+.afSlideT{font-size:22px;font-weight:800;line-height:1.35;color:#fff}
+.afSlideM{font-size:12px;color:#c9c9d4;margin-top:6px}
+.afSlideGo{margin-top:12px;min-height:46px;padding:0 22px;border-radius:999px;background:linear-gradient(135deg,var(--af-accent),var(--af-accent-2));color:#fff;font-size:15px;font-weight:800;box-shadow:0 8px 20px rgba(var(--af-accent-rgb),.35)}
+.afSlideGo{transition:transform .18s cubic-bezier(.2,.9,.3,1.4)}
+.afSlideGo:active{transform:scale(.97)}
+#afHeroDots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:10px}
+#afHeroDots button{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.45);padding:0;transform:scaleX(1);transition:transform .3s cubic-bezier(.2,.9,.25,1),background .25s}
+#afHeroDots button.on{transform:scaleX(2.6);background:var(--af-accent)}
+#afDHero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,#0b0b0e 0%,rgba(11,11,14,0) 45%);pointer-events:none}
+html[data-theme="light"] #afDHero::after{background:linear-gradient(to top,#f3f4f7 0%,rgba(243,244,247,0) 45%)}
+/* v1.0.5 motion — hero stagger + Ken Burns */
+.afSlideIn>*{opacity:0;transform:translateY(12px);transition:opacity .35s cubic-bezier(.2,.9,.25,1),transform .35s cubic-bezier(.2,.9,.25,1)}
+.afSlide.on .afSlideIn>*{opacity:1;transform:translateY(0)}
+.afSlide.on .afSlideIn>*:nth-child(1){transition-delay:.02s}
+.afSlide.on .afSlideIn>*:nth-child(2){transition-delay:.08s}
+.afSlide.on .afSlideIn>*:nth-child(3){transition-delay:.14s}
+.afSlide.on .afSlideIn>*:nth-child(4){transition-delay:.2s}
+.afSlideIn .afSlideGo{transition:opacity .35s cubic-bezier(.2,.9,.25,1),transform .18s cubic-bezier(.2,.9,.3,1.4)}
+.afSlideBg{transition:transform 6s ease-out}
+.afSlide.on .afSlideBg{transform:scale(1.07)}
+.cnt{font-size:12px;color:#9a9aad;font-weight:700}
+main section{animation:afViewIn .25s cubic-bezier(.2,.9,.25,1) both}
+@keyframes afViewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#view-detail{animation:afDetailIn .3s cubic-bezier(.2,.9,.25,1) both}
+@keyframes afDetailIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+#view-detail.closing{animation:afDetailOut .25s cubic-bezier(.2,.9,.25,1) both}
+@keyframes afDetailOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(24px)}}
+#afDHero img{animation:afDHeroImgIn .55s cubic-bezier(.2,.9,.25,1) both}
+@keyframes afDHeroImgIn{from{transform:scale(1.06)}to{transform:scale(1)}}
+.pcard{transition:transform .2s cubic-bezier(.2,.9,.3,1.4)}
+.pcard:active{transform:scale(.97)}
+.chip,.yr,.seg button{transition:transform .2s cubic-bezier(.2,.9,.3,1.4)}
+.chip:active,.yr:active,.seg button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){main section,#view-detail,#afSheetCard,#afSheetBack,#afUpdCard,#afUpd{animation:none!important}#afHeroTrack{transition:none}.afSlideIn>*,.afSlideBg{transition:none!important}.pcard,.dlRow,.chip,.yr,.seg button,.afSlideGo{transition:none!important}#afDockPill{transition:none!important}#afHeroDots button{transition:none!important}}
+html.af-lite main section,html.af-lite #view-detail,html.af-lite #afSheetCard,html.af-lite #afSheetBack,html.af-lite #afUpdCard,html.af-lite #afUpd{animation:none!important}
+html.af-lite #afHeroTrack{transition:none}
+html.af-lite .afSlideIn>*,html.af-lite .afSlideBg{transition:none!important}
+html.af-lite .pcard,html.af-lite .dlRow,html.af-lite .chip,html.af-lite .yr,html.af-lite .seg button,html.af-lite .afSlideGo{transition:none!important}
+html.af-lite #afDockPill{transition:none!important}
+html.af-lite #afHeroDots button{transition:none!important}
+/* section heads */
+.secH{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 12px}
+.secH h2{font-size:17px;font-weight:800}
+.secH button{font-size:13px;color:#0a84ff;font-weight:700;min-height:44px;padding:0 6px}
+/* rails */
+.rail{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.pcard{flex:0 0 118px;scroll-snap-align:start;text-align:right;min-height:44px}
+.pimg{position:relative;width:118px;height:177px;border-radius:16px;overflow:hidden;background:#1e1e26;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.pimg img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.pimg img.ld{opacity:1}
+.pimg .sk{position:absolute;inset:0;background:#1e1e26;overflow:hidden}
+.pimg .sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.09) 50%,transparent 70%);animation:sh 1.3s infinite}
+@keyframes sh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.pbadge{position:absolute;top:8px;right:8px;font-size:10px;font-weight:700;background:rgba(11,11,14,.75);color:var(--af-accent);padding:4px 8px;border-radius:999px}
+.prm{position:absolute;top:6px;left:6px;z-index:2;width:28px;height:28px;border-radius:50%;background:rgba(11,11,14,.78);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:17px;line-height:26px;text-align:center}
+.ptitle{font-size:13px;font-weight:700;line-height:1.45;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:38px}
+.pen{display:block;font-size:11px;color:#9a9aad;line-height:1.45;height:16px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
+.pmeta{font-size:11px;color:#9a9aad;margin-top:2px}
+/* grids */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px;padding-bottom:8px}
+.grid .pcard{flex:none;width:100%;min-width:0}
+.grid .pimg{width:100%;height:auto;aspect-ratio:2/3}
+/* search */
+#afSearch{width:100%;min-height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:#191920;color:#f5f5f7;font-size:16px;padding:0 48px 0 18px;outline:none}
+#afSearch::placeholder{color:#6d6d7d}
+#afSearchWrap{position:relative;margin:6px 0 4px}
+#afSearchWrap svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;opacity:.55}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;background:#191920;border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:600;color:#c9c9d4}
+.chip.on{background:var(--af-accent);border-color:var(--af-accent);color:#fff;font-weight:800}
+/* detail */
+#view-detail{position:fixed;inset:0;z-index:40;background:#0b0b0e;overflow-y:auto;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+#afBack{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(11,11,14,.65);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
+#afBack svg{width:22px;height:22px}
+#afDHero{position:relative;min-height:300px;overflow:hidden}
+#afDHero img{width:100%;height:300px;object-fit:cover;object-position:center 20%}
+#afDHero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0b0b0e 4%,rgba(11,11,14,.35) 55%,rgba(11,11,14,.1))}
+#afDBody{padding:0 18px;margin-top:-64px;position:relative}
+#afDTitleFa{font-size:22px;font-weight:800;line-height:1.4}
+#afDMeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mchip{font-size:12px;font-weight:700;background:#1e1e26;border:1px solid rgba(255,255,255,.09);padding:7px 12px;border-radius:999px;color:#d8d8e2}
+#afDSyn{font-size:15px;line-height:2;color:#d8d8e2;margin-top:16px}
+#afDGenres{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#afDActions{position:sticky;bottom:0;display:flex;gap:10px;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#0b0b0e 35%)}
+#afDl{flex:1;min-height:54px;border-radius:16px;background:linear-gradient(135deg,var(--af-accent),var(--af-accent-2));color:#fff;font-size:16px;font-weight:800;box-shadow:0 10px 24px rgba(var(--af-accent-rgb),.35)}
+#afDl{transition:transform .2s cubic-bezier(.2,.9,.3,1.4)}
+#afDl:active{transform:scale(.98)}
+#afFav{width:54px;min-height:54px;border-radius:16px;background:#1e1e26;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center}
+#afFav svg{width:24px;height:24px}
+#afFav.on svg{fill:#ff453a;stroke:#ff453a}
+#afTrailer{width:100%;min-height:50px;margin-top:12px;border-radius:16px;background:#1e1e26;border:1px solid rgba(255,255,255,.1);font-size:15px;font-weight:700;color:#f5f5f7}
+#afTrailer{transition:transform .2s cubic-bezier(.2,.9,.3,1.4)}
+#afTrailer:active{transform:scale(.98)}
+#afTabs{margin-top:16px}
+.afTab{animation:afViewIn .18s ease both}
+#afDGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.dbox{background:#1e1e26;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px 14px}
+.dbox span{display:block;font-size:11px;color:#9a9aad;margin-bottom:3px}
+.dbox b{font-size:14px}
+#afDlHint{font-size:13px;line-height:2;color:#c9c9d4;margin-top:14px}
+#afDlPage{width:100%;min-height:52px;margin-top:12px;border-radius:16px;background:linear-gradient(135deg,var(--af-accent),var(--af-accent-2));color:#fff;font-size:15px;font-weight:800;box-shadow:0 10px 24px rgba(var(--af-accent-rgb),.35)}
+#afDlPage{transition:transform .2s cubic-bezier(.2,.9,.3,1.4)}
+#afDlPage:active{transform:scale(.98)}
+#afDLoad{min-height:300px;display:flex;align-items:center;justify-content:center;color:#9a9aad}
+/* dock */
+#afDock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:35;display:flex;gap:4px;background:rgba(26,26,32,.92);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.55);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+#afDock button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:76px;min-height:52px;padding:6px 10px;border-radius:999px;color:#9a9aad;font-size:11px;font-weight:700}
+#afDock button svg{width:22px;height:22px}
+#afDock button{position:relative;z-index:1}
+#afDock button.on{color:var(--af-accent)}
+#afDockPill{position:absolute;top:6px;bottom:6px;left:0;width:80px;border-radius:999px;background:rgba(var(--af-accent-rgb),.14);pointer-events:none;z-index:0;opacity:0;transition:transform .32s cubic-bezier(.2,.9,.3,1.2),width .32s cubic-bezier(.2,.9,.3,1.2),opacity .2s ease}
+#afDockPill.show{opacity:1}
+/* states */
+.err{margin:14px 0;background:#1e1e26;border:1px solid rgba(255,69,58,.3);border-radius:18px;padding:18px;text-align:center}
+.err p{font-size:14px;color:#ffb4ae;line-height:1.9}
+.err button{margin-top:12px;min-height:44px;padding:0 20px;border-radius:999px;background:#0a84ff;color:#fff;font-weight:700;font-size:14px}
+.empty{text-align:center;color:#9a9aad;font-size:14px;line-height:2;padding:34px 10px}
+.skelRow{display:flex;gap:12px;overflow:hidden}
+.skelRow i{flex:0 0 118px;height:177px;border-radius:16px;background:#1a1a20;overflow:hidden;position:relative}
+.skelRow i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.09) 50%,transparent 70%);animation:sh 1.3s infinite}
+#afToast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:60;background:#22222c;border:1px solid rgba(255,255,255,.12);color:#f5f5f7;font-size:13px;font-weight:700;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 12px 30px rgba(0,0,0,.5);max-width:86vw;text-align:center}
+#afToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@keyframes afSpin{to{transform:rotate(360deg)}}
+#afPtr{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%) translateY(-8px);z-index:32;background:#22222c;border:1px solid rgba(255,255,255,.12);color:#f5f5f7;font-size:13px;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+#afPtr.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#afDock{width:calc(100% - 32px);max-width:430px;justify-content:space-between}
+#afDock button{flex:1;min-width:0;min-height:52px;padding:6px 2px}
+/* filter bar */
+.fbar{margin:4px 0 2px}
+.fbar .lbl{font-size:11px;font-weight:700;color:#9a9aad;margin:10px 2px 6px}
+.seg{display:flex;gap:4px;background:#191920;border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:4px;min-width:0}
+.seg button,.yr,.chip,#mFilterBtn,#sFilterBtn{white-space:nowrap}
+.seg button{flex:1;min-height:40px;border-radius:999px;font-size:13px;font-weight:700;color:#c9c9d4}
+.seg button.on{background:var(--af-accent);color:#fff;font-weight:800}
+.yr-row{display:flex;gap:8px;overflow-x:auto;padding:6px 2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.yr{flex:none;min-height:38px;padding:0 16px;border-radius:999px;background:#191920;border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:600;color:#c9c9d4}
+.yr.on{background:var(--af-accent);border-color:var(--af-accent);color:#fff}
+.more{width:100%;min-height:48px;margin:10px 0 4px;border-radius:999px;background:#1e1e26;border:1px solid rgba(255,255,255,.1);font-size:14px;font-weight:700;color:#f5f5f7}
+/* settings */
+.set-card{background:#191920;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:6px 16px;margin:12px 0}
+.set-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0}
+.set-row+.set-row{border-top:1px solid rgba(255,255,255,.07)}
+.set-row .t{flex:1}
+.set-row .t b{display:block;font-size:15px;white-space:nowrap}
+.set-row .t span{font-size:12px;color:#9a9aad;line-height:1.7}
+.switch{position:relative;width:52px;height:32px;flex:none;border-radius:999px;background:#3a3a44;transition:.2s;border:0}
+.switch::after{content:"";position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.switch.on{background:var(--af-accent)}
+.switch.on::after{transform:translateX(-20px)}
+.set-btn{width:100%;min-height:52px;border-radius:16px;background:linear-gradient(135deg,var(--af-accent),var(--af-accent-2));color:#fff;font-size:15px;font-weight:800;margin:6px 0}
+.set-btn.ghost{background:#1e1e26;border:1px solid rgba(255,255,255,.1);color:#f5f5f7}
+/* v1.0.4: Dastyar-style update — bottom sheet + progress ring */
+#afUpd{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;animation:afBackIn .25s ease both}
+#afUpd.closing{animation:afBackOut .22s ease both}
+#afUpdCard{width:100%;max-width:480px;background:#1c1c22;border:1px solid rgba(255,255,255,.1);border-bottom:0;border-radius:28px 28px 0 0;padding:10px 22px calc(22px + env(safe-area-inset-bottom,0px));text-align:center;box-shadow:0 -12px 50px rgba(0,0,0,.5);animation:afSheetIn .3s cubic-bezier(.2,.9,.3,1.15) both}
+#afUpd.closing #afUpdCard{animation:afSheetOut .22s cubic-bezier(.2,.9,.25,1) both}
+.afUpdHandle{width:40px;height:5px;border-radius:999px;background:rgba(255,255,255,.25);margin:2px auto 14px}
+#afUpdCard img{width:72px;height:72px;border-radius:18px;object-fit:cover;margin:0 auto 12px}
+#afUpdTitle{font-size:18px;font-weight:800}
+#afUpdVer{font-size:13px;color:var(--af-accent);font-weight:700;margin-top:6px}
+#afUpdLog{margin-top:12px;max-height:32dvh;overflow-y:auto;text-align:right}
+.afUpdRow{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.8;color:#d8d8e2}
+.afUpdRowIc{font-size:18px;line-height:1.6;flex:none}
+.afUpdRowTx{flex:1;min-width:0}
+#afUpdNote{font-size:13px;line-height:1.9;color:#c9c9d4;margin-top:12px}
+#afUpdBtns{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+#afUpdGo{min-height:52px;border-radius:16px;background:linear-gradient(135deg,var(--af-accent),var(--af-accent-2));color:#fff;font-size:16px;font-weight:800}
+#afUpdLater{min-height:48px;border-radius:16px;background:transparent;border:1px solid rgba(255,255,255,.14);color:#c9c9d4;font-size:14px;font-weight:700}
+.afUpdRing{position:relative;width:120px;height:120px;margin:6px auto 0}
+.afUpdRing svg{width:120px;height:120px;display:block}
+.afUpdRingTrack{fill:none;stroke:rgba(255,255,255,.12);stroke-width:9}
+.afUpdRingFill{fill:none;stroke:var(--af-accent);stroke-width:9;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transform:rotate(-90deg);transform-box:fill-box;transform-origin:center}
+.afUpdRingPct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;direction:ltr}
+#afUpdPctNum{font-size:30px;font-weight:800}
+.afUpdPctSign{font-size:20px;font-weight:800;margin-inline-start:2px}
+#afUpdProgTitle{font-size:16px;font-weight:800;margin-top:14px}
+#afUpdProgSub{font-size:13px;color:#9a9aad;margin-top:4px}
+#afUpdGuide{margin-top:14px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);border-radius:14px;padding:12px;text-align:right}
+#afUpdGuideTx{font-size:13px;line-height:1.9;color:#f5d9a8}
+#afUpdGuideGo{width:100%;min-height:52px;border-radius:16px;background:linear-gradient(135deg,var(--af-accent),var(--af-accent-2));color:#fff;font-size:16px;font-weight:800;margin-top:12px}
+#afUpdProgActions{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+#afUpdCancel,#afUpdRetry{min-height:48px;border-radius:16px;background:#1e1e26;border:1px solid rgba(255,255,255,.1);color:#f5f5f7;font-size:14px;font-weight:700;width:100%}
+#afUpdBrowser{display:block;margin:4px auto 0;font-size:13px;color:var(--af-accent);font-weight:700;min-height:44px}
+/* light theme */
+html[data-theme="light"]{background:#f3f4f7}
+html[data-theme="light"]{--af-accent:#2563EB;--af-accent-2:#1D4ED8;--af-accent-rgb:37,99,235}
+html[data-theme="light"] body{background:#f3f4f7;color:#14141a}
+html[data-theme="light"] #afHead{background:linear-gradient(#f3f4f7f2,#f3f4f7cc 70%,transparent)}
+html[data-theme="light"] #afTitle,html[data-theme="light"] .ptitle,html[data-theme="light"] #afDTitleFa,html[data-theme="light"] .secH h2{color:#14141a}
+html[data-theme="light"] #afSub,html[data-theme="light"] .pmeta,html[data-theme="light"] .fbar .lbl,html[data-theme="light"] .pen{color:#6d6d7d}
+html[data-theme="light"] .chip,html[data-theme="light"] .yr,html[data-theme="light"] .seg,html[data-theme="light"] .set-card,html[data-theme="light"] .more,html[data-theme="light"] #afTrailer,html[data-theme="light"] .mchip,html[data-theme="light"] #afFav,html[data-theme="light"] #afSearch{background:#fff;border-color:rgba(0,0,0,.09);color:#14141a}
+html[data-theme="light"] #afSearch::placeholder{color:#8a8a98}
+html[data-theme="light"] .chip,html[data-theme="light"] .yr,html[data-theme="light"] .seg button{color:#55555f}
+html[data-theme="light"] .pimg,html[data-theme="light"] .skelRow i{background:#e4e5ea;box-shadow:0 10px 26px rgba(0,0,0,.12)}
+html[data-theme="light"] #afHeroWrap{box-shadow:0 16px 40px rgba(0,0,0,.18)}
+html[data-theme="light"] #afDock{background:rgba(255,255,255,.94);border-color:rgba(0,0,0,.09);box-shadow:0 16px 40px rgba(0,0,0,.18)}
+html[data-theme="light"] #afDock button{color:#6d6d7d}
+html[data-theme="light"] #afDSyn{color:#3c3c46}
+html[data-theme="light"] #afUpd{background:rgba(0,0,0,.35)}
+html[data-theme="light"] #afUpdCard{background:#fff;border-color:rgba(0,0,0,.08)}
+html[data-theme="light"] #afUpdNote{color:#3c3c46}
+html[data-theme="light"] .afUpdHandle{background:rgba(0,0,0,.2)}
+html[data-theme="light"] .afUpdRow{background:#f0f0f3;border-color:rgba(0,0,0,.08);color:#3c3c46}
+html[data-theme="light"] .afUpdRingTrack{stroke:rgba(0,0,0,.1)}
+html[data-theme="light"] #afUpdProgSub{color:#6d6d7d}
+html[data-theme="light"] #afUpdGuide{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.4)}
+html[data-theme="light"] #afUpdGuideTx{color:#7c5410}
+html[data-theme="light"] #afUpdLater,html[data-theme="light"] #afUpdCancel,html[data-theme="light"] #afUpdRetry,html[data-theme="light"] .set-btn.ghost{background:#f0f0f3;border-color:rgba(0,0,0,.1);color:#14141a}
+html[data-theme="light"] #afToast{background:#22222c;color:#f5f5f7}
+html[data-theme="light"] #afSplash{background:#f3f4f7}
+html[data-theme="light"] .spl-name{color:#14141a}
+html[data-theme="light"] #view-detail{background:#f3f4f7}
+html[data-theme="light"] #afDHero::after{background:linear-gradient(to top,#f3f4f7 4%,rgba(243,244,247,.35) 55%,rgba(243,244,247,.1))}
+html[data-theme="light"] .err{background:#fff;border-color:rgba(255,69,58,.3)}
+html[data-theme="light"] .dbox{background:#fff;border-color:rgba(0,0,0,.09)}
+html[data-theme="light"] #afDActions{background:linear-gradient(transparent,#f3f4f7 35%)}
+html[data-theme="light"] #afDlHint{color:#55555f}
+html[data-theme="light"] .pimg .sk{background:#e4e5ea}
+html[data-theme="light"] .pimg .sk::after,html[data-theme="light"] .skelRow i::after{background:linear-gradient(100deg,transparent 30%,rgba(0,0,0,.07) 50%,transparent 70%)}
+html[data-theme="light"] .empty{color:#6d6d7d}
+/* splash */
+#afSplash{position:fixed;inset:0;z-index:100;background:#0b0b0e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;pointer-events:none;animation:afSplashOut .3s ease .72s both}
+@keyframes afSplashOut{to{opacity:0;visibility:hidden}}
+.spl-glow{position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(var(--af-accent-rgb),.38),transparent 70%);animation:afGlow .9s ease both}
+@keyframes afGlow{0%{opacity:0;transform:scale(.7)}40%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+.spl-logo{position:relative;width:150px;height:150px;border-radius:36px;object-fit:cover;box-shadow:0 20px 50px rgba(0,0,0,.6);animation:afSplashIn .7s cubic-bezier(.2,.9,.25,1.1) both}
+@keyframes afSplashIn{0%{opacity:0;transform:scale(.8) rotate(-2deg)}60%{opacity:1;transform:scale(1.02) rotate(.5deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+.spl-name{position:relative;font-size:20px;font-weight:800;letter-spacing:.5px;animation:afSplashIn .7s .08s both}
+.spl-name b{color:var(--af-accent)}
+#afLogo img{width:100%;height:100%;object-fit:cover;border-radius:13px}
+.pimg,.ptitle,.pmeta{display:block}
+@media (prefers-reduced-motion:reduce){.spl-logo,.spl-name,.spl-glow{animation:none!important}#afSplash{animation:afSplashOut .2s ease .15s both}}
+html.af-lite .spl-logo,html.af-lite .spl-name,html.af-lite .spl-glow{animation:none!important}
+html.af-lite #afSplash{animation:afSplashOut .2s ease .15s both}
+[hidden]{display:none!important}
+
+/* v1.0.1 */
+:root{--sat:24px}
+#afHead{padding:calc(10px + var(--sat)) 16px 10px}
+#afSub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#afHead>div:nth-child(2){min-width:0;overflow:hidden}
+#afPtr{top:calc(64px + var(--sat))}
+main{padding:2px 0 calc(108px + env(safe-area-inset-bottom,0px))}
+.afSlideBg{background-position:center top}
+.afSlideBg::after{background:linear-gradient(to top,rgba(11,11,14,.98) 0%,rgba(11,11,14,.9) 30%,rgba(11,11,14,.45) 62%,rgba(11,11,14,.12) 100%)}
+.afSlideT{text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.grid{align-items:start}
+.pbadge{top:auto;bottom:8px;font-size:9px;padding:3px 7px}
+.secH h2 svg{width:18px;height:18px;vertical-align:-3px;color:var(--af-accent)}
+#afDock{background:rgba(26,26,32,.97)}
+#view-detail{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px));padding-left:0;padding-right:0}
+#afBack{top:calc(var(--sat) + 12px);right:16px}
+#afDHero img{object-position:center top}
+#afDHero::after{background:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 26%),linear-gradient(to top,#0b0b0e 4%,rgba(11,11,14,.35) 55%,rgba(11,11,14,.1))}
+#afDTitleFa{font-size:22px;font-weight:800;line-height:1.45}
+#afDTitleEn{font-size:14px;font-weight:600;color:#9a9aad;margin-top:4px;text-align:right}
+#afDSyn{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#afDSyn.open{display:block;-webkit-line-clamp:unset}
+#afSynMore{margin-top:0;font-size:13px;color:var(--af-accent);font-weight:700;min-height:44px;padding:0 4px}
+#afDActions{background:#0b0b0e;border-top:1px solid rgba(255,255,255,.08)}
+html[data-theme="light"] #afDActions{background:#f3f4f7;border-top-color:rgba(0,0,0,.08)}
+html[data-theme="light"] #afDHero::after{background:linear-gradient(to bottom,rgba(0,0,0,.42),transparent 26%),linear-gradient(to top,#f3f4f7 4%,rgba(243,244,247,.35) 55%,rgba(243,244,247,.1))}
+/* filter row: av seg + filter button */
+.frow{display:flex;gap:8px;align-items:center}
+.frow .seg{flex:1}
+#mFilterBtn,#sFilterBtn{flex:none;min-height:48px;padding:0 16px;border-radius:999px;background:#191920;border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:700;color:var(--af-accent);display:flex;align-items:center;gap:6px}
+#mFilterBtn svg,#sFilterBtn svg{width:16px;height:16px}
+html[data-theme="light"] #mFilterBtn,html[data-theme="light"] #sFilterBtn{background:#fff;border-color:rgba(0,0,0,.09)}
+/* bottom sheet (filter + download) */
+#afSheet{position:fixed;inset:0;z-index:70}
+#afSheetBack{position:absolute;inset:0;background:rgba(0,0,0,.55);animation:afBackIn .25s ease both}
+@keyframes afBackIn{from{opacity:0}to{opacity:1}}
+@keyframes afBackOut{from{opacity:1}to{opacity:0}}
+#afSheetCard{position:absolute;left:0;right:0;bottom:0;max-height:80dvh;display:flex;flex-direction:column;background:#1c1c22;border:1px solid rgba(255,255,255,.1);border-bottom:0;border-radius:24px 24px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));animation:afSheetIn .3s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes afSheetIn{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+#afSheet.closing #afSheetCard{animation:afSheetOut .22s cubic-bezier(.2,.9,.25,1) both}
+@keyframes afSheetOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(32px)}}
+#afSheet.closing #afSheetBack{animation:afBackOut .22s ease both}
+.shH{display:flex;align-items:center;justify-content:space-between;flex:none;margin-bottom:6px}
+.shH b{font-size:16px}
+#afSheetX{width:44px;height:44px;border-radius:50%;background:#2a2a34;color:#f5f5f7;font-size:22px;display:flex;align-items:center;justify-content:center}
+#afSheetBody{overflow-y:auto}
+#afSheetBody .lbl{font-size:11px;font-weight:700;color:#9a9aad;margin:12px 2px 6px}
+#afFilterDone{width:100%;min-height:52px;margin-top:18px;border-radius:16px;background:linear-gradient(135deg,var(--af-accent),var(--af-accent-2));color:#fff;font-size:15px;font-weight:800}
+html[data-theme="light"] #afSheetCard{background:#fff;border-color:rgba(0,0,0,.08)}
+html[data-theme="light"] #afSheetX{background:#f0f0f3;color:#14141a}
+html[data-theme="light"] #afSheetBody .lbl{color:#6d6d7d}
+/* download sheet */
+.dlSpin{width:34px;height:34px;margin:22px auto 10px;border:3px solid rgba(var(--af-accent-rgb),.25);border-top-color:var(--af-accent);border-radius:50%;animation:afSpin .7s linear infinite}
+.dlMsg{text-align:center;font-size:14px;line-height:2;color:#d8d8e2;padding:6px 4px 14px}
+.dlBtns{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.dlBtns button{min-height:52px;border-radius:16px;background:linear-gradient(135deg,var(--af-accent),var(--af-accent-2));color:#fff;font-size:15px;font-weight:800}
+.dlBtns button.ghost{background:#1e1e26;border:1px solid rgba(255,255,255,.1);color:#f5f5f7}
+html[data-theme="light"] .dlMsg{color:#3c3c46}
+html[data-theme="light"] .dlBtns button.ghost{background:#f0f0f3;border-color:rgba(0,0,0,.1);color:#14141a}
+.dlSec{font-size:12px;font-weight:700;color:var(--af-accent);margin:14px 2px 8px}
+.dlChips{display:flex;gap:8px;overflow-x:auto;padding:2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.chips .chip,.yr-row .yr,.dlChips .chip{scroll-snap-align:start}
+.dlRow{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:#1e1e26;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;margin-top:8px;min-height:64px}
+.dlRow{transition:transform .2s cubic-bezier(.2,.9,.3,1.4)}
+.dlRow:active{transform:scale(.98)}
+.dlRow .q{flex:1;min-width:0;text-align:right}
+.dlRow .q b{display:block;font-size:17px;font-weight:800;color:#f5f5f7;direction:ltr;text-align:right}
+.dlRow .q span{display:block;font-size:11px;color:#9a9aad;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlRow .q span.anote{white-space:normal}
+.dlRow .sz{flex:none;font-size:13px;font-weight:700;color:#c9c9d4;direction:ltr;text-align:left}
+.dlRow .defq{display:inline-block;font-size:10px;font-weight:800;color:var(--af-accent);background:rgba(var(--af-accent-rgb),.14);border-radius:999px;padding:2px 8px;margin-top:3px}
+html[data-theme="light"] .dlRow{background:#fff;border-color:rgba(0,0,0,.09)}
+html[data-theme="light"] .dlRow .q b{color:#14141a}
+html[data-theme="light"] .dlRow .q span{color:#6d6d7d}
+html[data-theme="light"] .dlRow .sz{color:#55555f}
+.dlProg{height:8px;border-radius:999px;background:#2a2a34;overflow:hidden;margin-top:14px}
+.dlProg i{display:block;height:100%;background:var(--af-accent);border-radius:999px;transform-origin:right;transition:transform .3s}
+.dlPct{text-align:center;font-size:22px;font-weight:800;margin-top:10px}
+.dlMeta{text-align:center;font-size:12px;color:#9a9aad;margin-top:4px}
+/* downloads view */
+.dlItem{display:flex;gap:12px;background:#191920;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:12px;margin-top:10px;align-items:center}
+.dlItem img{width:52px;height:78px;border-radius:10px;object-fit:cover;flex:none;background:#232329}
+.dlItem .b{flex:1;min-width:0}
+.dlItem .t{font-size:14px;font-weight:700;line-height:1.5}
+.dlItem .s{font-size:12px;color:#9a9aad;margin-top:2px}
+.dlItem .bar{height:6px;border-radius:999px;background:#2a2a34;overflow:hidden;margin-top:8px}
+.dlItem .bar i{display:block;height:100%;background:var(--af-accent);transform-origin:right}
+.dlItem .acts{display:flex;gap:8px;margin-top:10px}
+.dlItem .acts button{min-height:40px;padding:0 14px;border-radius:999px;background:var(--af-accent);color:#fff;font-size:13px;font-weight:700}
+.dlItem .acts button.ghost{background:#2a2a34;color:#f5f5f7}
+.dlItem .acts button.danger{background:transparent;border:1px solid rgba(255,69,58,.4);color:#ff8a80}
+html[data-theme="light"] .dlItem{background:#fff;border-color:rgba(0,0,0,.09)}
+html[data-theme="light"] .dlItem .s{color:#6d6d7d}
+html[data-theme="light"] .dlItem .acts button.ghost{background:#f0f0f3;color:#14141a}
+.set-go{font-size:26px;color:var(--af-accent);min-width:44px;min-height:44px;flex:none}
+/* splash video: user-approved animated logo (2s trim, 480px) — lite/reduced-motion/error = static logo */
+video.spl-logo{background:#0b0b0e}
+.spl-static{display:none}
+@media (prefers-reduced-motion:reduce){video.spl-logo{display:none}.spl-static{display:block}}
+html.af-lite video.spl-logo{display:none}
+html.af-lite .spl-static{display:block}
+
+/* v1.0.3 */
+body.lock{overflow:hidden;position:fixed;width:100%}
+#afOffline{position:sticky;top:0;z-index:31;display:none;background:#7f1d1d;color:#fff;font-size:12px;font-weight:700;text-align:center;padding:9px 16px}
+#afOffline.show{display:block}
+html[data-theme="light"] #afOffline{background:#fee2e2;color:#991b1b}
+#afHead{transition:padding .25s ease}
+#afHeadSearch{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;color:#c9c9d4}
+#afHeadSearch svg{width:22px;height:22px}
+#afHead.collapsed{padding-top:calc(6px + var(--sat));padding-bottom:6px}
+#afHead.collapsed #afLogo,#afHead.collapsed #afSub,#afHead.collapsed #afHeadSearch{display:none}
+#afHead.collapsed #afTitle{font-size:15px}
+body.af-nohead #afHead{display:none}
+.frow .seg{min-width:0}
+@media (max-width:340px){.frow .seg button{padding:0 6px;font-size:12px}#mFilterBtn span,#sFilterBtn span{display:none}#mFilterBtn,#sFilterBtn{padding:0 12px;min-height:44px}}
+#afSheetBack{touch-action:none}
+#afSheetCard{overscroll-behavior:contain}
+#afSheetBody{overscroll-behavior:contain}
+.searchRow{display:flex;gap:10px;align-items:center;margin:6px 0 4px}
+.searchRow #afSearchWrap{flex:1;margin:0}
+#afSearch{padding:0 48px}
+#afSearchWrap svg{opacity:.85}
+#afSearch::-webkit-search-cancel-button{display:none}
+#afSearchX{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);color:#c9c9d4;font-size:18px;display:none;align-items:center;justify-content:center}
+#afSearchX.show{display:flex}
+html[data-theme="light"] #afSearchX{background:rgba(0,0,0,.07);color:#55555f}
+#qFilterBtn{flex:none;min-height:52px;min-width:52px;border-radius:999px;background:#191920;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;position:relative;color:var(--af-accent)}
+#qFilterBtn svg{width:20px;height:20px}
+#qFilterBtn .qb{position:absolute;top:-5px;left:-5px;min-width:20px;height:20px;border-radius:999px;background:var(--af-accent);color:#fff;font-size:11px;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 5px}
+#qFilterBtn .qb.show{display:flex}
+html[data-theme="light"] #qFilterBtn{background:#fff;border-color:rgba(0,0,0,.09)}
+.schH{font-size:13px;font-weight:800;margin:18px 2px 8px}
+.schChips{display:flex;flex-wrap:wrap;gap:8px}
+.schChip{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 8px 0 16px;border-radius:999px;background:#191920;border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:600;color:#c9c9d4}
+.schChip .x{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.09);color:#c9c9d4;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
+html[data-theme="light"] .schChip{background:#fff;border-color:rgba(0,0,0,.09);color:#55555f}
+html[data-theme="light"] .schChip .x{background:rgba(0,0,0,.07);color:#55555f}
+.empty svg{width:44px;height:44px;opacity:.4;margin:0 auto 10px}
+.setGrp{font-size:12px;font-weight:700;color:#9a9aad;margin:18px 2px 0}
+.set-dot{width:9px;height:9px;border-radius:50%;background:#ff453a;flex:none}
+.abRow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 2px;font-size:14px}
+.abRow+.abRow{border-top:1px solid rgba(255,255,255,.07)}
+.abRow span{color:#9a9aad;flex:none}
+.abRow b{font-weight:700;direction:ltr;text-align:left}
+.dlRow:active{background:rgba(var(--af-accent-rgb),.12)}
+.dlVpn{font-size:12px;color:#9a9aad;text-align:center;line-height:1.9;margin-top:16px}
+html[data-theme="light"] .dlVpn{color:#6d6d7d}
+#afDl,#afDlPage{display:flex;align-items:center;justify-content:center;gap:8px}
+#afDl svg,#afDlPage svg{width:20px;height:20px;flex:none}
+#afFilterDoneQ{width:100%;min-height:52px;margin-top:18px;border-radius:16px;background:linear-gradient(135deg,var(--af-accent),var(--af-accent-2));color:#fff;font-size:15px;font-weight:800}
+/* v1.0.6 — AMIR Movie glass system (film/glass-system.css — the same code ships in index-film.html) */
+:root{
+--safe-top:max(env(safe-area-inset-top,0px),24px);
+--safe-bot:max(env(safe-area-inset-bottom,0px),16px);
+--gl-bg:rgba(28,28,34,.72);--gl-bg-solid:#1c1c22;--gl-border:rgba(255,255,255,.12);--gl-hi:rgba(255,255,255,.08);
+--gl-shadow:0 16px 40px rgba(0,0,0,.5);--gl-shadow-sm:0 8px 22px rgba(0,0,0,.35);
+--gl-rad:20px;--gl-rad-sm:14px;--gl-blur:16px}
+html[data-theme="light"]{
+--gl-bg:rgba(255,255,255,.78);--gl-bg-solid:#ffffff;--gl-border:rgba(0,0,0,.09);--gl-hi:rgba(0,0,0,.04);
+--gl-shadow:0 16px 40px rgba(0,0,0,.14);--gl-shadow-sm:0 8px 22px rgba(0,0,0,.1)}
+/* base glass: semi-transparent, NO blur (poster cards, detail cards, rows) */
+.gl{background:var(--gl-bg);border:1px solid var(--gl-border);border-radius:var(--gl-rad);box-shadow:var(--gl-shadow-sm)}
+/* blur glass: header capsule, bottom bar, sheets only (weak phones stay smooth) */
+.gl-blur{background:var(--gl-bg);border:1px solid var(--gl-border);border-radius:var(--gl-rad);box-shadow:var(--gl-shadow);backdrop-filter:blur(var(--gl-blur));-webkit-backdrop-filter:blur(var(--gl-blur))}
+/* poster frame: 6px glass padding, poster 2:3 inside with slightly smaller corners.
+   In the app .pcard IS the frame and .pimg IS the poster (same values). */
+.gl-frame{padding:6px;background:var(--gl-bg);border:1px solid var(--gl-border);border-radius:var(--gl-rad);box-shadow:var(--gl-shadow-sm)}
+.gl-frame .gl-poster{border-radius:var(--gl-rad-sm)}
+/* unified surfaces (same variables, blur, border, shadow, corners) */
+#afHead{background:var(--gl-bg);border:1px solid var(--gl-border);box-shadow:var(--gl-shadow-sm);backdrop-filter:blur(var(--gl-blur));-webkit-backdrop-filter:blur(var(--gl-blur))}
+html[data-theme="light"] #afHead{background:var(--gl-bg)}
+#afDock{background:var(--gl-bg);border-color:var(--gl-border);box-shadow:var(--gl-shadow);backdrop-filter:blur(var(--gl-blur));-webkit-backdrop-filter:blur(var(--gl-blur))}
+html[data-theme="light"] #afDock{background:var(--gl-bg);border-color:var(--gl-border)}
+#afSheetCard{background:var(--gl-bg-solid);border-color:var(--gl-border);backdrop-filter:blur(var(--gl-blur));-webkit-backdrop-filter:blur(var(--gl-blur))}
+html[data-theme="light"] #afSheetCard{background:var(--gl-bg-solid)}
+#afUpdCard{background:var(--gl-bg-solid);border-color:var(--gl-border);backdrop-filter:blur(var(--gl-blur));-webkit-backdrop-filter:blur(var(--gl-blur))}
+html[data-theme="light"] #afUpdCard{background:var(--gl-bg-solid)}
+.seg,.chip,.yr,#mFilterBtn,#sFilterBtn,#qFilterBtn{background:var(--gl-bg);border-color:var(--gl-border)}
+html[data-theme="light"] .seg,html[data-theme="light"] .chip,html[data-theme="light"] .yr,html[data-theme="light"] #mFilterBtn,html[data-theme="light"] #sFilterBtn,html[data-theme="light"] #qFilterBtn{background:var(--gl-bg);border-color:var(--gl-border)}
+.set-card{background:var(--gl-bg);border-color:var(--gl-border)}
+html[data-theme="light"] .set-card{background:var(--gl-bg);border-color:var(--gl-border)}
+.dbox{background:var(--gl-bg);border-color:var(--gl-border)}
+html[data-theme="light"] .dbox{background:var(--gl-bg);border-color:var(--gl-border)}
+.dlRow{background:var(--gl-bg);border-color:var(--gl-border)}
+html[data-theme="light"] .dlRow{background:var(--gl-bg);border-color:var(--gl-border)}
+/* v1.0.6 — floating capsule header, glass poster frames, detail header, touch + View Transitions, page-header, settings, search list */
+/* A: floating capsule (replaces the collapsing header) */
+#afHead{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:92%;height:52px;border-radius:999px;padding:0 8px 0 14px;gap:8px;z-index:30;transition:transform .25s ease,opacity .25s ease}
+#afHead.hide{transform:translateX(-50%) translateY(-140%);opacity:0;pointer-events:none}
+#afLogo{width:32px;height:32px;border-radius:10px}
+#afTitle{font-size:16px}
+#afHeadSearch{width:40px;height:40px}
+#afHead .sp{flex:none;width:8px}
+#view-movies{padding-top:calc(var(--safe-top) + 68px)}
+#afPtr{top:calc(var(--safe-top) + 76px)}
+/* H: poster cards are one unified glass block (frame + poster + title inside) */
+.pcard{padding:6px;background:var(--gl-bg);border:1px solid var(--gl-border);border-radius:20px;box-shadow:var(--gl-shadow-sm);transition:transform 300ms cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease}
+.pcard:active{transform:scale(.95);box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.pimg{width:100%;height:auto;aspect-ratio:2/3;border-radius:14px;box-shadow:none}
+.pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.28) 50%,transparent 58%);transform:translateX(-130%);pointer-events:none}
+.pcard:active .pimg::after{transform:translateX(130%);transition:transform .55s ease}
+.ptitle,.pen,.pmeta{padding-left:2px;padding-right:2px}
+/* C: hero is a snap scroller now (mandatory snap, dots sync in JS) */
+#afHeroTrack{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transition:none}
+#afHeroTrack::-webkit-scrollbar{display:none}
+.afSlide{scroll-snap-align:start}
+/* D: filter row -> posters gap ~16px */
+.frow{margin-bottom:16px}
+/* F: detail header — backdrop to the top, poster + names row at the bottom of the frame */
+#afDHero{position:relative;display:flex;align-items:flex-end;min-height:340px}
+#afDHero #afDImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;opacity:0;transition:opacity .35s}
+#afDHero #afDImg.ld{opacity:1}
+#afDHeroRow{position:relative;z-index:2;flex:1;display:flex;gap:14px;align-items:flex-end;padding:0 18px 18px;min-width:0}
+#afDPoster{flex:none;width:96px;height:144px;border-radius:14px;overflow:hidden;background:#1e1e26;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+#afDPoster img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+#afDPoster img.ld{opacity:1}
+#afDHeroTx{flex:1;min-width:0;padding-bottom:2px}
+#afDTitleEn{font-size:20px;font-weight:800;color:#fff;line-height:1.3}
+#afDTitleFa{font-size:15px;font-weight:600;color:#c9c9d4;margin-top:3px;line-height:1.5}
+#afDHeroMeta{font-size:12px;color:#9a9aad;margin-top:6px}
+html[data-theme="light"] #afDTitleEn{color:#14141a}
+html[data-theme="light"] #afDTitleFa{color:#55555f}
+.afDShimmer{position:absolute;inset:0;z-index:1;background:#1e1e26;overflow:hidden;display:none}
+#afDHero.loading .afDShimmer{display:block}
+.afDShimmer::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.09) 50%,transparent 70%);animation:sh 1.3s infinite}
+html[data-theme="light"] .afDShimmer{background:#e4e5ea}
+html[data-theme="light"] .afDShimmer::after{background:linear-gradient(100deg,transparent 30%,rgba(0,0,0,.07) 50%,transparent 70%)}
+#afDBody{margin-top:0}
+#afDMeta{display:none}
+#afDRates{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#afDRates:empty{display:none}
+.rateCap{font-size:12px;font-weight:800;background:rgba(var(--af-accent-rgb),.14);color:var(--af-accent);padding:7px 12px;border-radius:999px}
+#afDAvCaps{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#afDAvCaps:empty{display:none}
+.avCapDub{font-size:12px;font-weight:800;background:var(--af-accent);color:#fff;padding:7px 12px;border-radius:999px}
+.avCapSub{font-size:12px;font-weight:800;background:rgba(var(--af-accent-rgb),.14);color:var(--af-accent);border:1px solid rgba(var(--af-accent-rgb),.35);padding:7px 12px;border-radius:999px}
+#afBack{top:calc(var(--safe-top) + 12px)}
+/* E: detail cards with blue linear icons */
+.dbox{display:flex;gap:10px;align-items:flex-start;height:auto}
+.dbox .ic{width:34px;height:34px;border-radius:11px;background:rgba(var(--af-accent-rgb),.12);color:var(--af-accent);display:flex;align-items:center;justify-content:center;flex:none}
+.dbox .ic svg{width:19px;height:19px}
+.dbox .tx{flex:1;min-width:0}
+.dbox .tx span{display:block;font-size:11px;color:#9a9aad;margin-bottom:3px}
+.dbox .tx b{font-size:14px}
+/* I: download bar — glass, no top separator; content clears it */
+#afDActions{position:sticky;bottom:0;display:flex;gap:10px;padding:14px 18px calc(14px + var(--safe-bot));background:var(--gl-bg);border-top:0;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+html[data-theme="light"] #afDActions{background:var(--gl-bg);border-top:0}
+#view-detail{padding-bottom:calc(120px + var(--safe-bot))}
+.seg button.on{font-weight:800;color:#fff}
+#afLogo img{width:100%;height:100%;border-radius:10px;object-fit:cover}
+.set-row.col .seg button{flex:1}
+.schH{display:flex;align-items:center;justify-content:space-between}
+.afSlide:active{transform:scale(.99)}
+.sres:active{transform:scale(.98)}
+.dbox .ic,.dbox .tx{margin-bottom:0}
+.sresTh{position:relative;width:52px;height:78px;flex:none}
+#afResults .sresTh .sresSk{position:absolute;inset:0}
+#afResults .sresTh img{position:absolute;inset:0;width:100%;height:100%}
+/* K: shared page header — no title under the status bar on any page */
+.page-header{padding-top:calc(var(--safe-top) + 12px)}
+#view-settings .page-header{padding-top:calc(var(--safe-top) + 16px)}
+/* L: settings — icons, column segs, version line */
+.set-ic{width:36px;height:36px;border-radius:12px;background:rgba(var(--af-accent-rgb),.12);color:var(--af-accent);display:flex;align-items:center;justify-content:center;flex:none}
+.set-ic svg{width:20px;height:20px}
+.set-row.col{flex-direction:column;align-items:stretch;gap:10px}
+.set-top{display:flex;align-items:center;gap:12px}
+.set-row.col .seg{width:100%}
+.set-ver{text-align:center;color:#9a9aad;font-size:12px;padding:18px 0 8px}
+button.abRow{width:100%;text-align:right;background:none;border:0;cursor:pointer;color:inherit;font-family:inherit}
+/* M: search results as a list + genre grid */
+#afResults{display:flex;flex-direction:column}
+.sres{display:flex;gap:12px;align-items:center;width:100%;text-align:right;background:var(--gl-bg);border:1px solid var(--gl-border);border-radius:16px;padding:8px;margin-top:8px}
+.sres img{width:52px;height:78px;border-radius:10px;object-fit:cover;flex:none;background:#232329;opacity:0;transition:opacity .35s}
+.sres img.ld{opacity:1}
+.sres .sresSk{width:52px;height:78px;border-radius:10px;background:#1e1e26;flex:none}
+.sres .b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sres .t{font-size:14px;font-weight:700;line-height:1.5}
+.sres .t b{color:var(--af-accent)}
+.sres .e{display:block;font-size:11px;color:#9a9aad;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sres .s{font-size:12px;color:#9a9aad}
+.gGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.gCard{border-radius:18px;min-height:64px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;box-shadow:var(--gl-shadow-sm)}
+.gCard:active{transform:scale(.97)}
+#afRecentClear{font-size:12px;color:var(--af-accent);font-weight:700;min-height:44px;padding:0 6px}
+/* N: install ready state */
+.afUpdReady{width:72px;height:72px;border-radius:50%;background:rgba(48,209,88,.15);color:#30d158;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;margin:6px auto 0}
+#afUpdPerm{min-height:52px;border-radius:16px;background:linear-gradient(135deg,var(--af-accent),var(--af-accent-2));color:#fff;font-size:15px;font-weight:800;width:100%}
+/* J: detail open/close fallback = fade + scale 0.96 -> 1 (View Transitions used when available) */
+#view-detail{animation-name:afDetailIn6}
+@keyframes afDetailIn6{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+#view-detail.closing{animation-name:afDetailOut6}
+@keyframes afDetailOut6{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.96)}}
+#view-detail.af-vt{animation:none!important}
+::view-transition-old-root,::view-transition-new-root{animation:none}
+::view-transition-group(*){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.9,.25,1)}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*){animation:none}}
+html[data-theme="light"] .seg button.on,html[data-theme="dark"] .seg button.on,html[data-theme="light"] .chip.on,html[data-theme="dark"] .chip.on,html[data-theme="light"] .yr.on,html[data-theme="dark"] .yr.on,#afTabs button.on{color:#fff;font-weight:800}
+</style>
+</head>
+<body>
+<div id="afSplash"><div class="spl-glow"></div><video class="spl-logo" src="splash-logo.mp4" autoplay muted loop playsinline poster="amf-logo.png"></video><img class="spl-logo spl-static" src="amf-logo.png" alt="AMIR Movie"><div class="spl-name">AMIR <b>Movie</b></div></div>
+<div id="afOffline" hidden>اتصال اینترنت برقرار نیست</div>
+<header id="afHead" class="gl-blur">
+  <div id="afLogo"><img src="amf-logo.png" alt=""></div>
+  <div id="afTitle">AMIR <b>Movie</b></div>
+  <div class="sp"></div>
+  <button id="afHeadSearch" type="button" aria-label="جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+</header>
+<main id="afMain">
+  <div id="afPtr">↻ در حال به‌روزرسانی…</div>
+  <section id="view-movies">
+    <div id="afHeroWrap"><div id="afHeroTrack"></div><div id="afHeroDots"></div></div>
+    <div class="secH"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 4v5M11 4v5M15 4v5"/></svg> جدیدترین فیلم‌ها</h2><span class="cnt" id="mCount"></span></div>
+    <div class="fbar">
+      <div class="seg" id="mSort" hidden><button type="button" data-v="newest" class="on">جدیدترین</button><button type="button" data-v="top">برترین‌ها</button></div>
+      <div class="yr-row" id="mYear" hidden><button type="button" class="yr on" data-v="">همهٔ سال‌ها</button><button type="button" class="yr" data-v="2026">۲۰۲۶</button><button type="button" class="yr" data-v="2025">۲۰۲۵</button><button type="button" class="yr" data-v="2024">۲۰۲۴</button><button type="button" class="yr" data-v="2023">۲۰۲۳</button></div>
+      <div class="chips" id="mGenres" hidden></div>
+      <div class="frow"><div class="seg" id="mAv"><button type="button" data-v="" class="on">همه</button><button type="button" data-v="dub">دوبله فارسی</button><button type="button" data-v="sub">زیرنویس</button></div><button id="mFilterBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span>فیلتر</span></button></div>
+    </div>
+    <div class="grid" id="mGrid"></div>
+    <button class="more" id="mMore" type="button" hidden>بارگذاری بیشتر</button>
+    <div id="mErr"></div>
+  </section>
+  <section id="view-series" hidden>
+    <div class="secH page-header"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg> جدیدترین سریال‌ها</h2><span class="cnt" id="sCount"></span></div>
+    <div class="fbar">
+      <div class="yr-row" id="sYear" hidden><button type="button" class="yr on" data-v="">همهٔ سال‌ها</button><button type="button" class="yr" data-v="2026">۲۰۲۶</button><button type="button" class="yr" data-v="2025">۲۰۲۵</button><button type="button" class="yr" data-v="2024">۲۰۲۴</button><button type="button" class="yr" data-v="2023">۲۰۲۳</button></div>
+      <div class="chips" id="sGenres" hidden></div>
+      <div class="frow"><div class="seg" id="sAv"><button type="button" data-v="" class="on">همه</button><button type="button" data-v="dub">دوبله فارسی</button><button type="button" data-v="sub">زیرنویس</button></div><button id="sFilterBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span>فیلتر</span></button></div>
+    </div>
+    <div class="grid" id="sGrid"></div>
+    <button class="more" id="sMore" type="button" hidden>بارگذاری بیشتر</button>
+    <div id="sErr"></div>
+  </section>
+  <section id="view-search" hidden>
+    <div class="searchRow page-header">
+      <div id="afSearchWrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="afSearch" type="search" placeholder="جستجوی فیلم و سریال…" autocomplete="off">
+        <button id="afSearchX" type="button" aria-label="پاک کردن">×</button>
+      </div>
+      <button id="qFilterBtn" type="button" aria-label="فیلتر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span class="qb" id="qFilterCnt"></span></button>
+    </div>
+    <div id="searchHome">
+      <div class="schH" id="afRecentH">جستجوهای اخیر<button id="afRecentClear" type="button">پاک کردن همه</button></div>
+      <div class="schChips" id="afRecent"></div>
+      <div class="schH">پرطرفدارها</div>
+      <div class="schChips" id="afPopular"></div>
+      <div class="schH">ژانرها</div>
+      <div id="afGenreGrid" class="gGrid"></div>
+    </div>
+    <div id="searchEmpty" class="empty" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M8.5 11h5"/></svg><br>چیزی پیدا نشد، املای دیگه‌ای امتحان کن</div>
+    <div id="afResults"></div>
+    <div id="searchErr"></div>
+  </section>
+  <section id="view-favs" hidden>
+    <div class="secH page-header"><h2>♥ مورد علاقه</h2></div>
+    <div class="grid" id="afFavs"></div>
+    <div id="favsEmpty" class="empty" hidden>هنوز چیزی ذخیره نکردی.<br>روی قلب هر فیلم بزن تا اینجا بیاد.</div>
+  </section>
+  <section id="view-settings" hidden>
+    <div class="secH page-header"><h2>تنظیمات</h2></div>
+    <div class="setGrp">ظاهر</div>
+    <div class="set-card">
+      <div class="set-row col"><div class="set-top"><div class="set-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></div><div class="t"><b>تم</b><span>پیش‌فرض: طبق گوشی</span></div></div><div class="seg" id="setTheme"><button type="button" data-v="auto" class="on">خودکار</button><button type="button" data-v="dark">تیره</button><button type="button" data-v="light">روشن</button></div></div>
+    </div>
+    <div class="setGrp">اعلان‌ها</div>
+    <div class="set-card">
+      <div class="set-row"><div class="set-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div><div class="t"><b>اعلان فیلم‌های جدید</b><span>خبر از فیلم و سریال‌های جدید</span></div><button class="switch on" id="setNotify" type="button" aria-label="اعلان‌ها"></button></div>
+    </div>
+    <div class="setGrp">دانلود</div>
+    <div class="set-card">
+      <div class="set-row" id="setDlRow"><div class="set-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div><div class="t"><b>دانلودها</b><span id="setDlSub">بدون دانلود فعال</span></div><button class="set-go" id="setDlOpen" type="button" aria-label="دانلودها">›</button></div>
+      <div class="set-row col"><div class="set-top"><div class="set-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><div class="t"><b>کیفیت پیش‌فرض</b></div></div><div class="seg" id="setDefQ"><button type="button" data-v="" class="on">خودکار</button><button type="button" data-v="1080p">1080p</button><button type="button" data-v="720p">720p</button><button type="button" data-v="480p">480p</button></div></div>
+      <div class="set-row"><div class="set-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><div class="t"><b>پاک کردن کش</b><span id="setCacheSub">حجم کش: —</span></div><button class="set-go" id="setCacheClear" type="button" aria-label="پاک کردن کش">›</button></div>
+    </div>
+    <div class="setGrp">درباره</div>
+    <div class="set-card">
+      <div class="set-row" id="setUpdRow"><div class="set-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div><div class="t"><b>بررسی آپدیت</b><span id="setUpdSub">نسخه ۱٫۰٫۶ نصب شده</span></div><span class="set-dot" id="setUpdDot" hidden></span><button class="set-go" type="button" aria-label="بررسی آپدیت">›</button></div>
+      <div class="set-row" id="setAboutRow"><div class="set-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="t"><b>دربارهٔ برنامه</b><span>AMIR Movie</span></div><button class="set-go" id="setAbout" type="button" aria-label="دربارهٔ برنامه">›</button></div>
+    </div>
+    <div class="set-ver">نسخهٔ <span class="afVer">۱٫۰٫۶</span></div>
+  </section>
+  <section id="view-downloads" hidden>
+    <div class="secH page-header"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg> دانلودها</h2><span class="cnt" id="dlCount"></span></div>
+    <div id="dlList"></div>
+    <div id="dlEmpty" class="empty" hidden>هنوز دانلودی نداری.<br>از صفحهٔ جزئیات یک کیفیت را انتخاب کن.</div>
+  </section>
+</main>
+<section id="view-detail" hidden>
+  <button id="afBack" type="button" aria-label="بازگشت"><svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="afDLoad">در حال بارگذاری…</div>
+  <div id="afDHero" class="loading" hidden><img id="afDImg" alt="" onload="this.classList.add('ld')" onerror="this.classList.add('ld')"><div class="afDShimmer"></div><div id="afDHeroRow"><div id="afDPoster"><img id="afDPosterImg" alt="" onload="this.classList.add('ld')" onerror="this.classList.add('ld')"></div><div id="afDHeroTx"><div id="afDTitleEn" dir="ltr"></div><div id="afDTitleFa"></div><div id="afDHeroMeta"></div></div></div></div>
+  <div id="afDBody" hidden>
+    <div id="afDMeta"></div><div id="afDRates"></div><div id="afDAvCaps"></div>
+    <div class="seg" id="afTabs"><button type="button" data-tab="about" class="on">جزئیات</button><button type="button" data-tab="dl">دانلود</button><button type="button" data-tab="sim">مشابه</button></div>
+    <div id="afTabAbout" class="afTab">
+      <div id="afDSyn"></div><button id="afSynMore" type="button" hidden>بیشتر</button>
+      <div id="afDGrid"></div>
+      <div id="afDGenres"></div>
+    </div>
+    <div id="afTabDl" class="afTab" hidden>
+      <button id="afDlPage" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg> انتخاب کیفیت و دانلود</button>
+      <button id="afTrailer" type="button">▶ تریلر در یوتیوب</button>
+    </div>
+    <div id="afTabSim" class="afTab" hidden><div class="grid" id="afSimGrid"></div></div>
+  </div>
+  <div id="afDActions" hidden>
+    <button id="afDl" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg> دانلود</button>
+    <button id="afFav" type="button" aria-label="علاقه‌مندی"><svg viewBox="0 0 24 24" fill="none" stroke="#9a9aad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3 13.3 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.5 0 4.7 1.9 4.7 4.8 0 4-4 7.2-9 11.2z"/></svg></button>
+  </div>
+</section>
+<div id="afUpd" hidden>
+  <div id="afUpdCard">
+    <div class="afUpdHandle"></div>
+    <div id="afUpdNormal">
+      <img src="amf-logo.png" alt="AMIR Movie">
+      <div id="afUpdTitle">نسخهٔ جدید آماده است</div>
+      <div id="afUpdVer"></div>
+      <div id="afUpdLog"></div>
+      <div id="afUpdBtns">
+        <button id="afUpdGo" type="button">دانلود و نصب</button>
+        <button id="afUpdLater" type="button">بعداً</button>
+      </div>
+    </div>
+    <div id="afUpdProg" hidden>
+      <div class="afUpdReady" id="afUpdReady" hidden>✓</div>
+      <div class="afUpdRing"><svg viewBox="0 0 120 120"><circle class="afUpdRingTrack" cx="60" cy="60" r="52"/><circle class="afUpdRingFill" id="afUpdRingFill" cx="60" cy="60" r="52"/></svg><div class="afUpdRingPct"><span id="afUpdPctNum">۰</span><span class="afUpdPctSign">٪</span></div></div>
+      <div id="afUpdProgTitle">در حال دانلود نسخهٔ جدید</div>
+      <div id="afUpdProgSub"></div>
+      <div id="afUpdNote" hidden></div>
+      <div id="afUpdGuide" hidden><div id="afUpdGuideTx">اگر پیام Play Protect نمایش داده شد، روی <span dir="ltr">"More details"</span> بزنید و سپس <span dir="ltr">"Install anyway"</span> را انتخاب کنید.</div><button id="afUpdGuideGo" type="button">ادامه و نصب</button></div>
+      <div id="afUpdProgActions">
+        <button id="afUpdRetry" type="button" hidden>تلاش دوباره</button>
+        <button id="afUpdBrowser" type="button" hidden>دانلود با مرورگر</button>
+        <button id="afUpdPerm" type="button" hidden>دادن اجازه</button>
+        <button id="afUpdCancel" type="button" hidden>لغو</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="afSheet" hidden>
+  <div id="afSheetBack"></div>
+  <div id="afSheetCard">
+    <div class="shH"><b id="afSheetTitle">فیلتر</b><button id="afSheetX" type="button" aria-label="بستن">×</button></div>
+    <div id="afSheetBody">
+      <div id="afFilterBody">
+        <div id="fltM" hidden><div class="lbl">مرتب‌سازی</div><div class="fltSlot" id="fltMSort"></div><div class="lbl">سال انتشار</div><div class="fltSlot" id="fltMYear"></div><div class="lbl">دسته</div><div class="fltSlot" id="fltMGenres"></div></div>
+        <div id="fltS" hidden><div class="lbl">سال انتشار</div><div class="fltSlot" id="fltSYear"></div><div class="lbl">دسته</div><div class="fltSlot" id="fltSGenres"></div></div>
+        <button id="afFilterDone" type="button">مشاهدهٔ نتایج</button>
+      </div>
+      <div id="fltQ" hidden>
+        <div class="lbl">ژانر</div><div class="chips" id="afChips"></div>
+        <div class="lbl">سال انتشار</div><div class="yr-row" id="qYear"><button type="button" class="yr on" data-v="">همه</button><button type="button" class="yr" data-v="2026">۲۰۲۶</button><button type="button" class="yr" data-v="2025">۲۰۲۵</button><button type="button" class="yr" data-v="2024">۲۰۲۴</button><button type="button" class="yr" data-v="2023">۲۰۲۳</button><button type="button" class="yr" data-v="2022">۲۰۲۲</button></div>
+        <div class="lbl">دوبله / زیرنویس</div><div class="seg" id="qAv"><button type="button" data-v="" class="on">همه</button><button type="button" data-v="dub">دوبله فارسی</button><button type="button" data-v="sub">زیرنویس</button></div>
+        <div class="lbl">کیفیت</div><div class="seg" id="qQ"><button type="button" data-v="" class="on">همه</button><button type="button" data-v="1080p">1080p</button><button type="button" data-v="720p">720p</button></div>
+        <div class="lbl">مرتب‌سازی</div><div class="seg" id="qSort"><button type="button" data-v="newest" class="on">جدیدترین</button><button type="button" data-v="top">امتیاز بالا</button></div>
+        <button id="afFilterDoneQ" type="button">مشاهدهٔ نتایج</button>
+      </div>
+      <div id="afAboutBody" hidden></div>
+      <div id="afDlBody" hidden></div>
+      <div id="afConfirmBody" hidden></div>
+    </div>
+  </div>
+</div>
+<nav id="afDock">
+  <span id="afDockPill"></span>
+  <button type="button" data-nav="movies" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 4v5M11 4v5M15 4v5"/></svg>فیلم</button>
+  <button type="button" data-nav="series"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>سریال</button>
+  <button type="button" data-nav="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>جستجو</button>
+  <button type="button" data-nav="favs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3 13.3 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.5 0 4.7 1.9 4.7 4.8 0 4-4 7.2-9 11.2z"/></svg>علاقه‌مندی</button>
+  <button type="button" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>تنظیمات</button>
+</nav>
+<div id="afToast"></div>
+<script>
+(function(){
+'use strict';
+/* lite: no splash animation on weak devices */
+try{if((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4))document.documentElement.classList.add('af-lite')}catch(e){}
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var MIRRORS=['https://www.f2mw.top','https://www.myf2ms.top','https://www.f2mbox.top'];
+var apiBase=null;
+var FA='۰۱۲۳۴۵۶۷۸۹';
+function faNum(v){return String(v).replace(/[0-9]/g,function(d){return FA[d]}).replace(/\./g,'٫')}
+function faVer(v){return String(v).replace(/[0-9]/g,function(d){return FA[d]}).replace(/\./g,'٫')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dec(s){var t=document.createElement('textarea');t.innerHTML=s||'';return t.value}
+function strip(html){var d=document.createElement('div');d.innerHTML=html||'';return (d.textContent||'').replace(/\s+/g,' ').trim()}
+function cleanTitle(t){t=dec(t||'');var cuts=[' بدون سانسور',' با زیرنویس',' زیرنویس فارسی',' دوبله فارسی',' هاردساب',' نسخه لو رفته',' بدون حذفیات'];for(var i=0;i<cuts.length;i++){var p=t.indexOf(cuts[i]);if(p>0)t=t.slice(0,p)}t=t.replace(/^(دانلود\s+)?(فیلم|سریال|انیمه|انیمیشن|دوبله(\s+فارسی)?)\s*/,'').replace(/^دانلود\s+/,'');return t.trim()}
+function splitTitle(full){var m=String(full||'').match(/^(.*?)(\s*[A-Za-z][A-Za-z0-9 .:'\-&’‘!?,()\/–—]*)$/);if(m&&m[1].trim())return{fa:m[1].trim(),en:m[2].trim()};return{fa:String(full||'').trim(),en:''}}
+function posterOf(it,full){try{var m=it._embedded&&it._embedded['wp:featuredmedia']&&it._embedded['wp:featuredmedia'][0];if(!m)return '';if(!full&&m.media_details&&m.media_details.sizes){var s=m.media_details.sizes;if(s.medium&&s.medium.source_url)return s.medium.source_url;if(s.large&&s.large.source_url)return s.large.source_url}return m.source_url||''}catch(e){return ''}}
+function isDub(t){return /دوبله/.test(t||'')}
+function isSub(t){return /زیرنویس|هاردساب/.test(t||'')}
+function typeOf(it){return it.type==='series'?'سریال':'فیلم'}
+function yearOf(it){return (it.date||'').slice(0,4)}
+function metaLine(it){var a=[];var y=yearOf(it);if(y)a.push(faNum(y));a.push(typeOf(it));var rt=it.title&&it.title.rendered;if(isDub(rt))a.push('دوبله فارسی');else if(isSub(rt))a.push('زیرنویس چسبیده');return a.join(' • ')}
+function fetchTO(url,ms){var c=new AbortController();var t=setTimeout(function(){c.abort()},ms||10000);return fetch(url,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('http '+r.status);return r.json()}).catch(function(e){clearTimeout(t);throw e})}
+function api(path){var order=apiBase?[apiBase].concat(MIRRORS.filter(function(b){return b!==apiBase})):MIRRORS.slice();var p=Promise.reject(new Error('n/a'));order.forEach(function(b){p=p.catch(function(){return fetchTO(b+path).then(function(j){apiBase=b;return j})})});return p}
+/* favorites */
+var favs=[];try{favs=JSON.parse(localStorage.getItem('amf-favs')||'[]')}catch(e){favs=[]}
+function saveFavs(){try{localStorage.setItem('amf-favs',JSON.stringify(favs))}catch(e){}}
+function isFav(id,type){return favs.some(function(f){return f.id===id&&f.type===type})}
+/* toast */
+var toastT=null;
+function toast(msg){var t=$('#afToast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2200)}
+/* views — five separate sections (movies / series / search / favorites / settings) */
+var curView='movies';
+var VIEWS=['movies','series','search','favs','settings'];
+function showView(v){closeDetail(false);dlViewOpen=false;$('#view-downloads').hidden=true;curView=v;VIEWS.forEach(function(k){$('#view-'+k).hidden=(k!==v)});$$('#afDock button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-nav')===v)});afDockPill();document.body.classList.toggle('af-nohead',v!=='movies');window.scrollTo(0,0);if(v==='favs')renderFavs();if(v==='series')ensureSeries();if(v==='settings')renderSettings();if(v==='search')renderSearchHome();if(v==='movies'){startHero();if(!M.loaded)loadMovies(true)}}
+$$('#afDock button').forEach(function(b){b.addEventListener('click',function(){showView(b.getAttribute('data-nav'))})});
+function afDockPill(){var d=$('#afDock');if(!d)return;var pill=$('#afDockPill');if(!pill)return;var on=d.querySelector('button.on');if(!on){pill.classList.remove('show');return}pill.style.width=on.offsetWidth+'px';pill.style.transform='translateX('+on.offsetLeft+'px)';pill.classList.add('show')}
+window.addEventListener('resize',function(){requestAnimationFrame(afDockPill)});
+window.addEventListener('orientationchange',function(){setTimeout(afDockPill,120)});
+/* v1.0.3: header — search icon opens search; header collapses on scroll (movies only) */
+$('#afHeadSearch').addEventListener('click',function(){showView('search');setTimeout(function(){var i=$('#afSearch');if(i)i.focus()},80)});
+(function(){var lastY=0,tick=false;function onScroll(){tick=false;var h=$('#afHead');if(!h)return;var y=window.scrollY||0;if(curView!=='movies'||y<=0){h.classList.remove('hide')}else if(y>lastY&&y>80){h.classList.add('hide')}else if(y<lastY-8){h.classList.remove('hide')}lastY=y}window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true})})();
+/* cards */
+function cardHTML(it){var t=cleanTitle(it.title&&it.title.rendered);var sp=splitTitle(t);var p=posterOf(it);var rt=it.title&&it.title.rendered;var badge=isDub(rt)?'دوبله':(isSub(rt)?'زیرنویس':'');var ty=typeOf(it);
+return '<button type="button" class="pcard" data-type="'+ty+'" data-id="'+it.id+'"><span class="pimg">'+(badge?'<span class="pbadge">'+badge+'</span>':'')+(p?'<img loading="lazy" decoding="async" src="'+esc(p)+'" alt="" onload="this.classList.add(\'ld\')">':'<span class="sk"></span>')+'</span><span class="ptitle">'+esc(faNum(sp.fa))+'</span><span class="pen" dir="ltr">'+esc(sp.en)+'</span><span class="pmeta">'+(yearOf(it)?faNum(yearOf(it))+' • ':'')+ty+'</span></button>'}
+/* browse engine — live auto-catalog: fresh from the API on every open;
+   retry once; last good list cached as fallback (a list never goes empty) */
+var lastLoadAt=0,cacheToastShown=false;
+function apiRetry(path){return api(path).catch(function(){return api(path)})}
+function cacheSet(k,v){try{localStorage.setItem('amf-cache-'+k,JSON.stringify({at:Date.now(),items:v}))}catch(e){}}
+function cacheGet(k){try{var c=JSON.parse(localStorage.getItem('amf-cache-'+k)||'null');return c&&c.items?c.items:null}catch(e){return null}}
+/* newest-seen marker for the v1.1 background check (diff target — no bg work in v1) */
+function noteSeen(key,items){if(!items||!items.length)return;try{var s=JSON.parse(localStorage.getItem('amf-seen')||'{}');var f=items[0];s[key]={id:f.id,date:f.date||''};s.at=Date.now();localStorage.setItem('amf-seen',JSON.stringify(s));try{if(window.AMIRNative&&AMIRNative.setSeenMarker)AMIRNative.setSeenMarker(JSON.stringify(s))}catch(e2){}}catch(e){}}
+function qstr(o){return Object.keys(o).map(function(k){return k+'='+encodeURIComponent(o[k])}).join('&')}
+function avFilter(items,av){if(av==='dub')return items.filter(function(it){return isDub(it.title&&it.title.rendered)});if(av==='sub')return items.filter(function(it){return isSub(it.title&&it.title.rendered)});return items}
+function qFilter(items,q){if(!q)return items;return items.filter(function(it){return (it.title&&it.title.rendered||'').indexOf(q)>=0})}
+function yearFilter(items,y){if(!y)return items;return items.filter(function(it){return yearOf(it)===y})}
+function segVal(id){var b=$(id+' button.on');return b?b.getAttribute('data-v'):''}
+function bindSeg(id,fn){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$(id+' button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');fn(b.getAttribute('data-v'))})}
+function bindYr(id,fn){$(id).addEventListener('click',function(e){var b=e.target.closest('.yr');if(!b)return;$$(id+' .yr').forEach(function(x){x.classList.remove('on')});b.classList.add('on');fn(b.getAttribute('data-v'))})}
+function bindChips(box,fn){box.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;$$('#'+box.id+' .chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');fn(b.getAttribute('data-cat'))})}
+function loadGenreChips(boxId,parent,opts){opts=opts||{};api('/wp-json/wp/v2/categories?parent='+parent+'&per_page=100&_fields=id,name,count').then(function(cats){var box=$(boxId);var html='<button type="button" class="chip on" data-cat="">'+(opts.allLabel||'همه')+'</button>';cats.filter(function(c){return c.count>10&&(!opts.skipTop||(c.id!==10&&!/برترین/.test(c.name)&&!/^(top|تاپ)/i.test(c.name)))}).slice(0,14).forEach(function(c){html+='<button type="button" class="chip" data-cat="'+c.id+'">'+esc(dec(c.name.replace(/^دانلود (فیلم |سریال )?/,'')))+'</button>'});box.innerHTML=html}).catch(function(){})}
+/* movies + series lists (separate — never mixed) */
+var M={genre:'',year:'',av:'',sort:'newest',page:1,loading:false,loaded:false};
+var S={genre:'',year:'',av:'',page:1,loading:false,loaded:false};
+function moviesPath(p){var o={per_page:21,page:p,orderby:'date',order:'desc',_embed:1};if(M.sort==='top')o.categories=10;else o.categories=M.genre||1;if(M.year){o.after=M.year+'-01-01T00:00:00';o.before=M.year+'-12-31T23:59:59'}return '/wp-json/wp/v2/posts?'+qstr(o)}
+function seriesPath(p){var o={per_page:21,page:p,orderby:'date',order:'desc',_embed:1};if(S.genre)o.categories=S.genre;if(S.year){o.after=S.year+'-01-01T00:00:00';o.before=S.year+'-12-31T23:59:59'}return '/wp-json/wp/v2/series?'+qstr(o)}
+function loadMovies(reset){if(M.loading)return;var pg=reset?1:M.page;if(reset){M.page=1;$('#mGrid').innerHTML='';$('#mErr').innerHTML='';$('#mMore').hidden=true}M.loading=true;if(reset){var _c=cacheGet('movies');if(_c&&_c.length){$('#mGrid').innerHTML=avFilter(_c,M.av).map(cardHTML).join('');M.loaded=true;$('#mCount').textContent=faNum($('#mGrid').querySelectorAll('.pcard').length)+' عنوان'}else{$('#mGrid').innerHTML='<div class="skelRow"><i></i><i></i><i></i></div>'}}
+apiRetry(moviesPath(pg)).then(function(j){M.loading=false;M.loaded=true;lastLoadAt=Date.now();var items=avFilter(j,M.av);var g=$('#mGrid');if(pg===1){cacheSet('movies',j);noteSeen('movies',j);if(!items.length){g.innerHTML='<div class="empty">چیزی پیدا نشد.</div>';$('#mMore').hidden=true;return}g.innerHTML=''}g.innerHTML+=items.map(cardHTML).join('');M.page=pg+1;$('#mMore').hidden=j.length<21;$('#mCount').textContent=faNum(g.querySelectorAll('.pcard').length)+' عنوان'}).catch(function(){M.loading=false;if(pg===1){var c=cacheGet('movies');if(c&&c.length){if(!cacheToastShown){cacheToastShown=true;toast('به‌روزرسانی نشد؛ آخرین لیست نمایش داده شد')}$('#mGrid').innerHTML=avFilter(c,M.av).map(cardHTML).join('');M.loaded=true}else{$('#mGrid').innerHTML='';$('#mErr').innerHTML='<div class="err"><p>اتصال به فیلم‌مدیا برقرار نشد.</p><button type="button" id="mRetry">تلاش دوباره</button></div>';var b=$('#mRetry');if(b)b.addEventListener('click',function(){loadMovies(true)})}}else{toast('بارگذاری بیشتر ناموفق بود')}})}
+function loadSeries(reset){if(S.loading)return;var pg=reset?1:S.page;if(reset){S.page=1;$('#sGrid').innerHTML='';$('#sErr').innerHTML='';$('#sMore').hidden=true}S.loading=true;if(reset){var _c2=cacheGet('series');if(_c2&&_c2.length){$('#sGrid').innerHTML=avFilter(_c2,S.av).map(cardHTML).join('');S.loaded=true;$('#sCount').textContent=faNum($('#sGrid').querySelectorAll('.pcard').length)+' عنوان'}else{$('#sGrid').innerHTML='<div class="skelRow"><i></i><i></i><i></i></div>'}}
+apiRetry(seriesPath(pg)).then(function(j){S.loading=false;S.loaded=true;lastLoadAt=Date.now();var items=avFilter(j,S.av);var g=$('#sGrid');if(pg===1){cacheSet('series',j);noteSeen('series',j);if(!items.length){g.innerHTML='<div class="empty">چیزی پیدا نشد.</div>';$('#sMore').hidden=true;return}g.innerHTML=''}g.innerHTML+=items.map(cardHTML).join('');S.page=pg+1;$('#sMore').hidden=j.length<21;$('#sCount').textContent=faNum(g.querySelectorAll('.pcard').length)+' عنوان'}).catch(function(){S.loading=false;if(pg===1){var c=cacheGet('series');if(c&&c.length){if(!cacheToastShown){cacheToastShown=true;toast('به‌روزرسانی نشد؛ آخرین لیست نمایش داده شد')}$('#sGrid').innerHTML=avFilter(c,S.av).map(cardHTML).join('');S.loaded=true}else{$('#sGrid').innerHTML='';$('#sErr').innerHTML='<div class="err"><p>اتصال به فیلم‌مدیا برقرار نشد.</p><button type="button" id="sRetry">تلاش دوباره</button></div>';var b=$('#sRetry');if(b)b.addEventListener('click',function(){loadSeries(true)})}}else{toast('بارگذاری بیشتر ناموفق بود')}})}
+function ensureSeries(){if(!S.loaded)loadSeries(true)}
+$('#mMore').addEventListener('click',function(){loadMovies(false)});
+$('#sMore').addEventListener('click',function(){loadSeries(false)});
+bindSeg('#mSort',function(v){M.sort=v;if(v==='top'){M.genre='';$$('#mGenres .chip').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-cat')==='')})}loadMovies(true)});
+bindSeg('#mAv',function(v){M.av=v;loadMovies(true)});
+bindYr('#mYear',function(v){M.year=v;loadMovies(true)});
+bindSeg('#sAv',function(v){S.av=v;loadSeries(true)});
+bindYr('#sYear',function(v){S.year=v;loadSeries(true)});
+bindChips($('#mGenres'),function(cat){M.genre=cat;if(cat){M.sort='newest';$$('#mSort button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-v')==='newest')})}loadMovies(true)});
+bindChips($('#sGenres'),function(cat){S.genre=cat;loadSeries(true)});
+bindChips($('#afChips'),function(cat){Q.genre=cat;runSearch()});
+loadGenreChips('#afChips',1,{skipTop:true});loadGenreChips('#mGenres',1,{skipTop:true,allLabel:'همهٔ دسته‌ها'});loadGenreChips('#sGenres',1229,{skipTop:true,allLabel:'همهٔ دسته‌ها'});
+/* hero carousel — top 2026, swipeable, auto-advances every 5s */
+var heroItems=[],heroIdx=0,heroTimer=null;
+function loadTop(){var c0=cacheGet('top');if(c0&&c0.length){heroItems=c0;buildHero()}apiRetry('/wp-json/wp/v2/posts?per_page=5&orderby=date&order=desc&categories=220269&_embed').then(function(j){if(j&&j.length){heroItems=j;buildHero();cacheSet('top',j)}}).catch(function(){})}
+function buildHero(){var t=$('#afHeroTrack');t.innerHTML=heroItems.map(function(it){var p=posterOf(it,true);return '<div class="afSlide" data-type="'+typeOf(it)+'" data-id="'+it.id+'"><div class="afSlideBg" style="background-image:url(\''+esc(p)+'\')"></div><div class="afSlideIn"><div class="afSlideK">✦ پیشنهاد ویژه</div><div class="afSlideT">'+esc(cleanTitle(it.title&&it.title.rendered))+'</div><div class="afSlideM">'+esc(metaLine(it))+'</div></div></div>'}).join('');$('#afHeroDots').innerHTML=heroItems.map(function(_,i){return '<button type="button" data-i="'+i+'" aria-label="اسلاید '+(i+1)+'"></button>'}).join('');heroGo(0);startHero()}
+function heroGo(i){if(!heroItems.length)return;heroIdx=(i+heroItems.length)%heroItems.length;var t=$('#afHeroTrack');try{t.scrollTo({left:-heroIdx*t.clientWidth,behavior:afMotionOK()?'smooth':'auto'})}catch(e){t.scrollLeft=-heroIdx*t.clientWidth}$$('#afHeroTrack .afSlide').forEach(function(s,j){s.classList.toggle('on',j===heroIdx)});$$('#afHeroDots button').forEach(function(d,j){d.classList.toggle('on',j===heroIdx)})}
+$('#afHeroTrack').addEventListener('scroll',function(){var t=$('#afHeroTrack');if(!t.clientWidth)return;var i=Math.round(-t.scrollLeft/t.clientWidth);if(i!==heroIdx&&i>=0&&i<heroItems.length){heroIdx=i;$$('#afHeroTrack .afSlide').forEach(function(s,j){s.classList.toggle('on',j===heroIdx)});$$('#afHeroDots button').forEach(function(d,j){d.classList.toggle('on',j===heroIdx)})}},{passive:true});
+function heroAuto(){if(document.documentElement.classList.contains('af-lite'))return false;try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return false}catch(e){}return true}
+function startHero(){stopHero();if(!heroAuto())return;heroTimer=setInterval(function(){if(!document.hidden&&curView==='movies'&&$('#view-detail').hidden)heroGo(heroIdx+1)},5000)}
+function stopHero(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}}
+$('#afHeroWrap').addEventListener('click',function(e){var d=e.target.closest('#afHeroDots button');if(d){heroGo(+d.getAttribute('data-i'));startHero();return}var s=e.target.closest('.afSlide');if(s){afOpenDetailVT(s.getAttribute('data-type'),s.getAttribute('data-id'),s)}});
+(function(){var sx=null;var w=$('#afHeroWrap');
+w.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;stopHero()},{passive:true});
+w.addEventListener('touchend',function(e){sx=null},{passive:true});
+})();
+/* refresh: pull-to-refresh on movies + series + refresh on return */
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-lastLoadAt>60000){if(curView==='movies')loadMovies(true);else if(curView==='series')loadSeries(true)}});
+function bindPtr(el,view,fn){var hy=null,dy=0,ptr=$('#afPtr');el.addEventListener('touchstart',function(e){if(curView!==view||!$('#view-detail').hidden)return;hy=e.touches[0].clientY;dy=0},{passive:true});el.addEventListener('touchmove',function(e){if(hy==null)return;if(window.scrollY>0){dy=0;ptr.classList.remove('on');return}dy=e.touches[0].clientY-hy;if(dy>40)ptr.classList.add('on');else ptr.classList.remove('on')},{passive:true});el.addEventListener('touchend',function(){ptr.classList.remove('on');if(dy>80)fn();hy=null;dy=0},{passive:true})}
+bindPtr($('#view-movies'),'movies',function(){loadMovies(true)});
+bindPtr($('#view-series'),'series',function(){loadSeries(true)});
+/* advanced search — text + genre + year + dub/sub + quality + sort, combined */
+var Q={q:'',genre:'',year:'',av:'',quality:'',sort:'newest'};
+var searchT=null;
+function qActiveCount(){return (Q.genre?1:0)+(Q.year?1:0)+(Q.av?1:0)+(Q.quality?1:0)+(Q.sort==='top'?1:0)}
+function qSyncBadge(){var n=qActiveCount();var b=$('#qFilterCnt');if(!b)return;b.textContent=n?faNum(n):'';b.classList.toggle('show',n>0)}
+function runSearch(){var box=$('#afResults');$('#searchErr').innerHTML='';var hasQ=Q.q.length>=2,hasF=!!(Q.genre||Q.year||Q.av||Q.quality||Q.sort==='top');qSyncBadge();if(!hasQ&&!hasF){box.innerHTML='';$('#searchEmpty').hidden=true;$('#searchHome').hidden=false;renderRecent();return}
+if(Q.q.length>=2)afRecentSave(Q.q);
+$('#searchHome').hidden=true;$('#searchEmpty').hidden=true;box.innerHTML='<div class="skelRow"><i></i><i></i><i></i></div>';
+var mBase;if(Q.sort==='top'&&!Q.q)mBase='/wp-json/wp/v2/posts?categories=10';else if(Q.genre)mBase='/wp-json/wp/v2/posts?categories='+Q.genre;else mBase='/wp-json/wp/v2/posts?categories=1';
+var mq=mBase+(Q.q?'&search='+encodeURIComponent(Q.q):'')+'&per_page=21&orderby=date&order=desc'+(Q.year?('&after='+Q.year+'-01-01T00:00:00&before='+Q.year+'-12-31T23:59:59'):'')+'&_embed';
+var sq='/wp-json/wp/v2/series?'+(Q.q?'search='+encodeURIComponent(Q.q)+'&':'')+'per_page=21&orderby=date&order=desc'+(Q.year?('&after='+Q.year+'-01-01T00:00:00&before='+Q.year+'-12-31T23:59:59'):'')+'&_embed';
+var needSeries=!Q.genre;
+Promise.all([apiRetry(mq).catch(function(){return []}),needSeries?apiRetry(sq).catch(function(){return []}):Promise.resolve([])]).then(function(rs){var all=rs[0].concat(rs[1]);all=avFilter(all,Q.av);all=qFilter(all,Q.quality);all=yearFilter(all,Q.year);if(!all.length){box.innerHTML='';$('#searchEmpty').hidden=false;return}box.innerHTML=all.map(sresHTML).join('')}).catch(function(){$('#searchErr').innerHTML='<div class="err"><p>اتصال برقرار نشد.</p><button type="button" id="afRetry">تلاش دوباره</button></div>';var b=$('#afRetry');if(b)b.addEventListener('click',function(){runSearch()})});
+}
+$('#afSearch').addEventListener('input',function(){Q.q=this.value.trim();$('#afSearchX').classList.toggle('show',!!this.value);clearTimeout(searchT);searchT=setTimeout(runSearch,300)});
+$('#afSearch').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();clearTimeout(searchT);runSearch()}});
+$('#afSearchX').addEventListener('click',function(){var i=$('#afSearch');i.value='';Q.q='';this.classList.remove('show');i.focus();runSearch()});
+$('#afRecentClear').addEventListener('click',function(){try{localStorage.removeItem('amf-recent')}catch(e){}renderRecent()});
+$('#qFilterBtn').addEventListener('click',function(){openSearchFilter()});
+$('#afFilterDoneQ').addEventListener('click',function(){closeSheet();runSearch()});
+bindSeg('#qAv',function(v){Q.av=v;runSearch()});
+bindSeg('#qQ',function(v){Q.quality=v;runSearch()});
+bindSeg('#qSort',function(v){Q.sort=v;runSearch()});
+bindYr('#qYear',function(v){Q.year=v;runSearch()});
+/* v1.0.3: recent searches + popular (category 10, real data) + search filter sheet */
+function afRecent(){try{return JSON.parse(localStorage.getItem('amf-recent')||'[]')}catch(e){return[]}}
+function afRecentSave(q){if(!q||q.length<2)return;var r=afRecent().filter(function(x){return x!==q});r.unshift(q);r=r.slice(0,8);try{localStorage.setItem('amf-recent',JSON.stringify(r))}catch(e){}}
+function renderRecent(){var box=$('#afRecent');if(!box)return;var r=afRecent();var h=$('#afRecentH');if(h)h.hidden=!r.length;box.hidden=!r.length;box.innerHTML=r.length?r.map(function(q){return '<button type="button" class="schChip" data-q="'+esc(q)+'">'+esc(q)+'<span class="x" data-x="'+esc(q)+'">×</span></button>'}).join(''):'';box.querySelectorAll('.schChip').forEach(function(el){el.addEventListener('click',function(e){var x=e.target.closest('.x');if(x){var q=x.getAttribute('data-x');try{localStorage.setItem('amf-recent',JSON.stringify(afRecent().filter(function(v){return v!==q})))}catch(err){}renderRecent();return}var q=el.getAttribute('data-q');var i=$('#afSearch');i.value=q;Q.q=q;$('#afSearchX').classList.add('show');runSearch()})})}
+var popularLoaded=false;
+function renderPopular(){if(popularLoaded)return;popularLoaded=true;var _yr=new Date().getFullYear();api('/wp-json/wp/v2/posts?per_page=8&orderby=date&order=desc&after='+_yr+'-01-01T00:00:00&_embed=1').then(function(j){var box=$('#afPopular');if(!box)return;box.innerHTML=j.length?j.map(function(it){var sp=splitTitle(cleanTitle(it.title&&it.title.rendered));var nm=sp.fa||sp.en;return '<button type="button" class="schChip" dir="auto" data-type="'+typeOf(it)+'" data-id="'+it.id+'">'+esc(nm)+'</button>'}).join(''):'<span style="font-size:13px;color:#9a9aad">در دسترس نیست.</span>';box.querySelectorAll('.schChip').forEach(function(el){el.addEventListener('click',function(){openDetail(el.getAttribute('data-type'),el.getAttribute('data-id'))})})}).catch(function(){var box=$('#afPopular');if(box)box.innerHTML='<span style="font-size:13px;color:#9a9aad">در دسترس نیست.</span>'})}
+function sresHTML(it){var t=cleanTitle(it.title&&it.title.rendered);var sp=splitTitle(t);var p=posterOf(it);var q=Q.q;var name=esc(faNum(sp.fa));if(q){var raw=sp.fa;var li=raw.toLowerCase().indexOf(q.toLowerCase());if(li>=0){name=esc(faNum(raw.slice(0,li)))+'<b>'+esc(faNum(raw.slice(li,li+q.length)))+'</b>'+esc(faNum(raw.slice(li+q.length)))}}var rt=it.title&&it.title.rendered;var lbl=isDub(rt)?'دوبله فارسی':(isSub(rt)?'زیرنویس چسبیده':'');var enH=esc(sp.en);if(q&&sp.en){var ei=sp.en.toLowerCase().indexOf(q.toLowerCase());if(ei>=0)enH=esc(sp.en.slice(0,ei))+'<b>'+esc(sp.en.slice(ei,ei+q.length))+'</b>'+esc(sp.en.slice(ei+q.length))}return '<button type="button" class="sres" data-type="'+typeOf(it)+'" data-id="'+it.id+'"><span class="sresTh">'+(p?'<span class="sresSk"></span><img loading="lazy" decoding="async" src="'+esc(p)+'" alt="" onload="this.classList.add(\'ld\')" onerror="this.classList.add(\'ld\')">':'<span class="sresSk"></span>')+'</span><span class="b"><span class="t">'+name+'</span>'+(sp.en?'<span class="e">'+enH+'</span>':'')+'<span class="s">'+(yearOf(it)?faNum(yearOf(it))+' • ':'')+lbl+'</span></span></button>'}
+var GENRE_CARDS=[{k:'action',fa:'اکشن',t:'اکشن',en:'action',c:'#e11d48'},{k:'comedy',fa:'کمدی',t:'کمدی',en:'comedy',c:'#f59e0b'},{k:'horror',fa:'ترسناک',t:'ترسناک',en:'horror',c:'#7c3aed'},{k:'anime',fa:'انیم',t:'انیمه',en:'anime',c:'#ec4899'},{k:'drama',fa:'درام',t:'درام',en:'drama',c:'#0ea5e9'},{k:'scifi',fa:'علمی تخیلی',t:'علمی تخیلی',en:'sci-fi',c:'#2563eb'},{k:'romance',fa:'عاشقانه',t:'عاشقانه',en:'romance',c:'#f43f5e'},{k:'doc',fa:'مستند',t:'مستند',en:'documentary',c:'#059669'}];
+function renderGenres(){var box=$('#afGenreGrid');if(!box||box.dataset.done)return;box.dataset.done='1';api('/wp-json/wp/v2/categories?parent=1&per_page=100&_fields=id,name,count').then(function(cats){var cards=GENRE_CARDS.map(function(g){var cat=null;cats.forEach(function(c){if(!cat){var n=(c.name||'').toLowerCase();if(n.indexOf(g.fa)>=0||n.indexOf(g.en)>=0)cat=c}});return{card:g,cat:cat}}).filter(function(x){return x.cat});box.innerHTML=cards.map(function(x){return '<button type="button" class="gCard" style="background:'+x.card.c+'" data-cat="'+x.cat.id+'">'+x.card.t+'</button>'}).join('');box.querySelectorAll('.gCard').forEach(function(el){el.addEventListener('click',function(){Q.genre=el.getAttribute('data-cat');Q.q='';var i=$('#afSearch');if(i)i.value='';runSearch()})})}).catch(function(){})}
+function renderSearchHome(){renderRecent();renderPopular();renderGenres()}
+function openSearchFilter(){$('#afSheetTitle').textContent='فیلتر';$('#fltM').hidden=true;$('#fltS').hidden=true;$('#fltQ').hidden=false;$('#afAboutBody').hidden=true;$('#afFilterBody').hidden=true;$('#afDlBody').hidden=true;$('#afConfirmBody').hidden=true;afSheetOpen()}
+/* detail */
+var curDetail=null;
+function afVibrate(){try{if(navigator.vibrate)navigator.vibrate(10)}catch(e){}}
+function afOpenDetailVT(type,id,el){afVibrate();var name='afp-'+(type==='سریال'?'s':'m')+id;var posterUrl='';var tgt=null;try{if(el){var im=el.querySelector('img');if(im){tgt=im;posterUrl=im.src||im.getAttribute('src')||''}else{var bg=el.querySelector('.afSlideBg');if(bg){tgt=bg;var mm=(bg.style.backgroundImage||'').match(/url\(['"]?(.*?)['"]?\)/);if(mm)posterUrl=mm[1]}}}}catch(e){}if(!document.startViewTransition||!afMotionOK()){openDetail(type,id);return}if(tgt){try{tgt.style.viewTransitionName=name}catch(e){}}var d=$('#view-detail');d.classList.add('af-vt');var vt=null;try{vt=document.startViewTransition(function(){openDetail(type,id);if(posterUrl){try{var pi=$('#afDPosterImg');if(pi){pi.classList.remove('ld');pi.src=posterUrl}var di=$('#afDImg');if(di){di.classList.remove('ld');di.src=posterUrl}var h=$('#afDHero');if(h){h.hidden=false;h.classList.add('loading')}}catch(e){}}try{var pi2=$('#afDPosterImg');if(pi2)pi2.style.viewTransitionName=name}catch(e){}});}catch(e){vt=null}if(!vt){d.classList.remove('af-vt');try{if(tgt)tgt.style.viewTransitionName=''}catch(e){}openDetail(type,id)}if(vt&&vt.finished)vt.finished.then(function(){d.classList.remove('af-vt');try{var p3=$('#afDPosterImg');if(p3)p3.style.viewTransitionName=''}catch(e){}try{if(tgt)tgt.style.viewTransitionName=''}catch(e){}}).catch(function(){d.classList.remove('af-vt')});if(vt&&vt.ready)vt.ready.catch(function(){});if(vt&&vt.updateCallbackDone)vt.updateCallbackDone.catch(function(){});}
+function openDetail(type,id){var d=$('#view-detail');afDetailCancelClose();d.hidden=false;$('#afDLoad').hidden=false;$('#afDLoad').textContent='در حال بارگذاری…';$('#afDHero').hidden=true;$('#afDBody').hidden=true;d.scrollTop=0;afLockScroll();afDetailStatusBar(true);
+var path=type==='سریال'?('/wp-json/wp/v2/series/'+id+'?_embed'):('/wp-json/wp/v2/posts/'+id+'?_embed');
+api(path).then(function(it){renderDetail(it)}).catch(function(){$('#afDLoad').textContent='بارگذاری نشد — اینترنت را بررسی کن و دوباره تلاش کن.'});
+}
+function renderDetail(it){var ty=typeOf(it);curRaw=it;curDetail={type:ty,id:it.id,title:cleanTitle(it.title&&it.title.rendered),poster:posterOf(it,true),year:yearOf(it),link:it.link||''};
+var p=posterOf(it,true);var hEl=$('#afDHero');if(p){var im=$('#afDImg');if(im.getAttribute('src')!==p){im.classList.remove('ld');im.src=p}var pm=$('#afDPosterImg');if(pm&&pm.getAttribute('src')!==p){pm.classList.remove('ld');pm.src=p}hEl.hidden=false;hEl.classList.add('loading');var _ld=function(){hEl.classList.remove('loading')};im.addEventListener('load',_ld,{once:true});im.addEventListener('error',_ld,{once:true});if(im.complete&&im.naturalWidth>0)hEl.classList.remove('loading')}else{hEl.hidden=true}
+(function(){var sp=splitTitle(cleanTitle(curDetail.title));var faT=sp.fa,enT=sp.en;var enEl=$('#afDTitleEn'),faEl=$('#afDTitleFa');if(enT){enEl.textContent=enT;enEl.hidden=false}else if(faT){enEl.textContent=faT;enEl.hidden=false}else{enEl.hidden=true}if(faT&&enT){faEl.textContent=faNum(faT);faEl.hidden=false}else{faEl.hidden=true}var hm=$('#afDHeroMeta');if(hm)hm.textContent=curDetail.year?faNum(curDetail.year):''})();
+var rt=it.title&&it.title.rendered;$('#afDMeta').innerHTML='';var avCaps=[];if(isDub(rt))avCaps.push('<span class="avCapDub">دوبله</span>');if(isSub(rt))avCaps.push('<span class="avCapSub">زیرنویس</span>');var avEl=$('#afDAvCaps');if(avEl)avEl.innerHTML=avCaps.join('');
+var syn=strip(it.excerpt&&it.excerpt.rendered)||strip(it.content&&it.content.rendered)||'';
+$('#afDSyn').textContent=syn||'خلاصه‌ای برای این عنوان ثبت نشده است.';(function(){var sn=$('#afDSyn');sn.classList.remove('open');var mb=$('#afSynMore');mb.hidden=true;mb.textContent='بیشتر';setTimeout(function(){try{if(sn.scrollHeight>sn.clientHeight+4)mb.hidden=false}catch(e){}},60)})();
+var cats=[];try{if(it._embedded&&it._embedded['wp:term']){it._embedded['wp:term'].forEach(function(g){g.forEach(function(c){if(c&&c.name&&c.slug!=='series'&&c.slug!=='collection')cats.push(dec(c.name))})})}}catch(e){}
+cats=cats.map(function(c){return c.replace(/^دانلود (فیلم |سریال |انیمیشن )?/,'')}).filter(function(c){return c&&!/برترین|Top|دانلود/i.test(c)});
+$('#afDGenres').innerHTML=cats.slice(0,8).map(function(c){return '<span class="mchip">'+esc(c)+'</span>'}).join('');
+var av=isDub(rt)?'دوبله فارسی':(isSub(rt)?'زیرنویس چسبیده':'—');
+var _ic={year:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 4v5M11 4v5M15 4v5"/></svg>',type:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></svg>',globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',lang:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9M8.5 3v2c0 3.5-2 6.5-4.5 8M5 8c1.5 2.5 4 5 7 6.5M13 21l4.5-10L22 21M14.8 17h6.4"/></svg>',sub:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 13h4M7 17h7M15 13h2"/></svg>',dub:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>'};
+function _db(icon,title,val,dir){return '<div class="dbox"><span class="ic">'+_ic[icon]+'</span><span class="tx"><span>'+title+'</span><b'+(dir?' dir="ltr"':'')+'>'+val+'</b></span></div>'}
+var _info=afInfoGet(curDetail.id);
+$('#afDGrid').innerHTML=_db('year','سال تولید',curDetail.year?faNum(curDetail.year):'—',true)+_db('type','نوع',ty)+_db('globe','کشور',_info?_info.country:'—')+_db('lang','زبان',_info?_info.lang:'—')+_db('sub','زیرنویس',isSub(rt)?'زیرنویس چسبیده':'—')+_db('dub','دوبله',isDub(rt)?'دوبله فارسی':'—');
+if(_info)afRenderRates(_info);else afInfoFetch(curDetail);
+$$('#afTabs button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-tab')==='about')});
+$('#afTabAbout').hidden=false;$('#afTabDl').hidden=true;$('#afTabSim').hidden=true;$('#afSimGrid').innerHTML='';
+$('#afFav').classList.toggle('on',isFav(it.id,ty));
+$('#afTrailer').onclick=function(){if(!curDetail)return;var q=curDetail.title+(curDetail.year?' '+curDetail.year:'')+' trailer';var u='https://www.youtube.com/results?search_query='+encodeURIComponent(q);window.__afOpenedShop={url:u,title:curDetail.title+' — تریلر',at:Date.now()};if(window.AMIRNative&&typeof window.AMIRNative.openShop==='function'){try{window.AMIRNative.openShop(u,curDetail.title+' — تریلر')}catch(e){}}else{try{window.open(u,'_blank')}catch(e){}}};
+$('#afDLoad').hidden=true;$('#afDBody').hidden=false;$('#afDActions').hidden=false;
+}
+var curRaw=null;
+$('#afTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('#afTabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var t=b.getAttribute('data-tab');$('#afTabAbout').hidden=t!=='about';$('#afTabDl').hidden=t!=='dl';$('#afTabSim').hidden=t!=='sim';$('#afDActions').hidden=(t==='dl');if(t==='sim'&&curRaw)loadSimilar(curRaw)});
+function loadSimilar(it){var g=$('#afSimGrid');g.innerHTML='<div class="skelRow"><i></i><i></i><i></i></div>';var ty=typeOf(it);var cat=(it.categories&&it.categories.length)?it.categories[0]:null;var path;if(ty==='سریال'){path='/wp-json/wp/v2/series?per_page=9&orderby=date&order=desc&exclude='+it.id+'&_embed'}else{path='/wp-json/wp/v2/posts?per_page=9&orderby=date&order=desc&exclude='+it.id+(cat?'&categories='+cat:'&categories=1')+'&_embed'}api(path).then(function(j){g.innerHTML=j.length?j.map(cardHTML).join(''):'<div class="empty">عنوان مشابهی پیدا نشد.</div>'}).catch(function(){g.innerHTML='<div class="empty">بارگذاری نشد.</div>'})}
+var afDetailCloseT=null;
+function afMotionOK(){if(document.documentElement.classList.contains('af-lite'))return false;try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return false}catch(e){}return true}
+function afDetailCancelClose(){if(afDetailCloseT){clearTimeout(afDetailCloseT);afDetailCloseT=null}$('#view-detail').classList.remove('closing')}
+function closeDetail(animate){var d=$('#view-detail');if(d.hidden)return false;if(animate===undefined)animate=true;if(animate&&afMotionOK()&&document.startViewTransition&&curDetail){var nm='afp-'+(curDetail.type==='سریال'?'s':'m')+curDetail.id;var card=document.querySelector('.pcard[data-id="'+curDetail.id+'"] img')||document.querySelector('.afSlide[data-id="'+curDetail.id+'"] .afSlideBg')||document.querySelector('.sres[data-id="'+curDetail.id+'"] img');if(card){try{var pi=$('#afDPosterImg');if(pi)pi.style.viewTransitionName=nm;card.style.viewTransitionName=nm}catch(e){}d.classList.add('af-vt');var vt=null;try{vt=document.startViewTransition(function(){closeDetail(false)})}catch(e){vt=null}if(!vt){d.classList.remove('af-vt');try{card.style.viewTransitionName=''}catch(e){}closeDetail(false)}if(vt&&vt.finished)vt.finished.then(function(){d.classList.remove('af-vt');try{var p2=$('#afDPosterImg');if(p2)p2.style.viewTransitionName=''}catch(e){}try{card.style.viewTransitionName=''}catch(e){}}).catch(function(){d.classList.remove('af-vt')});if(vt&&vt.ready)vt.ready.catch(function(){});if(vt&&vt.updateCallbackDone)vt.updateCallbackDone.catch(function(){});return true}}if(animate&&afMotionOK()){if(d.classList.contains('closing'))return true;d.classList.add('closing');afDetailCloseT=setTimeout(function(){afDetailCloseT=null;if(!d.classList.contains('closing'))return;d.classList.remove('closing');d.hidden=true;afUnlockScroll();curDetail=null;curRaw=null;$('#afDActions').hidden=true;afSyncStatusBar()},260);return true}afDetailCancelClose();d.hidden=true;afUnlockScroll();curDetail=null;curRaw=null;$('#afDActions').hidden=true;afSyncStatusBar();return true}
+$('#afBack').addEventListener('click',function(){closeDetail()});
+function downloadCurrent(){if(!curDetail||!curDetail.link)return;var url=curDetail.link,title=curDetail.title;window.__afOpenedShop={url:url,title:title,at:Date.now()};
+if(window.AMIRNative&&typeof window.AMIRNative.openShop==='function'){try{window.AMIRNative.openShop(url,title)}catch(e){}}else{try{window.open(url,'_blank')}catch(e){}}
+toast('صفحه دانلود باز شد — دکمه «دانلود مستقیم» را بزن');
+try{if(window.AMIRNative&&typeof window.AMIRNative.haptic==='function')window.AMIRNative.haptic()}catch(e){}}
+$('#afDl').addEventListener('click',openDlSheet);
+$('#afDlPage').addEventListener('click',openDlSheet);
+$('#afFav').addEventListener('click',function(){if(!curDetail)return;var i=favs.findIndex(function(f){return f.id===curDetail.id&&f.type===curDetail.type});if(i>=0){favs.splice(i,1);toast('از علاقه‌مندی‌ها حذف شد')}else{favs.push({id:curDetail.id,type:curDetail.type,title:curDetail.title,poster:curDetail.poster,year:curDetail.year,link:curDetail.link});toast('به علاقه‌مندی‌ها اضافه شد')}saveFavs();$('#afFav').classList.toggle('on',i<0)});
+/* favorites view */
+function renderFavs(){var box=$('#afFavs');$('#favsEmpty').hidden=favs.length>0;box.innerHTML=favs.map(function(f){var sp=splitTitle(f.title);return '<button type="button" class="pcard" data-type="'+f.type+'" data-id="'+f.id+'"><span class="pimg"><span class="prm" data-rm="'+f.id+'|'+f.type+'">×</span>'+(f.poster?'<img loading="lazy" src="'+esc(f.poster)+'" alt="" onload="this.classList.add(\'ld\')">':'<span class="sk"></span>')+'</span><span class="ptitle">'+esc(faNum(sp.fa))+'</span><span class="pen" dir="ltr">'+esc(sp.en)+'</span><span class="pmeta">'+(f.year?faNum(f.year)+' • ':'')+f.type+'</span></button>'}).join('')}
+/* card taps (delegated, all views) */
+document.addEventListener('click',function(e){var r=e.target.closest('.prm');if(r){var p=r.getAttribute('data-rm').split('|');var i=favs.findIndex(function(f){return String(f.id)===p[0]&&f.type===p[1]});if(i>=0){favs.splice(i,1);saveFavs();renderFavs();toast('از علاقه‌مندی‌ها حذف شد')}return}var c=e.target.closest('.pcard');if(c){afOpenDetailVT(c.getAttribute('data-type'),c.getAttribute('data-id'),c);return}var sr=e.target.closest('.sres');if(sr)afOpenDetailVT(sr.getAttribute('data-type'),sr.getAttribute('data-id'),sr)});
+/* back: detail > view > exit */
+window.mgHandleBack=function(){if(!$('#afUpd').hidden){hideUpd();return true}if(!$('#afSheet').hidden){closeSheet();return true}if(closeDetail())return true;if(dlViewOpen){closeDownloads();return true}if(curView!=='movies'){showView('movies');return true}return false};
+/* online indicator */
+function net(){var n=$('#afOffline');if(n)n.hidden=navigator.onLine}
+window.addEventListener('online',net);window.addEventListener('offline',net);net();
+/* splash: overlay only — home loads underneath in parallel; hard cap ~1s */
+(function(){var s=$('#afSplash');if(!s)return;var done=false;function end(){if(done)return;done=true;if(s.parentNode)s.parentNode.removeChild(s)}s.addEventListener('animationend',function(e){if(e.target===s)end()});setTimeout(end,1100);var im=s.querySelector('img');if(im){im.addEventListener('error',end);if(im.complete&&im.naturalWidth===0)end()}var v=s.querySelector('video');if(v){var swap=function(){v.style.display='none';var st=s.querySelector('.spl-static');if(st)st.style.display='block'};v.addEventListener('error',swap);if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('af-lite')){try{v.pause()}catch(e){}swap()}else if(v.play){v.play().catch(swap)}}})();
+/* settings */
+function applyTheme(v){try{localStorage.setItem('amf-theme',v)}catch(e){}if(v==='auto'){var light=false;try{light=!!(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)}catch(e){}document.documentElement.setAttribute('data-theme',light?'light':'dark')}else{document.documentElement.setAttribute('data-theme',v)}afSyncStatusBar()}
+try{if(window.matchMedia)matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(){var v='auto';try{v=localStorage.getItem('amf-theme')||'auto'}catch(e){}if(v==='auto')applyTheme('auto')})}catch(e){}
+function initThemeSeg(){var v='auto';try{v=localStorage.getItem('amf-theme')||'auto'}catch(e){}$$('#setTheme button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)})}
+$('#setTheme').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('#setTheme button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');applyTheme(b.getAttribute('data-v'))});
+function initNotify(){var v='1';try{v=localStorage.getItem('amf-notif')||'1'}catch(e){}$('#setNotify').classList.toggle('on',v==='1')}
+$('#setNotify').addEventListener('click',function(){var on=!this.classList.contains('on');this.classList.toggle('on',on);try{localStorage.setItem('amf-notif',on?'1':'0')}catch(e){}afNotifSync();toast(on?'اعلان فیلم‌های جدید روشن شد':'اعلان فیلم‌های جدید خاموش شد')});
+function renderSettings(){initThemeSeg();initNotify();dlSyncSettings();afCacheSync();afUpdDotSync();initDefQ()}
+function afShareApp(){var url='https://github.com/AMIRFZ24/amir-movie/releases/download/v'+AF_VER.name+'/AMIR-Movie-'+AF_VER.name+'.apk';var data={title:'AMIR Movie',text:'AMIR Movie — فیلم و سریال با دانلود مستقیم',url:url};if(navigator.share){navigator.share(data).catch(function(){})}else{try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast('لینک برنامه کپی شد')},function(){toast(url)})}else{toast(url)}}catch(e){toast(url)}}}
+function openAbout(){$('#afSheetTitle').textContent='درباره برنامه';$('#fltM').hidden=true;$('#fltS').hidden=true;$('#fltQ').hidden=true;$('#afFilterBody').hidden=true;$('#afDlBody').hidden=true;$('#afConfirmBody').hidden=true;var b=$('#afAboutBody');b.hidden=false;b.innerHTML='<div class="abRow"><span>نسخه</span><b>'+faVer(AF_VER.name)+'</b></div><div class="abRow"><span>نام بسته</span><b>com.amirmovie.android</b></div><div class="abRow"><span>منبع فیلم‌ها</span><b>فیلم‌مدیا — f2mw.top</b></div><button type="button" class="abRow" id="afShareRow"><span>اشتراک‌گذاری برنامه</span><b>›</b></button><button type="button" class="abRow" id="afContactRow"><span>ارتباط با ما</span><b>›</b></button>';var sr=$('#afShareRow');if(sr)sr.addEventListener('click',function(){afShareApp()});var cr=$('#afContactRow');if(cr)cr.addEventListener('click',function(){var u='https://github.com/AMIRFZ24/amir-movie';if(window.AMIRNative&&typeof window.AMIRNative.openShop==='function'){try{window.AMIRNative.openShop(u,'AMIR Movie — GitHub')}catch(e){window.open(u,'_blank')}}else{try{window.open(u,'_blank')}catch(e){}}});afSheetOpen()}
+$('#setAbout').addEventListener('click',openAbout);
+function initDefQ(){var v='';try{v=localStorage.getItem('amf-defq')||''}catch(e){}$$('#setDefQ button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)})}
+$('#setDefQ').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('#setDefQ button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');try{localStorage.setItem('amf-defq',b.getAttribute('data-v'))}catch(err){}toast('کیفیت پیش‌فرض ذخیره شد')});
+function afDefQ(){try{return localStorage.getItem('amf-defq')||''}catch(e){return''}}
+function afCacheSize(){var n=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf('amf-cache-')===0||k.indexOf('amf-dl-')===0))n+=(localStorage.getItem(k)||'').length*2}}catch(e){}return n}
+function afCacheSync(){var el=$('#setCacheSub');if(el)el.textContent='حجم کش: '+dlSize(afCacheSize())}
+$('#setCacheClear').addEventListener('click',function(){var n=afCacheSize();var sz=n?dlSize(n):'۰ بایت';afConfirm('پاک کردن کش','حجم کش '+sz+' است. پاک شود؟','پاک کردن',function(){try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf('amf-cache-')===0||k.indexOf('amf-dl-')===0||k.indexOf('amf-info-')===0))ks.push(k)}ks.forEach(function(k){localStorage.removeItem(k)})}catch(e){}afCacheSync();toast(sz+' پاک شد')})});
+function afUpdDotSync(){var d=$('#setUpdDot');if(!d)return;d.hidden=!updState.pending;var sub=$('#setUpdSub');if(sub)sub.textContent=updState.pending?('نسخهٔ جدید '+faVer(updState.pending.versionName||'')+' موجود است'):('نسخه '+faVer(AF_VER.name)+' نصب شده');$$('.afVer').forEach(function(e){e.textContent=faVer(AF_VER.name)})}
+/* v1.0.4: Dastyar-style in-app update — auto-pop, 24h vc-scoped snooze, 1-min cadence, progress ring */
+var AF_VER={code:7,name:'1.0.6'};
+var AF_MANIFEST='https://raw.githubusercontent.com/AMIRFZ24/amir-movie/main/app-version.json';
+var UPD_LATER_KEY='amf-upd-later-v1';
+var UPD_INTERVAL=60*1000;
+var updState={busy:false,pending:null,dlState:null,pct:0,note:'',offeredV:null};
+var updInstallerOpened=false;
+function updReadSnooze(){try{var o=JSON.parse(localStorage.getItem(UPD_LATER_KEY)||'null');if(o&&o.v&&o.until&&o.until>Date.now())return o;localStorage.removeItem(UPD_LATER_KEY)}catch(e){}return null}
+function updSnooze(v,vc){try{localStorage.setItem(UPD_LATER_KEY,JSON.stringify({v:v,vc:(typeof vc==='number'?vc:null),until:Date.now()+24*60*60*1000}))}catch(e){}}
+function updIsSnoozed(v,vc){var o=updReadSnooze();return !!(o&&(o.v===v||(typeof vc==='number'&&o.vc===vc)))}
+function updNote(t){updState.note=t;var n=$('#afUpdNote');if(!n)return;n.hidden=false;n.innerHTML=t}
+var AF_RING_C=326.73;
+function updRing(pct){pct=Math.max(0,Math.min(100,pct));updState.pct=pct;var f=$('#afUpdRingFill');if(f)f.style.strokeDashoffset=(AF_RING_C*(1-pct/100)).toFixed(2);var n=$('#afUpdPctNum');if(n)n.textContent=faNum(Math.round(pct))}
+function updCheck(manual){if(updState.busy)return;updState.busy=true;
+fetch(AF_MANIFEST,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(m){updState.busy=false;var vc=parseInt(m.versionCode,10)||0;if(vc>AF_VER.code){updState.pending=m;afUpdDotSync();showUpd(m,manual)}else{updState.pending=null;afUpdDotSync();if(manual){toast('به‌روز هستید — نسخه '+faVer(AF_VER.name)+' نصب شده است.')}}}).catch(function(){updState.busy=false;if(manual)toast('بررسی آپدیت ناموفق بود؛ اتصال را بررسی کنید')})}
+function renderUpdLog(log){var box=$('#afUpdLog');if(!box)return;box.innerHTML='';var lines=String(log||'').split(/\r?\n/).map(function(x){return x.trim()}).filter(function(x){return x});if(!lines.length){box.style.display='none';return}box.style.display='';lines.forEach(function(line){var m=line.match(/^(\u00a9|\u00ae|[\u2000-\u3300]|\ud83c[\ud000-\udfff]|\ud83d[\ud000-\udfff]|\ud83e[\ud000-\udfff])+/);var em=m?m[0]:'✨';var rest=line.slice(em.length).trim();var row=document.createElement('div');row.className='afUpdRow';var ic=document.createElement('span');ic.className='afUpdRowIc';ic.textContent=em;var tx=document.createElement('div');tx.className='afUpdRowTx';tx.textContent=rest||line;row.appendChild(ic);row.appendChild(tx);box.appendChild(row)})}
+function updShowNormal(){var n=$('#afUpdNormal'),p=$('#afUpdProg');if(n)n.hidden=false;if(p)p.hidden=true}
+function updShowProg(){var n=$('#afUpdNormal'),p=$('#afUpdProg');if(n)n.hidden=true;if(p)p.hidden=false}
+function showUpd(m,manual){if(!m)return false;var vc=parseInt(m.versionCode,10)||0;if(vc<=AF_VER.code)return false;if(!manual&&updIsSnoozed(m.versionName,vc))return false;if(!manual&&updState.offeredV===m.versionName)return false;var same=updState.pending&&updState.pending.versionName===m.versionName;updState.pending=m;updState.offeredV=m.versionName;updInstallerOpened=false;if(!same){updState.dlState=null;updState.pct=0;updState.note=''}$('#afUpdVer').textContent='نسخهٔ '+faNum(m.versionName||'')+' — '+faNum(m.sizeMB||'؟')+' مگابایت';renderUpdLog(m.changelog||'');var sub=$('#afUpdProgSub');if(sub)sub.textContent='نسخهٔ '+faNum(m.versionName||'')+' • '+faNum(m.sizeMB||'؟')+' مگابایت';if(updState.dlState==='verified'){updShowVerified();$('#afUpdCancel').hidden=true}else if(updState.dlState==='downloading'){updShowProg();updRing(updState.pct);updNote('در حال دانلود…');$('#afUpdCancel').hidden=false;$('#afUpdRetry').hidden=true;$('#afUpdBrowser').hidden=true;$('#afUpdGuide').hidden=true}else if(updState.dlState==='error'){updShowProg();updRing(updState.pct);updNote(updState.note||'دانلود ناموفق بود.');$('#afUpdCancel').hidden=true;$('#afUpdRetry').hidden=false;$('#afUpdBrowser').hidden=false;$('#afUpdGuide').hidden=true}else{updShowNormal();var nn2=$('#afUpdNote');if(nn2)nn2.hidden=true;$('#afUpdGuide').hidden=true;$('#afUpdCancel').hidden=true;$('#afUpdRetry').hidden=true;$('#afUpdBrowser').hidden=true;$('#afUpdGo').textContent='دانلود و نصب'}if(afUpdCloseT){clearTimeout(afUpdCloseT);afUpdCloseT=null}$('#afUpd').classList.remove('closing');$('#afUpd').hidden=false;afLockScroll();return true}
+var afUpdCloseT=null;
+function hideUpd(animate){var u=$('#afUpd');if(u.hidden)return;if(animate===undefined)animate=true;if(animate&&afMotionOK()){if(u.classList.contains('closing'))return;u.classList.add('closing');afUpdCloseT=setTimeout(function(){afUpdCloseT=null;if(!u.classList.contains('closing'))return;u.classList.remove('closing');u.hidden=true;afUnlockScroll()},230);return}if(afUpdCloseT){clearTimeout(afUpdCloseT);afUpdCloseT=null}u.classList.remove('closing');u.hidden=true;afUnlockScroll()}
+window.MGUpdate={show:function(versionName,changelog,apkUrl,meta){return showUpd({versionName:versionName,changelog:changelog,apkUrl:apkUrl,versionCode:meta&&meta.versionCode,sizeMB:meta&&meta.sizeMB},false)}};
+function updStartDownload(){if(!updState.pending)return;var m=updState.pending;updState.dlState='downloading';updState.pct=0;updInstallerOpened=false;updShowProg();var rd=$('#afUpdReady');if(rd)rd.hidden=true;var rg=$('#afUpdProg .afUpdRing');if(rg)rg.style.display='';var t=$('#afUpdProgTitle');if(t)t.textContent='در حال دانلود نسخهٔ جدید';var go=$('#afUpdGuideGo');if(go)go.textContent='ادامه و نصب';var pm0=$('#afUpdPerm');if(pm0)pm0.hidden=true;updRing(0);updNote('در حال دانلود…');$('#afUpdCancel').hidden=false;$('#afUpdRetry').hidden=true;$('#afUpdBrowser').hidden=true;$('#afUpdGuide').hidden=true;if(window.AMIRNative&&typeof window.AMIRNative.downloadUpdate==='function'){var raw='https://raw.githubusercontent.com/AMIRFZ24/amir-movie/main/releases/AMIR-Movie-'+m.versionName+'.apk';try{window.AMIRNative.downloadUpdate(m.apkUrl+'|'+raw)}catch(e){updError()}}else{window.open(m.apkUrl,'_blank');hideUpd()}}
+function updOpenInstaller(){if(updInstallerOpened)return;updInstallerOpened=true;try{if(window.AMIRNative&&typeof window.AMIRNative.openInstaller==='function')window.AMIRNative.openInstaller()}catch(e){}}
+$('#afUpdLater').addEventListener('click',function(){if(updState.pending)updSnooze(updState.pending.versionName,updState.pending.versionCode);hideUpd()});
+$('#afUpdGo').addEventListener('click',function(){if(updState.dlState==='verified'){updOpenInstaller();return}updStartDownload()});
+$('#afUpdGuideGo').addEventListener('click',function(){updOpenInstaller()});
+$('#afUpdCancel').addEventListener('click',function(){updState.dlState=null;try{if(window.AMIRNative&&typeof window.AMIRNative.cancelDownload==='function')window.AMIRNative.cancelDownload()}catch(e){}hideUpd()});
+$('#afUpdRetry').addEventListener('click',function(){updStartDownload()});
+$('#afUpdBrowser').addEventListener('click',function(){if(updState.pending&&updState.pending.apkUrl)window.open(updState.pending.apkUrl,'_blank')});
+$('#afUpdPerm').addEventListener('click',function(){try{if(window.AMIRNative&&typeof window.AMIRNative.requestInstallPermission==='function'){window.AMIRNative.requestInstallPermission();return}toast('اجازه را از تنظیمات گوشی بده')}catch(e){toast('اجازه را از تنظیمات گوشی بده')}});
+$('#afUpd').addEventListener('click',function(e){if(e.target===$('#afUpd'))hideUpd()});
+function updError(){updState.dlState='error';updNote('دانلود ناموفق بود.');$('#afUpdCancel').hidden=true;$('#afUpdRetry').hidden=false;$('#afUpdBrowser').hidden=false;$('#afUpdGuide').hidden=true}
+window.MGUpdateProgress=function(st,pct){if(st==='downloading'||st==='downloading-fb'){updState.dlState='downloading';updShowProg();updRing(pct||0);updNote('در حال دانلود…')}else if(st==='ready'){updShowProg();updRing(100);updNote('در حال بررسی نسخه…')}else if(st==='error'){updError()}};
+function updShowVerified(){updState.dlState='verified';updShowProg();updRing(100);var nn=$('#afUpdNote');if(nn)nn.hidden=true;var rd=$('#afUpdReady');if(rd)rd.hidden=false;var rg=$('#afUpdProg .afUpdRing');if(rg)rg.style.display='none';var t=$('#afUpdProgTitle');if(t)t.textContent='آماده نصب';var pm=$('#afUpdPerm');if(pm)pm.hidden=true;var gg=$('#afUpdGuide');if(gg)gg.hidden=false;var go=$('#afUpdGuideGo');if(go)go.textContent='نصب';$('#afUpdRetry').hidden=true;$('#afUpdBrowser').hidden=true}
+window.MGUpdateVerify=function(res){$('#afUpdCancel').hidden=true;var pm=$('#afUpdPerm');if(pm)pm.hidden=true;if(res==='recheck'){updOpenInstaller();return}var rd0=$('#afUpdReady');if(rd0)rd0.hidden=true;var rg0=$('#afUpdProg .afUpdRing');if(rg0)rg0.style.display='';var t0=$('#afUpdProgTitle');if(t0)t0.textContent='در حال دانلود نسخهٔ جدید';if(res==='ok'){updShowVerified()}else if(res==='noperm'){updState.dlState='error';updNote('اجازه نصب از منابع ناشناس لازم است');$('#afUpdRetry').hidden=true;$('#afUpdBrowser').hidden=true;$('#afUpdGuide').hidden=true;if(pm)pm.hidden=false}else{updState.dlState='error';updNote('فایل دانلودشده معتبر نیست؛ دوباره دانلود کنید.');$('#afUpdRetry').hidden=false;$('#afUpdBrowser').hidden=false;$('#afUpdGuide').hidden=true}};
+$('#setUpdRow').addEventListener('click',function(){updCheck(true)});
+setTimeout(function(){updCheck(false)},3000);
+setInterval(function(){if(!document.hidden)updCheck(false)},UPD_INTERVAL);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)updCheck(false)});
+window.addEventListener('focus',function(){updCheck(false)});
+window.addEventListener('online',function(){updCheck(false)});
+window.addEventListener('pageshow',function(e){if(e.persisted)updCheck(false)});
+(function(){try{if(window.AMIRNative&&AMIRNative.getStatusBarHeight){var h=AMIRNative.getStatusBarHeight();if(h>0)document.documentElement.style.setProperty('--sat',h+'px')}}catch(e){}afSyncStatusBar();afNotifSync();var mv=[['#mSort','#fltMSort'],['#mYear','#fltMYear'],['#mGenres','#fltMGenres'],['#sYear','#fltSYear'],['#sGenres','#fltSGenres']];mv.forEach(function(p){var el=$(p[0]),slot=$(p[1]);if(el&&slot){el.hidden=false;slot.appendChild(el)}})})();
+loadMovies(true);loadTop();requestAnimationFrame(afDockPill);
+
+/* v1.0.1: status bar matches the page background; transparent while detail is open */
+function afPageBg(){return document.documentElement.getAttribute('data-theme')==='light'?'#f3f4f7':'#0b0b0e'}
+function afSyncStatusBar(){var c=afPageBg();var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',c);try{if(window.AMIRNative&&AMIRNative.setStatusBarColor)AMIRNative.setStatusBarColor(c)}catch(e){}}
+function afDetailStatusBar(on){try{if(!window.AMIRNative)return;if(on){if(AMIRNative.setStatusBarOnly)AMIRNative.setStatusBarOnly('#00000000')}else afSyncStatusBar()}catch(e){}}
+/* v1.0.3: scroll lock — body.lock freezes the page behind sheets/modals, restores on close */
+var afLockY=0,afLocked=false;
+function afLockScroll(){if(afLocked)return;afLocked=true;afLockY=window.scrollY||0;document.body.classList.add('lock');document.body.style.top=(-afLockY)+'px'}
+function afUnlockScroll(){if(!afLocked)return;afLocked=false;document.body.classList.remove('lock');document.body.style.top='';window.scrollTo(0,afLockY);var y=afLockY;setTimeout(function(){if(!afLocked)window.scrollTo(0,y)},300)}
+/* v1.0.1: filter bottom sheet (fix #4) */
+function openFilter(w){$('#afSheetTitle').textContent='فیلتر';$('#fltM').hidden=w!=='movies';$('#fltS').hidden=w!=='series';$('#fltQ').hidden=true;$('#afAboutBody').hidden=true;$('#afFilterBody').hidden=false;$('#afDlBody').hidden=true;$('#afConfirmBody').hidden=true;afSheetOpen()}
+var afSheetCloseT=null;
+function afConfirm(title,text,okLabel,onOk){var b=$('#afConfirmBody');if(!b)return;b.hidden=false;$('#afSheetTitle').textContent=title;$('#fltM').hidden=true;$('#fltS').hidden=true;$('#fltQ').hidden=true;$('#afFilterBody').hidden=true;$('#afDlBody').hidden=true;$('#afAboutBody').hidden=true;b.innerHTML='<p class="dlMsg">'+esc(text)+'</p><div class="dlBtns"><button type="button" id="afConfirmOk">'+esc(okLabel)+'</button><button type="button" id="afConfirmNo" class="ghost">انصراف</button></div>';var ok=$('#afConfirmOk'),no=$('#afConfirmNo');if(ok)ok.addEventListener('click',function(){closeSheet();if(onOk)onOk()});if(no)no.addEventListener('click',function(){closeSheet()});afSheetOpen()}
+function afSheetOpen(){if(afSheetCloseT){clearTimeout(afSheetCloseT);afSheetCloseT=null}$('#afSheet').classList.remove('closing');$('#afSheet').hidden=false;afLockScroll()}
+function closeSheet(animate){var s=$('#afSheet');if(s.hidden)return;if(animate===undefined)animate=true;if(animate&&afMotionOK()){if(s.classList.contains('closing'))return;s.classList.add('closing');afSheetCloseT=setTimeout(function(){afSheetCloseT=null;if(!s.classList.contains('closing'))return;s.classList.remove('closing');s.hidden=true;afUnlockScroll()},230);return}if(afSheetCloseT){clearTimeout(afSheetCloseT);afSheetCloseT=null}s.classList.remove('closing');s.hidden=true;afUnlockScroll()}
+$('#afSheetBack').addEventListener('click',closeSheet);
+$('#afSheetX').addEventListener('click',closeSheet);
+$('#afFilterDone').addEventListener('click',closeSheet);
+$('#mFilterBtn').addEventListener('click',function(){openFilter('movies')});
+$('#sFilterBtn').addEventListener('click',function(){openFilter('series')});
+/* v1.0.1: download bottom sheet — native page fetch (no CORS in native code), 1h cache */
+var dlCur=null,dlData=null,dlSel={season:0,episode:0},dlLastUrl='',dlLastQ='';
+var dlActive={};
+var dlPollT=null;
+function dlCacheKey(){return 'amf-dl-'+(dlCur?dlCur.type:'')+'-'+(dlCur?dlCur.id:'')}
+function dlFaToEn(v){return String(v).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)})}
+function afParseDl(html){
+  var doc=new DOMParser().parseFromString(html,'text/html');
+  function cellText(row,label){var sp=row.querySelectorAll('span');for(var i=0;i<sp.length;i++){if(sp[i].textContent.trim().indexOf(label)===0){var nx=sp[i].nextElementSibling;if(nx)return nx.textContent.trim();return sp[i].parentElement.textContent.replace(label,'').trim()}}return ''}
+  function typeOf(t){return /دوبله/.test(t)?'dub':(/زیرنویس/.test(t)?'sub':'')}
+  function parseGroup(gEl){
+    var tt=gEl.querySelector('.title span');var title=tt?tt.textContent.trim():'';
+    var tp=typeOf(title);var rows=[];
+    gEl.querySelectorAll('li').forEach(function(li){
+      var q=cellText(li,'کیفیت'),enc=cellText(li,'انکودر'),sz=cellText(li,'میانگین حجم');
+      if(sz==='—'||sz==='-')sz='';
+      var direct=null;
+      li.querySelectorAll('a').forEach(function(x){if(x.textContent.trim()==='دانلود مستقیم')direct=x});
+      if(direct){rows.push({q:q,enc:enc,size:sz,url:direct.getAttribute('href'),episodes:null,type:tp});return}
+      var eps=[];
+      li.querySelectorAll('a').forEach(function(x){var t=x.textContent.trim();var m=t.match(/قسمت\s*([۰-۹0-9]+)/);var href=x.getAttribute('href')||'';if(m&&/\.mkv/i.test(href))eps.push({n:parseInt(dlFaToEn(m[1]),10)||0,url:href})});
+      if(eps.length)rows.push({q:q,enc:enc,size:sz,url:null,episodes:eps,type:tp});
+    });
+    return {type:tp,label:title,rows:rows};
+  }
+  var out={kind:'movie',seasons:[],groups:[]};
+  var seasons=doc.querySelectorAll('.download-season');
+  if(seasons.length){
+    out.kind='series';
+    seasons.forEach(function(sEl){
+      var name='فصل';var btn=sEl.querySelector('button');
+      if(btn){var nd=btn.childNodes;for(var i=0;i<nd.length;i++){if(nd[i].nodeType===3&&nd[i].textContent.trim()){name=nd[i].textContent.trim();break}}}
+      var groups=[];
+      sEl.querySelectorAll('.download-list').forEach(function(g){var gr=parseGroup(g);if(gr.rows.length)groups.push(gr)});
+      if(groups.length)out.seasons.push({name:name,groups:groups});
+    });
+  }else{
+    doc.querySelectorAll('.download-list').forEach(function(g){var gr=parseGroup(g);if(gr.rows.length)out.groups.push(gr)});
+  }
+  return out;
+}
+var AF_INFO_FA_C={'United States':'آمریکا','USA':'آمریکا','United Kingdom':'انگلستان','Iran':'ایران','South Korea':'کره جنوبی','Korea':'کره','Turkey':'ترکیه','China':'چین','Japan':'ژاپن','France':'فرانسه','Germany':'آلمان','India':'هند','Canada':'کانادا','Russia':'روسیه','Italy':'ایتالیا','Spain':'اسپانیا','Australia':'استرالیا','Brazil':'برزیل','Mexico':'مکزیک','Netherlands':'هلند','Sweden':'سوئد','Norway':'نروژ','Denmark':'دانمارک','Poland':'لهستان','Ukraine':'اوکراین','Thailand':'تایلند','Vietnam':'ویتنام','Indonesia':'اندونزی','Pakistan':'پاکستان','Egypt':'مصر','Nigeria':'نیجریه'};
+var AF_INFO_FA_L={'English':'انگلیسی','Persian':'فارسی','Korean':'کره‌ای','Turkish':'ترکیه‌ای','Chinese':'چینی','Japanese':'ژاپنی','French':'فرانسوی','German':'آلمانی','Spanish':'اسپانیایی','Arabic':'عربی','Hindi':'هندی','Russian':'روسی','Italian':'ایتالیایی','Portuguese':'پرتغالی','Dutch':'هلندی','Swedish':'سوئدی'};
+function afParseInfo(html){try{var doc=new DOMParser().parseFromString(html,'text/html');var co=[];doc.querySelectorAll('a[href*="/country/"]').forEach(function(a){var t=(a.textContent||'').trim();if(t)co.push(AF_INFO_FA_C[t]||t)});var la=[];doc.querySelectorAll('a[href*="/language/"]').forEach(function(a){var t=(a.textContent||'').trim();if(t)la.push(AF_INFO_FA_L[t]||t)});var sc='';var sEl=doc.querySelector('.feedback-satisfaction');if(sEl){var m=(sEl.textContent||'').match(/([0-9]+)\s*%/);if(m)sc=m[1]}return{country:co.join('،')||'',lang:la.join('،')||'',score:sc}}catch(e){return null}}
+function afInfoGet(id){try{var c=JSON.parse(localStorage.getItem('amf-info-'+id)||'null');if(c&&Date.now()-c.at<3600000)return c.info}catch(e){}return null}
+function afInfoFetch(d){if(!d||!d.link)return;if(afInfoGet(d.id))return;try{if(window.AMIRNative&&AMIRNative.fetchFilmPage)AMIRNative.fetchFilmPage(d.link)}catch(e){}}
+function afRenderRates(info){var el=$('#afDRates');if(!el)return;if(info&&info.score){el.innerHTML='<span class="rateCap">★ '+faNum(info.score)+'٪ امتیاز کاربران</span>'}else{el.innerHTML=''}}
+function afInfoApply(html){var info=afParseInfo(html);if(!info)return;if(!curDetail)return;try{localStorage.setItem('amf-info-'+curDetail.id,JSON.stringify({at:Date.now(),info:info}))}catch(e){}if(!$('#view-detail').hidden)renderDetailInfo(info)}
+function renderDetailInfo(info){if(!curDetail)return;var g=$('#afDGrid');if(g&&info){var cells=g.querySelectorAll('.dbox');if(cells.length>=4){var cb=cells[2].querySelector('b');if(cb)cb.textContent=info.country||'—';var lb=cells[3].querySelector('b');if(lb)lb.textContent=info.lang||'—'}}afRenderRates(info)}
+function dlRes(row){var m=(row.enc||'').match(/(\d{3,4}p)/)||(row.q||'').match(/(\d{3,4}p)/);return m?m[1]:(row.q||row.enc||'—')}
+function dlSimpleLabel(row){var s=((row.enc||'')+' '+(row.q||'')).replace(/:/g,'');if(/x265|10bit/i.test(s))return 'حجم کمتر';if(/HDTS|پرده/i.test(s))return 'کیفیت پایین (پرده سینما)';var m=s.match(/HDRip|BRRip|WEB-?DL|BluRay|HDCAM|HCAM|CAM|DVDRip|HDTV/i);if(m)return m[0].toUpperCase()==='WEB-DL'?'WEB-DL':m[0];return ''}
+function dlIsAudio(row){return /صوت/.test(row.q||'')||/صوت/.test(row.enc||'')}
+function dlSizeText(sz){if(!sz)return '';var m=String(sz).match(/([\d.,]+)\s*(GB|MB|گیگابایت|مگابایت|G|M)?/i);if(!m)return faNum(sz);var n=parseFloat(m[1].replace(',','.'));var u=(m[2]||'').toLowerCase();if(u==='gb'||u==='g'||u==='گیگابایت')return faNum(n.toFixed(1))+' گیگابایت';if(u==='mb'||u==='m'||u==='مگابایت')return faNum(Math.round(n))+' مگابایت';return faNum(sz)}
+function dlRowsHTML(pairs){var seen={},out='';pairs.forEach(function(p){if(!p.url)return;var q=dlRes(p.row);if(seen[q]){if(!seen[q].row.size&&p.row.size)seen[q]=p;return}seen[q]=p});Object.keys(seen).forEach(function(k){out+=dlRowHTML(seen[k].row,seen[k].url)});return out}
+function dlRowHTML(row,url){
+  var big=dlRes(row).replace(/:/g,'');
+  var audio=dlIsAudio(row);
+  if(audio)big='صوت دوبله';
+  var label=audio?'فقط فایل صدا، برای استفاده کنار نسخه زیرنویس':dlSimpleLabel(row);
+  var size=dlSizeText(row.size||'');
+  var defq=(afDefQ()&&dlRes(row)===afDefQ())?'<span class="defq">پیش‌فرض</span>':'';
+  return '<button type="button" class="dlRow" data-url="'+esc(url)+'"><span class="q"><b dir="ltr">'+esc(big)+'</b>'+(label?'<span'+(audio?' class="anote"':'')+'>'+esc(label)+'</span>':'')+defq+'</span>'+(size?'<span class="sz">'+esc(size)+'</span>':'')+'</button>';
+}
+function dlFindRow(url){
+  var found=null;
+  function scan(rows){rows.forEach(function(r){if(r.url===url)found={row:r,ep:null};(r.episodes||[]).forEach(function(e){if(e.url===url)found={row:r,ep:e.n}})})}
+  if(dlData){if(dlData.kind==='series')dlData.seasons.forEach(function(sn){sn.groups.forEach(function(g){scan(g.rows)})});else dlData.groups.forEach(function(g){scan(g.rows)})}
+  return found;
+}
+function renderDlSheet(){
+  var b=$('#afDlBody');var h='';
+  if(dlData.kind==='series'){
+    var seasons=dlData.seasons;
+    dlSel.season=Math.min(dlSel.season,seasons.length-1);
+    h+='<div class="dlSec">فصل</div><div class="dlChips">'+seasons.map(function(sn,i){return '<button type="button" class="chip'+(i===dlSel.season?' on':'')+'" data-s="'+i+'">'+esc(sn.name)+'</button>'}).join('')+'</div>';
+    var se=seasons[dlSel.season];
+    var eps=[];se.groups.forEach(function(g){g.rows.forEach(function(r){(r.episodes||[]).forEach(function(e){if(eps.indexOf(e.n)<0)eps.push(e.n)})})});
+    eps.sort(function(a,b){return a-b});
+    if(!dlSel.episode||eps.indexOf(dlSel.episode)<0)dlSel.episode=eps[0]||0;
+    h+='<div class="dlSec">قسمت</div><div class="dlChips">'+eps.map(function(n){return '<button type="button" class="chip'+(n===dlSel.episode?' on':'')+'" data-e="'+n+'">قسمت '+faNum(n)+'</button>'}).join('')+'</div>';
+    h+='<div class="dlSec">کیفیت — قسمت '+faNum(dlSel.episode)+'</div>';
+    var epRows=[];se.groups.forEach(function(g){g.rows.forEach(function(r){var ep=(r.episodes||[]).filter(function(e){return e.n===dlSel.episode})[0];if(ep)epRows.push({row:r,url:ep.url})})});
+    h+=dlRowsHTML(epRows);
+  }else{
+    dlData.groups.forEach(function(g){
+      if(g.label)h+='<div class="dlSec">'+esc(g.label)+'</div>';
+      h+=dlRowsHTML(g.rows.map(function(r){return{row:r,url:r.url}}));
+    });
+  }
+  if(!h){dlErr('empty');return}
+  h+='<div class="dlVpn">⚠️ دانلود بدون فیلترشکن — با VPN خطای ۵۰۳ می‌دهد.</div>';
+  b.innerHTML=h;
+  b.querySelectorAll('.dlRow').forEach(function(el){el.addEventListener('click',function(){dlStart(el.getAttribute('data-url'))})});
+  b.querySelectorAll('[data-s]').forEach(function(el){el.addEventListener('click',function(){dlSel.season=+el.getAttribute('data-s');dlSel.episode=0;renderDlSheet()})});
+  b.querySelectorAll('[data-e]').forEach(function(el){el.addEventListener('click',function(){dlSel.episode=+el.getAttribute('data-e');renderDlSheet()})});
+}
+function openDlSheet(){
+  if(!curDetail)return;
+  dlCur={type:curDetail.type,id:curDetail.id,title:curDetail.title,link:curDetail.link,poster:curDetail.poster||''};
+  $('#afSheetTitle').textContent='دانلود';
+  $('#afFilterBody').hidden=true;$('#fltQ').hidden=true;$('#afAboutBody').hidden=true;$('#afDlBody').hidden=false;$('#afConfirmBody').hidden=true;afSheetOpen();
+  dlSel={season:0,episode:0};
+  var c=null;try{c=JSON.parse(localStorage.getItem(dlCacheKey())||'null')}catch(e){}
+  if(c&&c.data&&Date.now()-c.at<3600000){dlData=c.data;renderDlSheet();return}
+  $('#afDlBody').innerHTML='<div class="dlSpin"></div><p class="dlMsg">در حال خواندن لینک‌ها…</p>';
+  dlFetch();
+}
+function dlFetch(){try{if(window.AMIRNative&&AMIRNative.fetchFilmPage){AMIRNative.fetchFilmPage(dlCur.link);return}dlErr('native')}catch(e){dlErr('native')}}
+window.__afOnFilmPage=function(html){afInfoApply(html);if(!dlCur||$('#afSheet').hidden||$('#afDlBody').hidden)return;try{var d=afParseDl(html);if(!d||(!d.groups.length&&!d.seasons.length)){dlErr('empty');return}dlData=d;try{localStorage.setItem(dlCacheKey(),JSON.stringify({at:Date.now(),data:d}))}catch(e){}renderDlSheet()}catch(e){dlErr('parse')}};
+window.__afOnFilmPageError=function(){if(dlCur&&!$('#afSheet').hidden&&!$('#afDlBody').hidden)dlErr('net')};
+function dlErr(kind){
+  $('#afDlBody').innerHTML='<p class="dlMsg">خواندن لینک‌های دانلود ممکن نشد.<br>اتصال را بررسی کن یا صفحهٔ سایت را باز کن.</p><div class="dlBtns"><button type="button" id="dlRetry">تلاش دوباره</button><button type="button" id="dlOpenSite" class="ghost">باز کردن صفحه در سایت</button></div>';
+  var r=$('#dlRetry');if(r)r.addEventListener('click',function(){$('#afDlBody').innerHTML='<div class="dlSpin"></div><p class="dlMsg">در حال خواندن لینک‌ها…</p>';dlFetch()});
+  var o=$('#dlOpenSite');if(o)o.addEventListener('click',function(){closeSheet();downloadCurrent()});
+}
+/* v1.0.1: in-app download via DownloadManager — progress in the sheet + Downloads view */
+function dlCopyLink(url){
+  function done(){toast('لینک کپی شد')}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){dlCopyFallback(url);done()});return}}catch(e){}
+  dlCopyFallback(url);done();
+}
+function dlCopyFallback(url){try{var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}catch(e){}}
+function dlStart(url){
+  if(!dlCur)return;
+  dlLastUrl=url;var f=dlFindRow(url);dlLastQ=f?dlRes(f.row):'';
+  $('#afDlBody').innerHTML='<div class="dlSpin"></div><p class="dlMsg">در حال شروع دانلود…</p>';
+  try{
+    if(window.AMIRNative&&AMIRNative.startFilmDownload){AMIRNative.startFilmDownload(url,dlCur.title,dlLastQ,String(dlCur.id),dlCur.type,dlCur.poster||'',dlCur.link);return}
+    dlStartErr('native');
+  }catch(e){dlStartErr('native')}
+}
+function dlStartErr(reason){
+  var msg=reason==='nospace'?'فضای خالی گوشی برای این فایل کافی نیست.':(reason==='lowspace'?'فضای خالی گوشی کم است؛ پیش از دانلود کمی فضا آزاد کن.':'دانلود شروع نشد؛ اتصال را بررسی کن و دوباره تلاش کن.');
+  $('#afDlBody').innerHTML='<p class="dlMsg">'+msg+'</p><div class="dlBtns"><button type="button" id="dlRetry2">تلاش دوباره</button><button type="button" id="dlOpenSite2" class="ghost">باز کردن صفحه در سایت</button></div>';
+  var r=$('#dlRetry2');if(r)r.addEventListener('click',function(){dlStart(dlLastUrl)});
+  var o=$('#dlOpenSite2');if(o)o.addEventListener('click',function(){closeSheet();downloadCurrent()});
+}
+window.__afDlStarted=function(id,total){
+  dlActive[id]={title:dlCur?dlCur.title:'',quality:dlLastQ,total:total||0};
+  toast('دانلود شروع شد');
+  var b=$('#afDlBody');
+  b.innerHTML='<p class="dlMsg" style="padding-top:10px">«'+esc(dlActive[id].title)+'»<br>در حال دانلود…</p><div class="dlProg"><i id="dlBar" style="transform:scaleX(0)"></i></div><div class="dlPct" id="dlPct">۰٪</div><div class="dlMeta" id="dlMeta"></div><div class="dlBtns"><button type="button" id="dlCopy">کپی لینک</button><button type="button" id="dlGoList" class="ghost">مشاهدهٔ دانلودها</button><button type="button" id="dlCancel" class="ghost">لغو دانلود</button></div>';
+  var cp=$('#dlCopy');if(cp)cp.addEventListener('click',function(){dlCopyLink(dlLastUrl)});
+  var gl=$('#dlGoList');if(gl)gl.addEventListener('click',function(){closeSheet(false);openDownloads()});
+  var cx=$('#dlCancel');if(cx)cx.addEventListener('click',function(){try{if(window.AMIRNative&&AMIRNative.cancelFilmDownload)AMIRNative.cancelFilmDownload(id)}catch(e){}delete dlActive[id];toast('دانلود لغو شد');renderDlSheet()});
+  dlPollStart();
+};
+window.__afDlStartError=function(reason){dlStartErr(reason||'err')};
+function dlSize(n){if(!n)return '—';if(n>=1073741824)return faNum((n/1073741824).toFixed(1))+' گیگابایت';if(n>=1048576)return faNum(Math.round(n/1048576))+' مگابایت';return faNum(Math.round(n/1024))+' کیلوبایت'}
+function dlStateText(p,pct){if(p.status===8)return 'کامل شد';if(p.status===16)return 'ناموفق';if(p.status===4)return 'متوقف — '+faNum(pct)+'٪';if(p.status===1)return 'در صف — '+faNum(pct)+'٪';return 'در حال دانلود — '+faNum(pct)+'٪'}
+function dlPollStart(){if(dlPollT)return;dlPollT=setInterval(dlPollTick,1000)}
+function dlPollStop(){if(dlPollT){clearInterval(dlPollT);dlPollT=null}}
+function dlPollTick(){
+  var ids=Object.keys(dlActive);
+  if(!ids.length){dlPollStop();return}
+  ids.forEach(function(id){
+    var p=null;
+    try{if(window.AMIRNative&&AMIRNative.getFilmDlProgress)p=JSON.parse(AMIRNative.getFilmDlProgress(+id)||'null')}catch(e){}
+    if(!p)return;
+    var pct=(p.total>0)?Math.round(p.downloaded*100/p.total):0;
+    var bar=$('#dlBar'),pc=$('#dlPct'),mt=$('#dlMeta');
+    if(bar)bar.style.transform='scaleX('+(pct/100)+')';
+    if(pc)pc.textContent=faNum(pct)+'٪';
+    if(mt)mt.textContent=dlSize(p.downloaded)+(p.total>0?' از '+dlSize(p.total):'');
+    var row=document.querySelector('.dlItem[data-id="'+id+'"]');
+    if(row){var bi=row.querySelector('.bar i');if(bi)bi.style.transform='scaleX('+(pct/100)+')';var st=row.querySelector('.s');if(st)st.textContent=dlStateText(p,pct)}
+    if(p.status===8){
+      var t=dlActive[id]?dlActive[id].title:'';delete dlActive[id];
+      if($('#dlBar')){var bb=$('#afDlBody');bb.innerHTML='<p class="dlMsg">دانلود کامل شد.<br>«'+esc(t)+'»</p><div class="dlBtns"><button type="button" id="dlPlay">▶ پخش</button><button type="button" id="dlGoList2" class="ghost">مشاهدهٔ دانلودها</button></div>';var pl=$('#dlPlay');if(pl)pl.addEventListener('click',function(){dlPlay(+id)});var g2=$('#dlGoList2');if(g2)g2.addEventListener('click',function(){closeSheet(false);openDownloads()})}
+      toast('دانلود کامل شد');if(dlViewOpen)renderDlList();dlSyncSettings();
+    }else if(p.status===16){
+      delete dlActive[id];toast('دانلود ناموفق بود');if(dlViewOpen)renderDlList();dlSyncSettings();
+    }
+  });
+  if(!Object.keys(dlActive).length)dlPollStop();
+}
+function dlPlay(id){
+  try{if(window.AMIRNative&&AMIRNative.openFilmDownload){var r=AMIRNative.openFilmDownload(id);if(r==='ok')return;if(r==='nofile'){toast('فایل دانلودشده پیدا نشد');return}if(r==='noplayer'){toast('پخش‌کننده‌ای برای پخش این فایل پیدا نشد');return}toast('پخش ناموفق بود')}else{toast('پخش در این دستگاه پشتیبانی نمی‌شود')}}catch(e){toast('پخش ناموفق بود')}
+}
+/* v1.0.1: Downloads view */
+var dlViewOpen=false,dlBackView='movies';
+function dlListData(){try{if(window.AMIRNative&&AMIRNative.getFilmDownloads){var a=JSON.parse(AMIRNative.getFilmDownloads()||'[]');return Array.isArray(a)?a:[]}}catch(e){}return []}
+function dlSyncSettings(){var items=dlListData();var act=items.filter(function(it){return it.status!==8&&it.status!==16}).length;var el=$('#setDlSub');if(el)el.textContent=act?('در حال دانلود: '+faNum(act)+' مورد'):(items.length?('کامل‌شده: '+faNum(items.length)+' مورد'):'بدون دانلود فعال')}
+function openDownloads(){dlBackView=curView;dlViewOpen=true;VIEWS.forEach(function(k){$('#view-'+k).hidden=true});$('#view-downloads').hidden=false;$$('#afDock button').forEach(function(b){b.classList.remove('on')});afDockPill();window.scrollTo(0,0);renderDlList()}
+function closeDownloads(){if(!dlViewOpen)return false;dlViewOpen=false;$('#view-downloads').hidden=true;showView(dlBackView||'movies');return true}
+function renderDlList(){
+  var items=dlListData();
+  var box=$('#dlList');
+  $('#dlEmpty').hidden=items.length>0;
+  $('#dlCount').textContent=items.length?faNum(items.length)+' مورد':'';
+  box.innerHTML=items.map(function(it){
+    var p=null;
+    try{if(window.AMIRNative&&AMIRNative.getFilmDlProgress)p=JSON.parse(AMIRNative.getFilmDlProgress(it.id)||'null')}catch(e){}
+    var st=p?p.status:(it.status||0);
+    var pct=(p&&p.total>0)?Math.round(p.downloaded*100/p.total):(it.pct||0);
+    var done=st===8,failed=st===16;
+    var state=done?'کامل شد':(failed?'ناموفق':dlStateText(p||{status:st},pct));
+    var size=(p&&p.total>0)?dlSize(p.total):(it.total?dlSize(it.total):'');
+    return '<div class="dlItem" data-id="'+it.id+'">'+(it.poster?'<img src="'+esc(it.poster)+'" alt="">':'')+'<div class="b"><div class="t">'+esc(it.title)+'</div><div class="s">'+esc(it.quality||'')+(size?' • '+size:'')+' — '+state+'</div>'+(done?'':'<div class="bar"><i style="transform:scaleX('+(pct/100)+')"></i></div>')+'<div class="acts">'+(done?'<button type="button" data-play="'+it.id+'">▶ پخش</button>':'')+(failed?'<button type="button" data-retry="'+it.id+'">تلاش دوباره</button>':'')+(!done?'<button type="button" class="ghost" data-cancel="'+it.id+'">لغو</button>':'')+'<button type="button" class="danger" data-rm="'+it.id+'">حذف</button></div></div></div>';
+  }).join('');
+  box.querySelectorAll('[data-play]').forEach(function(el){el.addEventListener('click',function(){dlPlay(+el.getAttribute('data-play'))})});
+  box.querySelectorAll('[data-cancel]').forEach(function(el){el.addEventListener('click',function(){try{if(window.AMIRNative&&AMIRNative.cancelFilmDownload)AMIRNative.cancelFilmDownload(+el.getAttribute('data-cancel'))}catch(e){}delete dlActive[el.getAttribute('data-cancel')];renderDlList();dlSyncSettings()})});
+  box.querySelectorAll('[data-rm]').forEach(function(el){el.addEventListener('click',function(){try{if(window.AMIRNative&&AMIRNative.cancelFilmDownload)AMIRNative.cancelFilmDownload(+el.getAttribute('data-rm'))}catch(e){}delete dlActive[el.getAttribute('data-rm')];renderDlList();dlSyncSettings()})});
+  box.querySelectorAll('[data-retry]').forEach(function(el){el.addEventListener('click',function(){var id=+el.getAttribute('data-retry');var rec=dlListData().filter(function(x){return x.id===id})[0];if(!rec)return;curDetail={type:rec.type||'فیلم',id:rec.filmId||rec.id,title:rec.title,link:rec.link||'',poster:rec.poster||''};closeDownloads();openDlSheet()})});
+  dlSyncSettings();
+}
+$('#setDlOpen').addEventListener('click',function(){openDownloads()});
+/* v1.0.1: background-check notifications (native AlarmManager + local notification) */
+function afNotifSync(){try{if(!window.AMIRNative)return;var on=(localStorage.getItem('amf-notif')||'1')==='1';if(AMIRNative.setNotifEnabled)AMIRNative.setNotifEnabled(on);if(on&&AMIRNative.requestNotifPermission)AMIRNative.requestNotifPermission()}catch(e){}}
+window.__afNotifFire=function(title){toast('فیلم جدید: '+title)};
+$('#afSynMore').addEventListener('click',function(){var d=$('#view-detail');var y=d?d.scrollTop:0;var sn=$('#afDSyn');var open=sn.classList.toggle('open');this.textContent=open?'کمتر':'بیشتر';if(d)requestAnimationFrame(function(){d.scrollTop=y})});
+
+window.__af={state:function(){return {view:curView,apiBase:apiBase,favs:favs.length,detail:curDetail,openedShop:window.__afOpenedShop||null}},openDetail:openDetail,showView:showView,loadMovies:loadMovies,loadSeries:loadSeries,runSearch:runSearch,heroGo:heroGo,openDownloads:openDownloads,openDlSheet:openDlSheet,dlState:function(){return {active:Object.keys(dlActive),sheet:!$('#afSheet').hidden,dlView:dlViewOpen}}};
+})();
+</script>
+</body>
+</html>
