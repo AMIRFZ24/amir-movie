@@ -1,9 +1,9 @@
 {
-  "versionCode": 16,
-  "versionName": "1.0.15",
-  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.15/AMIR-Movie-1.0.15.apk",
-  "changelog": "🚫 آپدیت وب غیرفعال شد — آپدیت فقط از طریق برنامه\n🐛 رفع خطای «بررسی آپدیت ناموفق بود»",
-  "sizeMB": "6.8",
+  "versionCode": 17,
+  "versionName": "1.0.16",
+  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.16/AMIR-Movie-1.0.16.apk",
+  "changelog": "🎬 اسپلش لودینگ برگشت\n🐛 بررسی آپدیت دوباره کار می‌کند",
+  "sizeMB": "8.3",
   "web": {
     "versionCode": 20,
     "versionName": "1.0.12",
