@@ -629,6 +629,22 @@ body.af-scrolling .pcard,body.af-scrolling .dlRow,body.af-scrolling .chip,body.a
 #afSearch{background:var(--gl-bg);border-color:var(--gl-border);color:var(--tx)}
 #afSub,.pmeta,.pen,.fbar .lbl,.empty,.afEnd{color:var(--mut)}
 html[data-theme="light"] .set-row+.set-row,html[data-theme="light"] .abRow+.abRow{border-top-color:rgba(0,0,0,.08)}
+/* v1.0.24 — colorful bottom nav: per-icon colors (pastel dark / vivid light), glow on active, 60% inactive, 24px icons, bounce on tap */
+#afDock{--nv-movies:#a5b4fc;--nv-series:#fdba74;--nv-search:#93c5fd;--nv-favs:#fda4af;--nv-settings:#cbd5e1}
+html[data-theme="light"] #afDock{--nv-movies:#7c3aed;--nv-series:#ea8600;--nv-search:#2563eb;--nv-favs:#e11d48;--nv-settings:#6b7280}
+#afDock button[data-nav="movies"]{--nvc:var(--nv-movies)}
+#afDock button[data-nav="series"]{--nvc:var(--nv-series)}
+#afDock button[data-nav="search"]{--nvc:var(--nv-search)}
+#afDock button[data-nav="favs"]{--nvc:var(--nv-favs)}
+#afDock button[data-nav="settings"]{--nvc:var(--nv-settings)}
+#afDock button{color:var(--nvc);opacity:.6}
+#afDock button svg{width:24px;height:24px}
+#afDock button.on{color:var(--nvc);opacity:1}
+#afDock button.on svg{filter:drop-shadow(0 0 8px var(--nvc))}
+#afDockPill{background:rgba(128,128,128,.13);box-shadow:0 0 12px rgba(128,128,128,.15)}
+#afDock button:active svg{animation:afDockBounce .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes afDockBounce{0%{transform:scale(1)}30%{transform:scale(.8)}55%{transform:scale(1.15)}75%{transform:scale(.96)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#afDock button:active svg{animation:none}}
 </style>
 </head>
 <body>
