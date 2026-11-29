@@ -586,6 +586,49 @@ html[data-theme="light"] .prate .yr{color:#6d6d7d}
 .afEnd{text-align:center;color:#9a9aad;font-size:13px;padding:16px 0 24px}
 html[data-theme="light"] .afEnd{color:#6d6d7d}
 .grid>.skelRow{grid-column:1/-1}
+/* v1.0.17 — iOS unification + performance (override layer; JS logic untouched) */
+:root{--tx:#f5f5f7;--tx2:#c9c9d4;--mut:#9a9aad;--card:#191920;--card2:#1e1e26;--stroke:rgba(255,255,255,.08);--bg:#0b0b0e;--gl-blur:12px}
+html[data-theme="light"]{--tx:#14141a;--tx2:#55555f;--mut:#6d6d7d;--card:#ffffff;--card2:#f0f0f3;--stroke:rgba(0,0,0,.09);--bg:#f3f4f7}
+body{background:var(--bg);color:var(--tx)}
+/* 1 — iOS framing: lists in 20px glass cards; titles outside, small gray, right */
+.set-card,.dbox,.dlRow,.dlItem,.sres,.err{border-radius:20px}
+.setGrp,.fbar .lbl,#afSheetBody .lbl,.schH,.dlSec{font-size:12px;font-weight:700;color:var(--mut);margin:18px 2px 0;text-align:right}
+/* 2 — poster cards: photo 12px; small CC label; only name + star rating below */
+.pcard{border-radius:12px}
+.pcard .pimg{border-radius:12px}
+.pcard .pimg::after{border-radius:12px}
+.pav{top:8px;right:8px;gap:6px}
+.pavIc{width:auto;min-width:28px;height:22px;padding:0 6px;border-radius:7px;background:rgba(11,11,14,.72)}
+.pavIc svg{width:15px;height:15px}
+.pgen{display:none}
+.prate .yr{display:none}
+.prate:not(:has(.rv)){display:none}
+/* 3 — filters as pills; primary full-width blue; secondary glass thin border */
+.seg:not(#afTabs){background:transparent;border:0;border-radius:0;padding:0;gap:8px;box-shadow:none}
+.seg:not(#afTabs) button{background:var(--gl-bg);border:1px solid var(--gl-border);border-radius:999px;color:var(--tx2)}
+.seg:not(#afTabs) button.on{background:var(--af-accent);border-color:var(--af-accent);color:#fff}
+.chip,.yr{color:var(--tx2)}
+.set-btn.ghost,#afFav,#afTrailer,.dlBtns button.ghost,#afUpdLater,#afUpdCancel,#afUpdRetry,.dlExt{background:var(--gl-bg);border:1px solid var(--gl-border);color:var(--tx)}
+/* 4 — genre boxes as glass cards; favorites empty state: big centered icon + gray text */
+.gCard{background:var(--gl-bg)!important;border:1px solid var(--gl-border)!important;border-radius:20px;color:var(--tx)!important;box-shadow:var(--gl-shadow-sm)}
+#favsEmpty{color:var(--mut);padding-top:64px}
+#favsEmpty svg{width:76px;height:76px;opacity:.35}
+/* 5 — tabs with underline; dock glass + soft glow on the active icon */
+#afTabs{background:transparent;border:0;border-radius:0;padding:0;gap:0;box-shadow:none}
+#afTabs button{min-height:44px;border-radius:0;border-bottom:2px solid transparent;color:var(--tx2);background:transparent}
+#afTabs button.on{background:transparent;border-bottom-color:var(--af-accent);color:var(--af-accent);border-radius:0}
+#afDock button.on svg{filter:drop-shadow(0 0 6px rgba(var(--af-accent-rgb),.55))}
+#afDockPill{box-shadow:0 0 18px rgba(var(--af-accent-rgb),.28)}
+/* 6 — performance: lighter blur, GPU transforms, pause heavy effects while scrolling */
+#afHead,#afDock{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#afHeroTrack,.afSlideBg,#afDockPill,#afSheetCard,#afUpdCard,#afToast{will-change:transform}
+body.af-scrolling #afHead,body.af-scrolling #afDock,body.af-scrolling #afDActions{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--gl-bg-solid)}
+body.af-scrolling .pimg .sk::after,body.af-scrolling .skelRow i::after,body.af-scrolling .afDShimmer::after,body.af-scrolling .pimg::after{animation:none!important;transition:none!important}
+body.af-scrolling .pcard,body.af-scrolling .dlRow,body.af-scrolling .chip,body.af-scrolling .yr,body.af-scrolling .seg button{transition:none!important}
+/* 7 — theme: muted text + dividers follow variables */
+#afSearch{background:var(--gl-bg);border-color:var(--gl-border);color:var(--tx)}
+#afSub,.pmeta,.pen,.fbar .lbl,.empty,.afEnd{color:var(--mut)}
+html[data-theme="light"] .set-row+.set-row,html[data-theme="light"] .abRow+.abRow{border-top-color:rgba(0,0,0,.08)}
 </style>
 </head>
 <body>
@@ -654,7 +697,7 @@ html[data-theme="light"] .afEnd{color:#6d6d7d}
   <section id="view-favs" hidden>
     <div class="secH page-header"><h2>♥ مورد علاقه</h2></div>
     <div class="grid" id="afFavs"></div>
-    <div id="favsEmpty" class="empty" hidden>هنوز چیزی ذخیره نکردی.<br>روی قلب هر فیلم بزن تا اینجا بیاد.</div>
+    <div id="favsEmpty" class="empty" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3 13.3 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.5 0 4.7 1.9 4.7 4.8 0 4-4 7.2-9 11.2z"/></svg><br>هنوز چیزی ذخیره نکردی.<br>روی قلب هر فیلم بزن تا اینجا بیاد.</div>
   </section>
   <section id="view-settings" hidden>
     <div class="secH page-header"><h2>تنظیمات</h2></div>
@@ -809,6 +852,8 @@ window.addEventListener('orientationchange',function(){setTimeout(afDockPill,120
 /* v1.0.3: header — search icon opens search; header collapses on scroll (movies only) */
 $('#afHeadSearch').addEventListener('click',function(){showView('search');setTimeout(function(){var i=$('#afSearch');if(i)i.focus()},80)});
 (function(){var lastY=0,tick=false;function onScroll(){tick=false;var h=$('#afHead');if(!h)return;var y=window.scrollY||0;if(curView!=='movies'||y<=0){h.classList.remove('hide')}else if(y>lastY&&y>80){h.classList.add('hide')}else if(y<lastY-8){h.classList.remove('hide')}lastY=y}window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true})})();
+/* v1.0.17: pause heavy effects while scrolling (perf hook only — no logic change) */
+(function(){var t=null;document.addEventListener('scroll',function(){document.body.classList.add('af-scrolling');if(t)clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('af-scrolling')},160)},{passive:true,capture:true})})();
 /* cards */
 function cardHTML(it,q){var sp=splitTitle(cleanTitle(it.title&&it.title.rendered));var p=posterOf(it);var ty=typeOf(it);var yr=yearOf(it);var info=afInfoGet(it.id);var gn=genreOf(it);var nmH=sp.fa?afHi(sp.fa,1,q):afHi(sp.en,0,q);
 return '<button type="button" class="pcard" data-type="'+ty+'" data-id="'+it.id+'"><span class="pimg">'+(p?'<img loading="lazy" decoding="async" src="'+esc(p)+'" alt="" onload="this.classList.add(\'ld\')">':'<span class="sk"></span>')+afAvHTML(it)+(gn.length?'<span class="pgen">'+gn.map(function(g){return '<i>'+esc(g)+'</i>'}).join('')+'</span>':'')+'</span><span class="ptitle">'+nmH+'</span>'+afRateRow(info,yr,ty)+'</button>'}
