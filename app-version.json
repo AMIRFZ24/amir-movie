@@ -1,8 +1,8 @@
 {
-  "versionCode": 32,
-  "versionName": "1.0.31",
-  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.31/AMIR-Movie-1.0.31.apk",
-  "changelog": "🏆 بج رتبهٔ هیرو ظریف‌تر شد\n🔵 خط زیر تب‌های جزئیات کوتاه و وسط‌چین شد",
+  "versionCode": 33,
+  "versionName": "1.0.32",
+  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.32/AMIR-Movie-1.0.32.apk",
+  "changelog": "🔔 سیستم آپدیت دستیار کپی شد — اعلان آپدیت، بررسی و دانلود مثل دستیار\n⬇️ دانلود نسخهٔ جدید مستقیم از پروکسی — بدون واسطه و خطای گیت‌هاب",
   "sizeMB": "8.4",
   "web": {
     "versionCode": 20,
