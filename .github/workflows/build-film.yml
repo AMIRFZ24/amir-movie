@@ -99,14 +99,22 @@ jobs:
 
       - name: Compute next versionCode + download base APK
         id: version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VC=$(($(curl -s "https://raw.githubusercontent.com/${REPO}/main/app-version.json" | jq -r '.versionCode // 0') + 1))
           echo "version_code=$VC" >> "$GITHUB_OUTPUT"
           echo "Next versionCode: $VC"
-          BASE_APK=$(curl -s "https://api.github.com/repos/${REPO}/contents/releases" | jq -r '.[].name' | grep -E '^AMIR-Movie-.*\.apk$' | sort -V | tail -n 1)
+          # Authenticated `gh api` (not bare curl): the unauthenticated
+          # contents API is rate-limited to 60 req/h per shared runner IP
+          # and once returned an error object, which made BASE_APK empty
+          # and apktool fail with a cryptic "zip END header not found".
+          BASE_APK=$(gh api "repos/${REPO}/contents/releases" --jq '.[].name' | grep -E '^AMIR-Movie-.*\.apk$' | sort -V | tail -n 1)
           echo "Base APK: $BASE_APK"
+          if [ -z "$BASE_APK" ]; then echo "::error::Could not determine base APK"; exit 1; fi
           curl -sL -o base.apk "https://raw.githubusercontent.com/${REPO}/main/releases/${BASE_APK}"
           ls -la base.apk
+          if ! unzip -t base.apk >/dev/null 2>&1; then echo "::error::Downloaded base APK is not a valid zip (BASE_APK=$BASE_APK)"; exit 1; fi
 
       - name: Decode base APK + swap in committed source
         run: |
