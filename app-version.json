@@ -3,5 +3,12 @@
   "versionName": "1.0.15",
   "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.15/AMIR-Movie-1.0.15.apk",
   "changelog": "🚫 آپدیت وب غیرفعال شد — آپدیت فقط از طریق برنامه\n🐛 رفع خطای «بررسی آپدیت ناموفق بود»",
-  "sizeMB": "6.8"
+  "sizeMB": "6.8",
+  "web": {
+    "versionCode": 20,
+    "versionName": "1.0.12",
+    "url": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.12/AMIR-Movie-web-1.0.12.zip",
+    "size": 1983209,
+    "sha256": "85c10a44957dd047031a5c2c7f1081397416c8acd9b5de07c52bdca5d501c112"
+  }
 }
