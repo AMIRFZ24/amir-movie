@@ -9,7 +9,11 @@
 #
 # The build reuses the newest published APK as its base (apktool decode),
 # swaps in the committed source/index-film.html, bumps the version in
-# apktool.yml + AF_VER, rebuilds, zipaligns and signs.
+# apktool.yml + AF_VER + AF_WEB_VER, rebuilds, zipaligns and signs.
+# OTA web bundles (v1.0.9+): the web zip ships via the local publish script
+# (publish-movie-release.py), NOT this workflow; the publish step below only
+# preserves the live manifest's `web` block. Build tools (apktool jar +
+# Android build-tools) are cached across runs.
 #
 # Required repository secrets (Settings -> Secrets and variables -> Actions):
 #   KEYSTORE_BASE64   base64 of the release keystore (alias amir-dastyar)
@@ -58,12 +62,23 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Cache build tools (apktool + Android build-tools)
+        id: tools-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            apktool.jar
+            ~/android-sdk
+          key: film-tools-apktool-${{ env.APKTOOL_VERSION }}-bt-${{ env.BUILD_TOOLS }}
+
       - name: Install apktool
+        if: steps.tools-cache.outputs.cache-hit != 'true'
         run: |
           curl -sL -o apktool.jar "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar"
           java -jar apktool.jar --version
 
       - name: Install Android build-tools
+        if: steps.tools-cache.outputs.cache-hit != 'true'
         run: |
           export ANDROID_HOME="$HOME/android-sdk"
           mkdir -p "$ANDROID_HOME/cmdline-tools"
@@ -74,6 +89,11 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;${BUILD_TOOLS}"
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "$ANDROID_HOME/build-tools/${BUILD_TOOLS}" >> "$GITHUB_PATH"
+
+      - name: Set up build-tools PATH (cached or fresh)
+        run: |
+          echo "ANDROID_HOME=$HOME/android-sdk" >> "$GITHUB_ENV"
+          echo "$HOME/android-sdk/build-tools/${BUILD_TOOLS}" >> "$GITHUB_PATH"
 
       - name: Compute next versionCode + download base APK
         id: version
@@ -94,8 +114,15 @@ jobs:
           sed -i "s/^  versionCode: .*/  versionCode: ${{ steps.version.outputs.version_code }}/" decoded/apktool.yml
           sed -i "s/^  versionName: .*/  versionName: ${{ inputs.version_name }}/" decoded/apktool.yml
           sed -i "s/AF_VER={code:[0-9]*,name:'[^']*'}/AF_VER={code:${{ steps.version.outputs.version_code }},name:'${{ inputs.version_name }}'}/" decoded/assets/index.html
+          # Built-in web version = max(new APK vc, live manifest web vc): the APK
+          # always ships the latest web content as its built-in page.
+          WEB_VC=$(curl -s "https://raw.githubusercontent.com/${REPO}/main/app-version.json" | jq -r '.web.versionCode // 0' 2>/dev/null || echo 0)
+          WEB_VC=${WEB_VC:-0}
+          if [ "$WEB_VC" -lt "${{ steps.version.outputs.version_code }}" ]; then WEB_VC=${{ steps.version.outputs.version_code }}; fi
+          sed -i "s/var AF_WEB_VER=[0-9]*/var AF_WEB_VER=${WEB_VC}/" decoded/assets/index.html
           grep -E '^  version(Code|Name):' decoded/apktool.yml
           grep -o "AF_VER={[^}]*}" decoded/assets/index.html | head -1
+          grep -o "var AF_WEB_VER=[0-9]*" decoded/assets/index.html | head -1
 
       - name: Build + zipalign
         run: |
@@ -177,9 +204,17 @@ PYEOF
           }
           put_file "releases/$APK" "$APK" "AMIR Movie $VERSION APK"
           python3 - "$VC" "$VERSION" "$ASSET_URL" "$CHANGELOG" "$SIZE_MB" <<'PYEOF'
-          import json, sys
+          import json, sys, urllib.request
           vc, vn, url, log, size = int(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
           manifest = {"versionCode": vc, "versionName": vn, "apkUrl": url, "changelog": log, "sizeMB": size}
+          try:
+              live = json.loads(urllib.request.urlopen("https://raw.githubusercontent.com/${{ github.repository }}/main/app-version.json", timeout=30).read().decode())
+              if isinstance(live.get("web"), dict):
+                  # OTA web bundle entry survives APK publishes; web zips ship
+                  # via the local publish script, not this workflow.
+                  manifest["web"] = live["web"]
+          except Exception:
+              pass
           open("app-version.json", "w").write(json.dumps(manifest, ensure_ascii=False) + "\n")
           PYEOF
           put_file "app-version.json" "app-version.json" "AMIR Movie $VERSION ($VC)"
