@@ -10,10 +10,12 @@
 # The build reuses the newest published APK as its base (apktool decode),
 # swaps in the committed source/index-film.html, bumps the version in
 # apktool.yml + AF_VER + AF_WEB_VER, rebuilds, zipaligns and signs.
-# OTA web bundles (v1.0.9+): the web zip ships via the local publish script
-# (publish-movie-release.py), NOT this workflow; the publish step below only
-# preserves the live manifest's `web` block. Build tools (apktool jar +
-# Android build-tools) are cached across runs.
+# OTA web bundles are REMOVED (v1.0.15+): no more web updates, APK-only.
+# The manifest's `web` block is kept only as a compat shim (old versions'
+# update check rejects a manifest without one); the publish step below
+# preserves it. The APK now carries its splash media itself
+# (source/media/ -> decoded/assets/), because web bundles no longer supply
+# them. Build tools (apktool jar + Android build-tools) are cached.
 #
 # Required repository secrets (Settings -> Secrets and variables -> Actions):
 #   KEYSTORE_BASE64   base64 of the release keystore (alias amir-dastyar)
@@ -110,6 +112,10 @@ jobs:
         run: |
           java -jar apktool.jar d base.apk -o decoded
           cp source/index-film.html decoded/assets/index.html
+          # Splash media: the APK must carry splash.mp4/poster/end itself now
+          # that OTA web bundles are gone (the workflow used to rely on web
+          # bundles to supply them; without them the splash was missing).
+          cp source/media/splash.mp4 source/media/splash-poster.jpg source/media/splash-end.jpg decoded/assets/
           # apktool.yml version lines are indented with TWO spaces and UNQUOTED
           sed -i "s/^  versionCode: .*/  versionCode: ${{ steps.version.outputs.version_code }}/" decoded/apktool.yml
           sed -i "s/^  versionName: .*/  versionName: ${{ inputs.version_name }}/" decoded/apktool.yml
