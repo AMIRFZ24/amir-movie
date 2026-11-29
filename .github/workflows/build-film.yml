@@ -192,30 +192,15 @@ jobs:
             local path="$1" file="$2" msg="$3"
             local sha
             sha=$(gh api "repos/${{ github.repository }}/contents/${path}" --jq '.sha' 2>/dev/null || true)
-            python3 - "$path" "$file" "$msg" "$sha" <<'PYEOF'
-import json, sys, base64
-path, fname, msg, sha = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
-body = {"message": msg, "content": base64.b64encode(open(fname, "rb").read()).decode(), "branch": "main"}
-if sha:
-    body["sha"] = sha
-open("/tmp/put-body.json", "w").write(json.dumps(body))
-PYEOF
+            # No heredoc here: a column-0 heredoc body breaks the workflow YAML
+            # and an indented delimiter is never seen by bash (both bit us).
+            python3 -c "import json,sys,base64; p,f,msg,sha=sys.argv[1],sys.argv[2],sys.argv[3],sys.argv[4]; b={'message':msg,'content':base64.b64encode(open(f,'rb').read()).decode(),'branch':'main'}; b.update({'sha':sha} if sha else {}); open('/tmp/put-body.json','w').write(json.dumps(b))" "$path" "$file" "$msg" "$sha"
             gh api -X PUT "repos/${{ github.repository }}/contents/${path}" --input /tmp/put-body.json --header "Content-Type: application/json" >/dev/null
           }
           put_file "releases/$APK" "$APK" "AMIR Movie $VERSION APK"
-          python3 - "$VC" "$VERSION" "$ASSET_URL" "$CHANGELOG" "$SIZE_MB" <<'PYEOF'
-          import json, sys, urllib.request
-          vc, vn, url, log, size = int(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
-          manifest = {"versionCode": vc, "versionName": vn, "apkUrl": url, "changelog": log, "sizeMB": size}
-          try:
-              live = json.loads(urllib.request.urlopen("https://raw.githubusercontent.com/${{ github.repository }}/main/app-version.json", timeout=30).read().decode())
-              if isinstance(live.get("web"), dict):
-                  # OTA web bundle entry survives APK publishes; web zips ship
-                  # via the local publish script, not this workflow.
-                  manifest["web"] = live["web"]
-          except Exception:
-              pass
-          open("app-version.json", "w").write(json.dumps(manifest, ensure_ascii=False) + "\n")
-          PYEOF
+          # Manifest via jq (no heredoc — see the put_file note above).
+          jq -n --argjson vc "$VC" --arg vn "$VERSION" --arg url "$ASSET_URL" --arg log "$CHANGELOG" --arg size "$SIZE_MB" '{versionCode:$vc,versionName:$vn,apkUrl:$url,changelog:$log,sizeMB:$size}' > app-version.json
+          WEB_JSON=$(curl -s "https://raw.githubusercontent.com/${{ github.repository }}/main/app-version.json" | jq -c '.web // empty')
+          if [ -n "$WEB_JSON" ]; then jq --argjson web "$WEB_JSON" '. + {web:$web}' app-version.json > app-version.json.tmp && mv app-version.json.tmp app-version.json; fi
           put_file "app-version.json" "app-version.json" "AMIR Movie $VERSION ($VC)"
           echo "Published $TAG — $ASSET_URL"
