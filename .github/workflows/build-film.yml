@@ -165,13 +165,15 @@ jobs:
             local path="$1" file="$2" msg="$3"
             local sha
             sha=$(gh api "repos/${{ github.repository }}/contents/${path}" --jq '.sha' 2>/dev/null || true)
-            local content
-            content=$(base64 -w0 "$file")
-            if [ -n "$sha" ]; then
-              gh api -X PUT "repos/${{ github.repository }}/contents/${path}" -f message="$msg" -f content="$content" -f sha="$sha" --field branch=main >/dev/null
-            else
-              gh api -X PUT "repos/${{ github.repository }}/contents/${path}" -f message="$msg" -f content="$content" --field branch=main >/dev/null
-            fi
+            python3 - "$path" "$file" "$msg" "$sha" <<'PYEOF'
+import json, sys, base64
+path, fname, msg, sha = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+body = {"message": msg, "content": base64.b64encode(open(fname, "rb").read()).decode(), "branch": "main"}
+if sha:
+    body["sha"] = sha
+open("/tmp/put-body.json", "w").write(json.dumps(body))
+PYEOF
+            gh api -X PUT "repos/${{ github.repository }}/contents/${path}" --input /tmp/put-body.json --header "Content-Type: application/json" >/dev/null
           }
           put_file "releases/$APK" "$APK" "AMIR Movie $VERSION APK"
           python3 - "$VC" "$VERSION" "$ASSET_URL" "$CHANGELOG" "$SIZE_MB" <<'PYEOF'
