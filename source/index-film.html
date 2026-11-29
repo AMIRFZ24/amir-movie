@@ -670,10 +670,35 @@ html[data-theme="light"] .dlVpn{background:var(--gl-bg);border-color:rgba(255,19
 #afTabs button{position:relative;border-bottom-color:transparent}
 #afTabs button.on{border-bottom-color:transparent}
 #afTabs button.on::after{content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:28px;height:3px;border-radius:99px;background:var(--af-accent)}
+/* v1.0.33 — smooth cinematic motion (user pick: نرم و سینمایی) + neon launch (user pick: نئون نوری) */
+#afSheetCard,#afUpdCard{animation-duration:.52s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+#afSheetBack,#afUpd{animation-duration:.4s}
+#afSheet.closing #afSheetCard,#afUpd.closing #afUpdCard{animation-duration:.3s}
+#view-movies,#view-series,#view-search,#view-favs,#view-settings,#view-downloads{animation:afViewInCine .52s cubic-bezier(.22,1,.36,1) both}
+@keyframes afViewInCine{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pcard{animation:afCardIn .5s cubic-bezier(.22,1,.36,1) both}
+.pcard:nth-child(2){animation-delay:.04s}.pcard:nth-child(3){animation-delay:.08s}.pcard:nth-child(4){animation-delay:.12s}.pcard:nth-child(5){animation-delay:.16s}.pcard:nth-child(6){animation-delay:.2s}
+@keyframes afCardIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+#afDl,#afUpdGo,#afUpdGuideGo{transition:transform .18s cubic-bezier(.22,1,.36,1)}
+#afDl:active,#afUpdGo:active,#afUpdGuideGo:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.pcard,#view-movies,#view-series,#view-search,#view-favs,#view-settings,#view-downloads{animation:none!important}#afNeon{display:none}}
+html.af-lite .pcard,html.af-lite #view-movies,html.af-lite #view-series,html.af-lite #view-search,html.af-lite #view-favs,html.af-lite #view-settings,html.af-lite #view-downloads{animation:none!important}
+html.af-lite #afNeon{display:none}
+#afNeon{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+#afNeon .afNeonGlow{position:absolute;left:50%;top:50%;width:130vw;height:130vw;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,170,0,.26),rgba(255,120,0,.1) 42%,transparent 66%);animation:afNeonGlow 2.2s ease-in-out infinite}
+@keyframes afNeonGlow{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
+#afNeon .afNeonRing{position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px 0 0 -110px;border:2px solid rgba(255,180,0,.5);border-radius:50%;animation:afNeonRing 2s cubic-bezier(.22,1,.36,1) infinite}
+#afNeon .afNeonRing:nth-child(3){animation-delay:.7s}
+@keyframes afNeonRing{from{opacity:.75;transform:scale(.55)}to{opacity:0;transform:scale(1.9)}}
+#afNeon .afNeonSweep{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,200,80,.2) 50%,transparent 58%);animation:afNeonSweep 2.6s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes afNeonSweep{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
+#afNeon .afNeonBar{position:absolute;left:50%;bottom:12%;width:min(56vw,220px);height:4px;transform:translateX(-50%);border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+#afNeon .afNeonBar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#ffb300,#ff7a00);box-shadow:0 0 12px rgba(255,170,0,.9);animation:afNeonBar 2.2s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes afNeonBar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
 </style>
 </head>
 <body>
-<div id="afSplash"><video id="afSplVid" muted playsinline preload="auto" poster="splash-poster.jpg" src="splash.mp4"></video><img id="afSplEnd" src="splash-end.jpg" alt=""></div>
+<div id="afSplash"><video id="afSplVid" muted playsinline preload="auto" poster="splash-poster.jpg" src="splash.mp4"></video><img id="afSplEnd" src="splash-end.jpg" alt=""><div id="afNeon"><i class="afNeonGlow"></i><i class="afNeonRing"></i><i class="afNeonRing"></i><i class="afNeonSweep"></i><div class="afNeonBar"><i></i></div></div></div>
 <div id="afOffline" hidden>اتصال اینترنت برقرار نیست</div>
 <header id="afHead" class="gl-blur">
   <div id="afLogo"><img src="amf-logo.png" alt=""></div>
