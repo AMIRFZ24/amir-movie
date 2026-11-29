@@ -1,8 +1,8 @@
 {
-  "versionCode": 29,
-  "versionName": "1.0.28",
-  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.28/AMIR-Movie-1.0.28.apk",
-  "changelog": "✨ اسم برنامه تو کپسول گرادیانی و نورانی شد\n🏆 بج رتبه روی پیشنهاد ویژه آمد\n⚡ پوسترها از کش باز می‌شوند — بدون لود دوباره",
+  "versionCode": 30,
+  "versionName": "1.0.29",
+  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.29/AMIR-Movie-1.0.29.apk",
+  "changelog": "🌐 بررسی آپدیت و دانلود از پروکسی Cloudflare می‌گذرد — در ایران هم نسخهٔ جدید پیدا می‌شود\n⬇️ دانلود نسخهٔ جدید هم از پروکسی انجام می‌شود",
   "sizeMB": "8.4",
   "web": {
     "versionCode": 20,
