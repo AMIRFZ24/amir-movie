@@ -670,30 +670,31 @@ html[data-theme="light"] .dlVpn{background:var(--gl-bg);border-color:rgba(255,19
 #afTabs button{position:relative;border-bottom-color:transparent}
 #afTabs button.on{border-bottom-color:transparent}
 #afTabs button.on::after{content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:28px;height:3px;border-radius:99px;background:var(--af-accent)}
-/* v1.0.33 — smooth cinematic motion (user pick: نرم و سینمایی) + neon launch (user pick: نئون نوری) */
-#afSheetCard,#afUpdCard{animation-duration:.52s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
-#afSheetBack,#afUpd{animation-duration:.4s}
+/* v1.0.34 — animations MUCH more visible (user on 1.0.33 saw no difference) — cinematic motion, bigger + neon launch, brighter */
+#afSheetCard,#afUpdCard{animation-duration:.6s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+#afSheetBack,#afUpd{animation-duration:.45s}
 #afSheet.closing #afSheetCard,#afUpd.closing #afUpdCard{animation-duration:.3s}
-#view-movies,#view-series,#view-search,#view-favs,#view-settings,#view-downloads{animation:afViewInCine .52s cubic-bezier(.22,1,.36,1) both}
-@keyframes afViewInCine{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.pcard{animation:afCardIn .5s cubic-bezier(.22,1,.36,1) both}
-.pcard:nth-child(2){animation-delay:.04s}.pcard:nth-child(3){animation-delay:.08s}.pcard:nth-child(4){animation-delay:.12s}.pcard:nth-child(5){animation-delay:.16s}.pcard:nth-child(6){animation-delay:.2s}
-@keyframes afCardIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes afSheetIn{from{opacity:0;transform:translateY(48px) scale(.97)}to{opacity:1;transform:none}}
+#view-movies,#view-series,#view-search,#view-favs,#view-settings,#view-downloads{animation:afViewInCine .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes afViewInCine{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.pcard{animation:afCardIn .6s cubic-bezier(.22,1,.36,1) both}
+.pcard:nth-child(2){animation-delay:.06s}.pcard:nth-child(3){animation-delay:.12s}.pcard:nth-child(4){animation-delay:.18s}.pcard:nth-child(5){animation-delay:.24s}.pcard:nth-child(6){animation-delay:.3s}
+@keyframes afCardIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
 #afDl,#afUpdGo,#afUpdGuideGo{transition:transform .18s cubic-bezier(.22,1,.36,1)}
-#afDl:active,#afUpdGo:active,#afUpdGuideGo:active{transform:scale(.96)}
+#afDl:active,#afUpdGo:active,#afUpdGuideGo:active{transform:scale(.94)}
 @media (prefers-reduced-motion:reduce){.pcard,#view-movies,#view-series,#view-search,#view-favs,#view-settings,#view-downloads{animation:none!important}#afNeon{display:none}}
 html.af-lite .pcard,html.af-lite #view-movies,html.af-lite #view-series,html.af-lite #view-search,html.af-lite #view-favs,html.af-lite #view-settings,html.af-lite #view-downloads{animation:none!important}
 html.af-lite #afNeon{display:none}
 #afNeon{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
-#afNeon .afNeonGlow{position:absolute;left:50%;top:50%;width:130vw;height:130vw;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,170,0,.26),rgba(255,120,0,.1) 42%,transparent 66%);animation:afNeonGlow 2.2s ease-in-out infinite}
-@keyframes afNeonGlow{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
-#afNeon .afNeonRing{position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px 0 0 -110px;border:2px solid rgba(255,180,0,.5);border-radius:50%;animation:afNeonRing 2s cubic-bezier(.22,1,.36,1) infinite}
+#afNeon .afNeonGlow{position:absolute;left:50%;top:50%;width:150vw;height:150vw;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,170,0,.45),rgba(255,120,0,.18) 42%,transparent 66%);animation:afNeonGlow 2.2s ease-in-out infinite}
+@keyframes afNeonGlow{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.18)}}
+#afNeon .afNeonRing{position:absolute;left:50%;top:50%;width:320px;height:320px;margin:-160px 0 0 -160px;border:3px solid rgba(255,180,0,.75);border-radius:50%;animation:afNeonRing 2s cubic-bezier(.22,1,.36,1) infinite}
 #afNeon .afNeonRing:nth-child(3){animation-delay:.7s}
-@keyframes afNeonRing{from{opacity:.75;transform:scale(.55)}to{opacity:0;transform:scale(1.9)}}
-#afNeon .afNeonSweep{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,200,80,.2) 50%,transparent 58%);animation:afNeonSweep 2.6s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes afNeonRing{from{opacity:.9;transform:scale(.5)}to{opacity:0;transform:scale(2.3)}}
+#afNeon .afNeonSweep{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,200,80,.35) 50%,transparent 58%);animation:afNeonSweep 2.6s cubic-bezier(.22,1,.36,1) infinite}
 @keyframes afNeonSweep{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
-#afNeon .afNeonBar{position:absolute;left:50%;bottom:12%;width:min(56vw,220px);height:4px;transform:translateX(-50%);border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
-#afNeon .afNeonBar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#ffb300,#ff7a00);box-shadow:0 0 12px rgba(255,170,0,.9);animation:afNeonBar 2.2s cubic-bezier(.22,1,.36,1) infinite}
+#afNeon .afNeonBar{position:absolute;left:50%;bottom:12%;width:min(70vw,260px);height:6px;transform:translateX(-50%);border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+#afNeon .afNeonBar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#ffb300,#ff7a00);box-shadow:0 0 16px rgba(255,170,0,.95);animation:afNeonBar 2.2s cubic-bezier(.22,1,.36,1) infinite}
 @keyframes afNeonBar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
 </style>
 </head>
