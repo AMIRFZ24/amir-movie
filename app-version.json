@@ -1,9 +1,9 @@
 {
-  "versionCode": 17,
-  "versionName": "1.0.16",
-  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.16/AMIR-Movie-1.0.16.apk",
-  "changelog": "🎬 اسپلش لودینگ برگشت\n🐛 بررسی آپدیت دوباره کار می‌کند",
-  "sizeMB": "8.3",
+  "versionCode": 18,
+  "versionName": "1.0.17",
+  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.17/AMIR-Movie-1.0.17.apk",
+  "changelog": "🍎 ظاهر یکدست iOS — کارت‌های شیشه‌ای و تب‌های خط‌دار\n⚡ روانی بیشتر — بلور سبک‌تر و توقف افکت‌های سنگین هنگام اسکرول",
+  "sizeMB": "8.4",
   "web": {
     "versionCode": 20,
     "versionName": "1.0.12",
