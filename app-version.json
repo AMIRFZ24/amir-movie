@@ -1,8 +1,8 @@
 {
-  "versionCode": 38,
-  "versionName": "1.0.37",
-  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.37/AMIR-Movie-1.0.37.apk",
-  "changelog": "🏠 خانه دقیقاً مثل پیش‌نمایش شد — سلام امیر و سرچ بزرگ\n🎬 دکمه‌های تماشا و جزئیات روی هیرو\n🏷 ژانرها با تعداد واقعی + قلب و رتبه روی کارت‌ها\n🏠 تب خانه در داک",
+  "versionCode": 39,
+  "versionName": "1.0.38",
+  "apkUrl": "https://github.com/AMIRFZ24/amir-movie/releases/download/v1.0.38/AMIR-Movie-1.0.38.apk",
+  "changelog": "🎨 طراحی «my design» شد پایهٔ اصلی برنامه — نئون آبی، حرکت سینمایی\n🏠 سلام امیر + سرچ بزرگ روی خانه ماند\n🎬 هیرو با زوم سینمایی و دکمه‌های تماشا و جزئیات\n⭐ امتیاز IMDb روی پوستر کارت‌ها + قلب و رتبه",
   "sizeMB": "8.4",
   "web": {
     "versionCode": 20,
